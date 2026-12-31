@@ -129,3 +129,23 @@ impl Settings {
         tx.commit().await
     }
 }
+
+/// A line of the logo: as large as its place allows.
+pub struct Line<'a> { pub text: &'a str, pub size: String, pub width: i64 }
+impl<'a> Line<'a> {
+    /// `letter` is the usual width of a letter, compared to the size.
+    fn new(text: &'a str, largest: f64, letter: f64, stretch: f64, place: f64) -> Self {
+        let letters = text.chars().count().max(1) as f64 * letter;
+        let size = largest.min(place / (letters * 0.85));
+        Self { text, size: format!("{size:.1}"), width: place.min(letters * size * stretch).round() as i64 }
+    }
+}
+impl Settings {
+    /// Name and slogan for the logo on every page; the program's own until the site has them.
+    pub fn logo(&self) -> (Line<'_>, Line<'_>) {
+        let default = Self::default();
+        let name = if self.site_name.trim().is_empty() || self.site_name == default.site_name { "Rust-Nuke" } else { self.site_name.trim() };
+        let slogan = if self.slogan.trim().is_empty() || self.slogan == default.slogan { "advanced content management system" } else { self.slogan.trim() };
+        (Line::new(name, 44.0, 0.47, 1.0, 159.0), Line::new(slogan, 8.5, 0.6, 1.3, 208.0))
+    }
+}

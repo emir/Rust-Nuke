@@ -1,6 +1,6 @@
 {% import "macros.html" as m %}<section class="table-box">
 {% if let Some(url) = r.cover_url() %}<img src="{{ url }}" alt="" class="float-right ml-2">{% endif %}<h1 class="title italic">{{ r.title }}</h1>
-<blockquote class="mx-6 sm:mx-10 my-3 text-justify">{{ html|safe }}</blockquote>
+<blockquote class="written mx-6 sm:mx-10 my-3 text-justify">{{ html|safe }}</blockquote>
 <p>{% if admin %}<b>{{ "Admin:"|t }}</b> [ <a href="/admin/reviews/{{ r.id }}">{{ "Edit"|t }}</a> | <a href="/admin/reviews/{{ r.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]<br>{% endif %}<b>{{ "Added:"|t }}</b> {{ r.added() }}<br><b>{{ "Reviewer:"|t }}</b> <a href="mailto:{{ r.email }}">{{ r.reviewer }}</a><br><b>{{ "Score:"|t }}</b> {% call m::stars(r.score) %}{% endcall %}{% if !r.url.is_empty() %}<br><b>{{ "Related Link:"|t }}</b> <a href="{{ r.url }}" rel="nofollow noopener">{{ r.url_title }}</a>{% endif %}<br><b>{{ "Hits:"|t }}</b> {{ r.hits }}{% if pages > 1 %}<br><b>{{ "Page:"|t }}</b> {{ page }}/{{ pages }}{% endif %}</p>
 <div class="text-center mt-3"><p>{% call m::pager("?page=", page, pages) %}{% endcall %}</p><p class="mt-6">[ <a href="/reviews">{{ "Back to Reviews Index"|t }}</a> | <a href="/reviews/{{ r.id }}/comment">{{ "Post Comment"|t }}</a>&nbsp;]</p></div>
 </section>

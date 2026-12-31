@@ -1,6 +1,6 @@
 {% for m in messages %}<section class="table-box">
 <h2 class="option text-center mb-7">{{ m.title }}</h2>
-<div>{{ m.content|safe }}</div>
+<div class="written">{{ m.content|safe }}</div>
 {% if admin %}<p class="text-center mt-7">[ {{ "View:"|t }} {{ m.audience|t }} - {{ m.left }} - <a href="/admin/messages/{{ m.id }}">{{ "Edit"|t }}</a>&nbsp;]</p>
 {% endif %}</section>
 {% endfor %}

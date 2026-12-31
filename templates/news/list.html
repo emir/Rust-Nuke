@@ -2,7 +2,7 @@
 <h2 class="flex items-center"><img src="/static/themes/DeepBlue/images/dot.gif" width="15" height="16" alt=""><span class="option">&nbsp;{% if let (Some(id), Some(c)) = (s.category_id, &s.category) %}{% if in_category %}{{ c }}{% else %}<a href="/news/category/{{ id }}" class="text-[13px]">{{ c }}</a>{% endif %}: {% endif %}{{ s.title }}</span></h2>
 <div class="mx-[1%] mt-[15px] p-0.5 flow-root">
 <a href="/news/topic/{{ s.topic_id }}" class="float-right ml-2 mb-1"><img src="{{ s.image_url() }}" alt="{{ s.topic }}" title="{{ s.topic }}"></a>
-<div>{% if s.own() %}{{ s.intro_html()|safe }}{% else %}{% include "news/author.html" %} {{ "writes"|t }} <i>"{{ s.intro_html()|safe }}"</i>{% endif %}{% if !s.notes.is_empty() %}<br><br><b>{{ "Note:"|t }}</b> <i>{{ s.notes_html()|safe }}</i>{% endif %}</div>
+<div class="written">{% if s.own() %}{{ s.intro_html()|safe }}{% else %}{% include "news/author.html" %} {{ "writes"|t }} <i>"{{ s.intro_html()|safe }}"</i>{% endif %}{% if !s.notes.is_empty() %}<br><br><b>{{ "Note:"|t }}</b> <i>{{ s.notes_html()|safe }}</i>{% endif %}</div>
 </div>
 <div class="text-center mt-[15px] pb-[3px]">
 <p class="tiny">{% include "news/posted.html" %}</p>

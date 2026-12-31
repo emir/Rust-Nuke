@@ -1,5 +1,6 @@
 //! What a member is: profile, points, karma, subscription.
 use crate::{App, auth, ctx::{Ctx, Fields}, db::{Tx, now}, error::Result, i18n::t};
+use regex::Regex;
 use sqlx::SqlitePool;
 use std::{collections::HashSet, sync::LazyLock};
 
@@ -133,17 +134,27 @@ pub async fn save_profile(tx: &mut Tx, id: i64, form: &Fields) -> Result<()> {
     Ok(())
 }
 
-/// Member-written HTML, reduced to the harmless tags PHP-Nuke allowed. Line breaks are kept.
+/// Member-written HTML, reduced to the harmless tags PHP-Nuke allowed. Line breaks are kept; paragraphs become empty lines.
 pub fn clean_html(text: &str) -> String {
     static CLEANER: LazyLock<ammonia::Builder<'static>> = LazyLock::new(|| {
-        let tags = ["b", "i", "u", "strike", "em", "strong", "tt", "br", "div", "blockquote", "ul", "ol", "li", "a"];
+        let tags = ["b", "i", "u", "strike", "em", "strong", "tt", "br", "p", "div", "blockquote", "ul", "ol", "li", "a"];
         let mut b = ammonia::Builder::empty();
         b.tags(HashSet::from(tags)).add_tag_attributes("a", ["href", "title"]).add_tag_attributes("div", ["align"])
             .url_schemes(HashSet::from(["http", "https", "mailto"])).url_relative(ammonia::UrlRelative::PassThrough)
             .link_rel(Some("nofollow noopener"));
         b
     });
-    CLEANER.clean(text).to_string().replace('\n', "<br>\n")
+    static PARAGRAPH: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*(?:</?p>\s*)+").unwrap());
+    static BLOCK_BEFORE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"</?(?:div|blockquote|ul|ol|li)[^<>]*>$").unwrap());
+    static BLOCK_AFTER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^</?(?:div|blockquote|ul|ol|li)\b").unwrap());
+    let html = CLEANER.clean(text).to_string();
+    let mut out = String::with_capacity(html.len());
+    for part in PARAGRAPH.split(&html).filter(|p| !p.is_empty()) {
+        // Next to a list or a quotation the line ends anyway.
+        if !out.is_empty() && !BLOCK_BEFORE.is_match(&out) && !BLOCK_AFTER.is_match(part) { out += "<br><br>" }
+        out += part;
+    }
+    out.replace('\n', "<br>\n")
 }
 
 /// Longer texts by administrators: also headings, pictures and tables, but no scripts.
@@ -247,6 +258,14 @@ mod tests {
         let html = clean_html("<b>hi</b>\n<script>alert(1)</script><img src=x onerror=alert(1)><a href=\"javascript:alert(1)\" onclick=\"x\">a</a><div style=\"position:fixed\">d");
         assert!(html.contains("<b>hi</b><br>") && html.contains("<div>d</div>"), "{html}");
         for bad in ["script", "img", "onclick", "style", "alert"] { assert!(!html.contains(bad), "{bad}: {html}") }
+    }
+
+    #[test]
+    fn paragraphs_become_empty_lines() {
+        for (text, html) in [
+            ("<p>One.</p><p>Two.</p>", "One.<br><br>Two."), ("<p class=\"x\">One.</p>\n\n<p>Two.</p>\n", "One.<br><br>Two."), ("One.<p>Two.", "One.<br><br>Two."),
+            ("<p>See:</p><ul><li>a</li></ul><p>End</p>", "See:<ul><li>a</li></ul>End"), ("One.\n\nTwo.", "One.<br>\n<br>\nTwo."), ("<p><b>One</b></p><p>Two</p>", "<b>One</b><br><br>Two"), ("&lt;p&gt;", "&lt;p&gt;"), ("<p></p>", ""),
+        ] { assert_eq!(clean_html(text), html, "{text}") }
     }
 
     #[test]

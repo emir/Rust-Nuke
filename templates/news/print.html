@@ -10,7 +10,7 @@
 <p><b>{{ s.title }}</b></p>
 <p class="tiny mb-4"><b>{{ "Date:"|t }}</b> {{ s.when() }}<br><b>{{ "Topic:"|t }}</b> {{ s.topic }}</p>
 </div>
-<div>{{ s.whole_text()|safe }}</div>
+<div class="written">{{ s.whole_text()|safe }}</div>
 </div>
 <div class="text-center mt-8 mb-6">{{ "This article comes from"|t }} {{ site }}<br><a href="/">{{ url }}</a><br><br>{{ "The URL for this story is:"|t }}<br><a href="/news/{{ s.id }}">{{ url }}/news/{{ s.id }}</a></div>
 </div>

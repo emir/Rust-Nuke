@@ -18,7 +18,7 @@ impl Topic { fn image_url(&self) -> String { super::topics::image_url(self.id, &
 
 #[derive(Template)]
 #[template(path = "news/article.html")]
-struct Article<'a> { s: &'a Story, anonymous: &'a str, boxes: Vec<Shown>, topics: Vec<Topic> }
+struct Article<'a> { s: &'a Story, anonymous: &'a str, boxes: Vec<Shown>, topics: Vec<Topic>, comments: String }
 #[derive(Template)]
 #[template(path = "news/related.html")]
 struct Related<'a> { s: &'a Story, links: Vec<(String, String)>, most_read: Option<(i64, String)> }
@@ -47,12 +47,8 @@ pub async fn show(ctx: Ctx, Path(id): Path<i64>, Query(q): Query<HashMap<String,
     ].into_iter().filter(|b| b.1.is_some()).map(|(title, html)| Shown { title: t(title), position: String::new(), class: "p-px", html }).collect();
     let topics = sqlx::query_as!(Topic, "SELECT id, title, image FROM topics JOIN story_topics ON topic_id = id WHERE story_id = ? ORDER BY title", id).fetch_all(db).await?;
 
-    let mut body = Article { s: &s, anonymous: &ctx.settings.anonymous, boxes, topics }.render()?;
-    if ctx.settings.article_comm && s.comments_open {
-        body += &comments::show(&ctx, Item::Story(id), &s.title, &q).await?;
-    } else {
-        body += &Closed.render()?;
-    }
+    let comments = if ctx.settings.article_comm && s.comments_open { comments::show(&ctx, Item::Story(id), &s.title, &q).await? } else { Closed.render()? };
+    let body = Article { s: &s, anonymous: &ctx.settings.anonymous, boxes, topics, comments }.render()?;
     ctx.html(&s.title, &body).await
 }
 #[derive(Template)]

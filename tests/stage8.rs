@@ -111,3 +111,28 @@ async fn long_lists_and_searches() {
     assert_eq!([&one, &two].map(|p| p.matches("href=\"/journal/user/").count() / 2), [200, 50]); // two links each
     assert!(one.contains("Next Page (2/2)") && two.contains("Previous Page (1/2)"));
 }
+
+#[tokio::test]
+async fn story_page() {
+    let s = Site::new().await;
+    let owner = s.owner().await;
+    sqlx::raw_sql("INSERT INTO stories (topic_id, admin, author, title, intro, body, published_at) VALUES (1, 'Boss', 'Boss', 'T', '<p>Intro.</p>', '<p>One.</p><p>Two.</p>', 1)").execute(&s.app.db).await.unwrap();
+    let p = s.get("/news/1", &owner).await.body;
+    assert!(p.contains("Intro.<br><br>One.<br><br>Two."));
+    // The comments follow the story, beside the boxes and not below them.
+    let at = |text: &str| p.find(text).unwrap_or_else(|| panic!("{text}"));
+    assert!(at("Two.") < at("Threshold") && at("Threshold") < at("Related Links"));
+}
+
+#[tokio::test]
+async fn logo() {
+    let s = Site::new().await;
+    let owner = s.owner().await;
+    let p = s.get("/", &owner).await.body;
+    assert!(p.contains(r#"font-size="44.0" textLength="159""#) && p.contains(">Rust-Nuke</text>") && p.contains(">advanced content management system</text>"));
+    let mut site = rust_nuke::settings::Settings { site_name: "A site with a very long name indeed".into(), slogan: "Hi".into(), ..Default::default() };
+    let (name, slogan) = site.logo();
+    assert!(name.size.parse::<f64>().unwrap() < 20.0 && name.width <= 159 && slogan.size == "8.5" && slogan.width < 20);
+    site.site_name = "Rust Portal".into();
+    assert_eq!((site.logo().0.text, site.logo().0.width), ("Rust Portal", 159));
+}
