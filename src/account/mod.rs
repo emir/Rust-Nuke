@@ -52,7 +52,7 @@ async fn notice(ctx: &Ctx, title: &str, text: String, back: &str) -> Result { ct
 /// The profile itself, on the personal page and on the public one.
 #[derive(Template)]
 #[template(path = "account/info.html")]
-struct Info<'a> { m: &'a Member, site: &'a str, mine: bool, online: bool, admin: bool, karma: &'static [(&'static str, &'static str)] }
+struct Info<'a> { m: &'a Member, site: &'a str, mine: bool, online: bool, admin: bool, ban: bool, karma: &'static [(&'static str, &'static str)] }
 
 async fn info(ctx: &Ctx, m: &Member, mine: bool) -> Result<String> {
     let since = now() - 3600;
@@ -60,7 +60,7 @@ async fn info(ctx: &Ctx, m: &Member, mine: bool) -> Result<String> {
         r#"SELECT EXISTS (SELECT 1 FROM online WHERE user_id = ? AND last_seen > ?) AS "e!: bool""#, m.id, since
     ).fetch_one(&ctx.app.db).await?;
     let admin = !mine && ctx.admin.as_ref().is_some_and(|a| a.manages(MODULE));
-    Ok(Info { m, site: &ctx.settings.site_name, mine, online, admin, karma: &KARMA }.render()?)
+    Ok(Info { m, site: &ctx.settings.site_name, mine, online, admin, ban: ctx.admin.as_ref().is_some_and(|a| a.is_super), karma: &KARMA }.render()?)
 }
 
 /// The last ten comments and stories.

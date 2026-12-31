@@ -6,8 +6,8 @@ The classic PHP-Nuke 7.9 portal, reimagined in today's Rust. One program, one da
 profiles, points, groups, subscriptions, karma), news with topics, submissions, archive and comments,
 surveys, forums in the style of phpBB 2 with private messages and usergroups, downloads, web links, reviews,
 content pages, encyclopedias, FAQ and journals, search, Top 10, members list, statistics, feedback,
-advertising with banners and client accounts, and the administration of all that. Newsletter, IP bans,
-referers and backup come next; see [PLAN.md](PLAN.md).
+advertising with banners and client accounts, newsletter, IP bans, referers, backup and optimization, and the
+administration of all that. A last check of security and speed comes next; see [PLAN.md](PLAN.md).
 
 ## Run it
 
@@ -36,6 +36,10 @@ Registration needs e-mail. Set the site's address and the administrator's e-mail
 data file, where you can read them:
 
     docker compose exec rust-nuke sh -c 'cat /data/mail/*'
+
+**Backup:** *Administration → Backup DB* downloads the whole site as one file. Keep it private: it holds the
+members' addresses and password hashes. To restore it, stop the site, put the file in the data folder as
+`rustnuke.db`, delete `rustnuke.db-wal` and `rustnuke.db-shm` there, and start the site again.
 
 For HTTPS, put any reverse proxy in front and let it pass the `Host` header on.
 

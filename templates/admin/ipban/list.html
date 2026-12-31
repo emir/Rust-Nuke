@@ -1,0 +1,15 @@
+{% import "admin/ipban/parts.html" as p %}{% call p::head() %}{% endcall %}
+{% call p::form("Ban a new IP Address", b, "", "Ban this IP") %}{% endcall %}
+{% if !bans.is_empty() %}<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "Banned IP Addresses"|t }}</b></span><br><br></div>
+<div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5 mx-auto">
+<tr>
+<td class="px-1 bar2">&nbsp;<b>{{ "Banned IP Addresses"|t }}</b>&nbsp;</td><td class="px-1 bar2">&nbsp;<b>{{ "Reason"|t }}</b>&nbsp;</td><td class="px-1 bar2 text-center">&nbsp;<b>{{ "Ban Date"|t }}</b>&nbsp;</td><td class="px-1 bar2 text-center">&nbsp;<b>{{ "Functions"|t }}</b>&nbsp;</td></tr>
+{% for x in bans %}<tr>
+<td class="px-1 bar2">&nbsp;{{ x.address }}</td><td class="px-1 bar2 text-center">&nbsp;{{ x.reason }}&nbsp;</td><td class="px-1 bar2 text-center whitespace-nowrap">&nbsp;{{ x.date() }}&nbsp;</td><td class="px-1 bar2 text-center">&nbsp;<a href="/admin/ipban/{{ x.id }}"><img src="/static/images/edit.gif" alt="{{ "Edit"|t }}" title="{{ "Edit"|t }}" class="inline align-middle"></a>&nbsp;<a href="/admin/ipban/{{ x.id }}/delete"><img src="/static/images/unban.gif" alt="{{ "UnBan"|t }}" title="{{ "UnBan"|t }}" class="inline align-middle"></a>&nbsp;</td></tr>
+{% endfor %}</table>
+</div>
+</section>
+{% endif %}

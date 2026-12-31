@@ -19,7 +19,7 @@
 {% else %}{{ "You are not subscriber of"|t }} {{ site }}.
 {% endif %}{% endif %}{% if admin %}<br><br><div class="table-box mx-auto w-fit text-left my-1">
 <div class="text-center">
-<span class="title">{{ "Administration Functions"|t }}</span><br><br>{% if !m.last_ip.is_empty() %}{{ "Last user IP:"|t }} <b>{{ m.last_ip }}</b><br><br>{% endif %}[ <a href="/admin/your-account/{{ m.id }}">{{ "Edit User"|t }}</a> ]<br><br>{% let k = karma[m.karma as usize] %}{{ "User Karma:"|t }} {% call ui::karma(m.karma, "") %}{% endcall %} ({{ k.0|t }})<br>({{ k.1|t }})</div>
+<span class="title">{{ "Administration Functions"|t }}</span><br><br>{% if !m.last_ip.is_empty() %}{{ "Last user IP:"|t }} <b>{{ m.last_ip }}</b><br><br>{% endif %}[ {% if ban && !m.last_ip.is_empty() %}<a href="/admin/ipban?ip={{ m.last_ip|urlencode_strict }}">{{ "Ban This IP"|t }}</a> | {% endif %}<a href="/admin/your-account/{{ m.id }}">{{ "Edit User"|t }}</a> ]<br><br>{% let k = karma[m.karma as usize] %}{{ "User Karma:"|t }} {% call ui::karma(m.karma, "") %}{% endcall %} ({{ k.0|t }})<br>({{ k.1|t }})</div>
 <br><br><div class="table-box mx-auto w-fit text-left my-1">
 <div class="text-center">
 <b>{{ "Change Karma for User"|t }} <i>{{ m.username }}</i></b><br><br><form method="post" action="/admin/your-account/{{ m.id }}/karma">{% for (name, _) in *karma %}{% if loop.index0 as i64 != m.karma %}<button class="icon" name="karma" value="{{ loop.index0 }}" title="{{ name|t }}" aria-label="{{ name|t }}">{% call ui::karma(loop.index0, "mx-1") %}{% endcall %}</button>{% endif %}{% endfor %}</form></div>

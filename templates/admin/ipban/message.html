@@ -1,0 +1,5 @@
+{% import "admin/ipban/parts.html" as p %}{% call p::head() %}{% endcall %}
+<section class="table-box">
+<div class="text-center">{% if error.is_empty() %}{{ "Success!!"|t }}<br><br>{{ "The IP address"|t }} <b>{{ address }}</b> {{ "has been banned from this site"|t }}{% else %}
+<b>{{ "ERROR:"|t }}</b> {{ error|t }}<br><br>{{ "IP address entered:"|t }} <b>{{ address }}</b>{% endif %}<br><br>[ <a href="/admin/ipban">{{ "Go Back"|t }}</a> ]</div>
+</section>

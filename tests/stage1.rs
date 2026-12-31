@@ -78,7 +78,8 @@ async fn forms_from_other_sites_are_refused() {
 const SUPER_PAGES: &[&str] = &["/admin/preferences", "/admin/modules", "/admin/modules/News", "/admin/modules/FAQ/home", "/admin/blocks", "/admin/blocks/1",
     "/admin/blocks/1/show", "/admin/blocks/1/status", "/admin/headlines", "/admin/headlines/1", "/admin/headlines/1/delete", "/admin/messages",
     "/admin/messages/1", "/admin/messages/1/delete", "/admin/authors", "/admin/authors/1", "/admin/backup",
-    "/admin/advertising", "/admin/advertising/clients/add", "/admin/advertising/positions", "/admin/advertising/terms", "/admin/advertising/plans"];
+    "/admin/advertising", "/admin/advertising/clients/add", "/admin/advertising/positions", "/admin/advertising/terms", "/admin/advertising/plans",
+    "/admin/newsletter", "/admin/ipban", "/admin/ipban?ip=192.0.2.4", "/admin/referers", "/admin/optimize"];
 
 #[tokio::test]
 async fn rights_of_administrators() {

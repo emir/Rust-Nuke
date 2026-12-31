@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO banned_ips (address, reason, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO UPDATE SET reason = ?2, created_at = ?3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "2e76b902bd801581a189f766633ba224e7bb013a4ff62a579e83ff310da025cd"
+}

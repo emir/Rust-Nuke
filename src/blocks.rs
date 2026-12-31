@@ -339,6 +339,7 @@ pub async fn upkeep(app: &crate::App) -> std::result::Result<(), Box<dyn std::er
     let (hour, life) = (now - 3600, now - crate::auth::SESSION_LIFE);
     sqlx::query!("DELETE FROM online WHERE last_seen < ?", hour).execute(db).await?;
     sqlx::query!("DELETE FROM sessions WHERE last_seen < ?", life).execute(db).await?;
+    sqlx::query!("DELETE FROM ad_sessions WHERE expires_at <= ?", now).execute(db).await?;
     let (day, minutes) = (now - 86400, now - 600);
     sqlx::query!("DELETE FROM pending_users WHERE created_at < ?", day).execute(db).await?;
     sqlx::query!("DELETE FROM broadcasts WHERE created_at < ?", minutes).execute(db).await?;

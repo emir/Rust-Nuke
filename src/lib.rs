@@ -29,6 +29,7 @@ pub mod statistics;
 pub mod surveys;
 pub mod text;
 pub mod top;
+pub mod visits;
 pub mod web;
 
 use config::Config;

@@ -5,13 +5,16 @@ mod blocks;
 mod catalog;
 mod categories;
 mod content;
+mod database;
 mod encyclopedia;
 mod faq;
 mod forums;
 mod groups;
+mod ipban;
 mod messages;
 mod moderation;
 mod modules;
+mod newsletter;
 mod preferences;
 mod reviews;
 mod stories;
@@ -25,7 +28,7 @@ use crate::{
     members::{account_problem, clean_url}, modules as registry, web::{self, Notice, SignIn},
 };
 use askama::Template;
-use axum::{Router, extract::Path, http::StatusCode, response::{IntoResponse, Redirect, Response}, routing::get};
+use axum::{Router, http::StatusCode, response::{IntoResponse, Redirect, Response}, routing::get};
 
 pub fn router() -> Router {
     Router::new()
@@ -39,13 +42,16 @@ pub fn router() -> Router {
         .merge(catalog::router())
         .merge(categories::router())
         .merge(content::router())
+        .merge(database::router())
         .merge(encyclopedia::router())
         .merge(faq::router())
         .merge(forums::router())
         .merge(groups::router())
+        .merge(ipban::router())
         .merge(messages::router())
         .merge(moderation::router())
         .merge(modules::router())
+        .merge(newsletter::router())
         .merge(preferences::router())
         .merge(reviews::router())
         .merge(stories::router())
@@ -53,7 +59,6 @@ pub fn router() -> Router {
         .merge(surveys::router())
         .merge(topics::router())
         .merge(users::router())
-        .route("/{panel}", get(later))
 }
 
 /// Site-wide panels, for Super Users: address, icon, label.
@@ -97,20 +102,6 @@ async fn menu(AdminCtx(ctx, admin): AdminCtx) -> Result {
         news: if admin.manages("News") { Some(stories::overview(&ctx).await?) } else { None }, polls, poll,
     };
     ctx.page(&t("Administration"), page).await
-}
-
-/// Panels of later stages. Rights are checked already.
-async fn later(AdminCtx(ctx, admin): AdminCtx, Path(path): Path<String>) -> Result {
-    let label = if let Some((_, _, label)) = PANELS.iter().find(|p| p.0 == path) {
-        if !admin.is_super { return denied(&ctx, None).await }
-        *label
-    } else if let Some((m, (_, label))) = registry::by_path(&path).and_then(|m| Some((m, m.panel?))) {
-        if !admin.manages(m.name) { return denied(&ctx, Some(m.title)).await }
-        label
-    } else {
-        return web::not_found(&ctx).await;
-    };
-    ctx.page(&t(label), Notice { title: &t(label), text: t("This panel has not been built yet."), back: "/admin" }).await
 }
 
 #[derive(Template)]

@@ -1,0 +1,8 @@
+{% import "macros.html" as m %}{% call m::head("HTTP Referers") %}{% endcall %}
+<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Who's linking our site?"|t }}</h2>
+{% if !list.is_empty() %}<table class="w-full border-separate border-spacing-0.5">{% for (id, url) in list %}<tr><td class="bar2 px-1">{{ id }}</td><td class="bar2 px-1 break-all"><a href="{{ url }}" target="_blank" rel="noopener noreferrer nofollow">{{ url }}</a></td></tr>{% endfor %}</table>
+{% endif %}<form method="post">
+<p class="text-center mt-2"><button class="btn">{{ "Delete Referers"|t }}</button></p>
+</form>
+</section>

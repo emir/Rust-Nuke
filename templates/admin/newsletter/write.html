@@ -1,0 +1,13 @@
+{% import "macros.html" as m %}{% call m::head("Newsletter") %}{% endcall %}
+<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Newsletter"|t }}</h2>
+<form method="post">
+<div class="flex flex-col gap-3 items-start">
+<p><b>{{ "From:"|t }}</b> {{ site }}</p>
+<p><label for="subject" class="font-bold">{{ "Subject:"|t }}</label><br><input type="text" name="subject" id="subject" class="field w-[350px] max-w-full" maxlength="200"></p>
+<p><label for="content" class="font-bold">{{ "Content:"|t }}</label><br><textarea name="content" id="content" rows="10" class="field !h-auto w-[350px] max-w-full"></textarea></p>
+<fieldset><legend class="font-bold">{{ "What do you want to send?"|t }}</legend><label class="flex items-center gap-1"><input type="radio" name="type" value="newsletter" class="radio" checked> {{ "A Newsletter to subscribed users only"|t }} ({{ subscribed }} {{ "Subscribed Users"|t }})</label><label class="flex items-center gap-1"><input type="radio" name="type" value="massmail" class="radio"> {{ "A Massive e-mail to ALL users"|t }} ({{ all }} {{ "Users"|t }})</label></fieldset>
+<button class="btn">{{ "Preview"|t }}</button>
+</div>
+</form>
+</section>

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE OR REPLACE banned_ips SET address = ?, reason = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "c0a6f024ddae649fbaf51f0ef136a37198ce8ba97f876ca5cac316e6224473ae"
+}

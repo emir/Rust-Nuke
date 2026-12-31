@@ -1,0 +1,11 @@
+{% macro head() %}<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "IP Ban System"|t }}</b></span></div>
+<p class="mt-2 text-center">[ <a href="/admin">{{ "Administration Menu"|t }}</a>&nbsp;]</p>
+</section>{% endmacro head %}
+{% macro form(title, b, reason, button) %}<section class="table-box">
+<div class="text-center">
+<b>{{ title|t }}</b><br><br><form method="post">
+{% for v in b.v4 %}{% if !loop.first %} . {% endif %}<input type="text" name="ip{{ loop.index }}" class="field w-[28px] max-w-full" maxlength="3" value="{{ v }}" aria-label="ip{{ loop.index }}">{% endfor %}<br><br>{{ "or IPv6:"|t }} <input type="text" name="ip6" class="field w-[210px] max-w-full" maxlength="50" value="{{ b.v6 }}" aria-label="IPv6"><br><br><b>{{ "Reason"|t }}</b><br><input type="text" name="reason" class="field w-[350px] max-w-full" maxlength="255" value="{{ reason }}" aria-label="{{ "Reason"|t }}"><br><br><button class="btn">{{ button|t }}</button><br><br>{{ "Character * is accepted as the last number, but this will ban a complete Class C network. Use it carefully and only in extreme cases."|t }} {{ "An IPv6 address is banned together with its /64 network, which usually belongs to one visitor."|t }}</form>
+</div>
+</section>{% endmacro form %}

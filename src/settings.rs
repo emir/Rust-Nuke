@@ -103,6 +103,8 @@ settings! {
     pm_inbox: i64 = 100;
     pm_sentbox: i64 = 100;
     pm_savebox: i64 = 100;
+    optimize_runs: i64 = 0;
+    optimize_saved: i64 = 0;
 }
 
 impl Settings {

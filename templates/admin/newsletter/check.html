@@ -1,0 +1,19 @@
+{% import "macros.html" as m %}{% call m::head("Newsletter") %}{% endcall %}
+<section class="table-box">
+<div class="text-center mb-6">{% if all %}<h2 class="font-bold mb-6">{{ "Massive Email"|t }}</h2><p>{{ "You're about to send a Massive e-mail to ALL registered users."|t }}<br><b>{{ count }}</b> {{ "Users will receive this Mail."|t }}<br><i><b>{{ "Please note that some users may feel disturbed by massive email and may consider this as Spam!"|t }}</b></i></p>{% else %}<h2 class="font-bold mb-6">{{ "Newsletter"|t }}</h2><p>{{ "You're about to send a Newsletter to subscribed users."|t }}<br><b>{{ count }}</b> {{ "Users will receive this Newsletter."|t }}</p>{% endif %}{% if empty %}<p class="mt-3"><b>{{ "ERROR:"|t }}</b> {{ "You must enter a subject and a message."|t }}</p>{% endif %}<p class="mt-3"><b>{{ "Please review and check your text:"|t }}</b></p></div>
+<form method="post" action="/admin/newsletter/send">
+<input type="hidden" name="type" value="{% if all %}massmail{% else %}newsletter{% endif %}">
+<div class="flex flex-col gap-3 items-start">
+<p><b>{{ "From:"|t }}</b> {{ site }}</p>
+<p><label for="subject" class="font-bold">{{ "Subject:"|t }}</label><br><input type="text" name="subject" id="subject" class="field w-[350px] max-w-full" maxlength="200" value="{{ subject }}"></p>
+<p><label for="content" class="font-bold">{{ "Content:"|t }}</label><br><textarea name="content" id="content" rows="10" class="field !h-auto w-[350px] max-w-full">
+{{ content }}</textarea></p>
+<p class="mt-6"><b>{% if all %}{{ "Are you sure to send this Massive Email now?"|t }}{% else %}{{ "Are you sure to send this Newsletter now?"|t }}{% endif %}</b></p>
+<p><button class="btn">{{ "Send"|t }}</button> &nbsp;&nbsp; [ <a href="/admin/newsletter">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</div>
+</form>
+</section>
+{% if count > 500 %}<section class="table-box">
+<p class="text-center"><i>{{ "WARNING! There are many users that will receive this text. It is sent in the background and this can take some minutes to complete!"|t }}</i></p>
+</section>
+{% endif %}

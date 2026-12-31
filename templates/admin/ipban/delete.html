@@ -1,0 +1,4 @@
+{% import "admin/ipban/parts.html" as p %}{% call p::head() %}{% endcall %}
+<section class="table-box">
+<div class="text-center">{{ "Are you sure you want to UNBAN the following IP address:"|t }} <b>{{ address }}</b><br><br><form method="post">[ <button class="link">{{ "Yes"|t }}</button> | <a href="/admin/ipban">{{ "No"|t }}</a> ]</form></div>
+</section>

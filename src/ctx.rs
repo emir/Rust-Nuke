@@ -1,5 +1,5 @@
 //! Everything known about the request being answered: site, visitor, rights.
-use crate::{App, advertising, auth, blocks::{self, Shown}, db::now, error::{AppError, Result}, members::{self, Activity}, settings::Settings, statistics};
+use crate::{App, advertising, auth, blocks::{self, Shown}, db::now, error::{AppError, Result}, members::{self, Activity}, settings::Settings, statistics, visits};
 use askama::Template;
 use axum::{
     extract::{ConnectInfo, FromRequest, FromRequestParts, Request, State},
@@ -150,6 +150,8 @@ pub async fn middleware(State(app): State<App>, mut req: Request, next: Next) ->
     let ip = forwarded.filter(|_| proxy)
         .or_else(|| req.extensions().get::<ConnectInfo<SocketAddr>>().map(|c| c.0.ip().to_string()))
         .unwrap_or_else(|| "unknown".into());
+    if let Some(page) = visits::refuse(&app, &ip).await? { return Ok(page) }
+    if let (&Method::GET, Some(from)) = (req.method(), get("referer")) { visits::remember(&app, from, get("host").unwrap_or("")).await? }
     let secure = proxy && get("x-forwarded-proto") == Some("https");
     let (token, agent) = (read_cookie(headers, auth::COOKIE), statistics::agent(get("user-agent").unwrap_or("")));
 

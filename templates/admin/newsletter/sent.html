@@ -1,0 +1,5 @@
+{% import "macros.html" as m %}{% call m::head(head) %}{% endcall %}
+<section class="table-box text-center">
+<p class="font-bold mb-6">{{ head|t }}</p>
+<p><b>{% if all %}{{ "Massive Email to all registered users has been sent."|t }}{% else %}{{ "The Newsletter has been sent."|t }}{% endif %}</b></p>
+</section>

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM referers WHERE id <= (SELECT id FROM referers ORDER BY id DESC LIMIT 1 OFFSET ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "dde9ff01fd09f8d2be3e05bcc3b8e3014b3d2e32af11bbd9d46091b0a056724e"
+}
