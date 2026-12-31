@@ -1,16 +1,16 @@
 {
   "db_name": "SQLite",
-  "query": "SELECT title FROM modules WHERE name = ?",
+  "query": "SELECT click_url FROM banners WHERE id = ? AND code IS NULL AND click_url <> ''",
   "describe": {
     "columns": [
       {
-        "name": "title",
+        "name": "click_url",
         "ordinal": 0,
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "modules",
-            "name": "title"
+            "table": "banners",
+            "name": "click_url"
           }
         }
       }
@@ -22,5 +22,5 @@
       false
     ]
   },
-  "hash": "77f6aea27c2f185593195f3a515ffebffb8f311a480c4248ae875faaed802dc6"
+  "hash": "8c88d529d1884930f82804fc05c0156192f2d19933e2b5f3c2cfc27a6d596306"
 }

@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT EXISTS (SELECT 1 FROM ad_clients WHERE id = ?) AND EXISTS (SELECT 1 FROM ad_positions WHERE number = ?) AS \"ok!: bool\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "ok!: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fa7cd191d2763ea8aa919ce3c2cbf8fb850c3ac3ae89b25503ddcfe8927c722d"
+}

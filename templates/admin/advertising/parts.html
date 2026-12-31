@@ -1,0 +1,31 @@
+{% macro icon(name, label) %}<img src="/static/images/{{ name }}.gif" alt="{{ label|t }}" title="{{ label|t }}" class="inline align-middle">{% endmacro icon %}
+{# edit, switch on or off, delete #}
+{% macro functions(url, active) %}&nbsp;<a href="{{ url }}">{% call icon("edit", "Edit") %}{% endcall %}</a> <form method="post" action="{{ url }}/toggle" class="inline"><button class="icon">{% if active %}{% call icon("inactive", "Deactivate") %}{% endcall %}{% else %}{% call icon("active", "Activate") %}{% endcall %}{% endif %}</button></form> <a href="{{ url }}/delete">{% call icon("delete", "Delete") %}{% endcall %}</a>&nbsp;{% endmacro functions %}
+{% macro both(url) %}&nbsp;<a href="{{ url }}">{% call icon("edit", "Edit") %}{% endcall %}</a> <a href="{{ url }}/delete">{% call icon("delete", "Delete") %}{% endcall %}</a>&nbsp;{% endmacro both %}
+{% macro heads(names) %}<tr>
+{% for h in names %}<td class="px-1 bar2 text-center"><b>{{ h|t }}</b></td>{% endfor %}</tr>{% endmacro heads %}
+{% macro input(name, value, width, max, label) %}<input type="text" name="{{ name }}" class="field {{ width }} max-w-full" maxlength="{{ max }}" value="{{ value }}" aria-label="{{ label|t }}">{% endmacro input %}
+{% macro row(label, name, value, width, max) %}<tr>
+<td class="px-1">{{ label|t }}</td><td class="px-1">{% call input(name, value, width, max, label) %}{% endcall %}</td></tr>{% endmacro row %}
+{% macro size(width, height) %}{{ "Width:"|t }} {% call input("ad_width", width, "w-[28px]", 4, "Width") %}{% endcall %} &nbsp; {{ "Height:"|t }} {% call input("ad_height", height, "w-[28px]", 4, "Height") %}{% endcall %} &nbsp; {{ "(size in pixels)"|t }}{% endmacro size %}
+{% macro active(on) %}<tr>
+<td class="px-1">{{ "Activate:"|t }}</td><td class="px-1"><input type="radio" name="active" value="1" class="radio inline-block align-middle"{% if on %} checked{% endif %} aria-label="{{ "Yes"|t }}">{{ "Yes"|t }}&nbsp;&nbsp;<input type="radio" name="active" value="0" class="radio inline-block align-middle"{% if !on %} checked{% endif %} aria-label="{{ "No"|t }}">{{ "No"|t }}</td></tr>{% endmacro active %}
+{% macro plan(p, status, button) %}<div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5">
+{% call row("Plan Name:", "name", p.name, "w-[280px]", 100) %}{% endcall %}
+<tr>
+<td class="px-1">{{ "Plan Description:"|t }}</td><td class="px-1"><textarea name="description" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Plan Description"|t }}">{{ p.description }}</textarea></td></tr>
+{% call row("Delivery Quantity:", "delivery", p.quantity, "w-[70px]", 30) %}{% endcall %}
+<tr>
+<td class="px-1">{{ "Delivery Mode:"|t }}</td><td class="px-1"><select name="type" class="field max-w-full" aria-label="{{ "Delivery Mode"|t }}">{% for (n, label) in UNITS %}<option value="{{ n }}"{% if n == p.unit %} selected{% endif %}>{{ label|t }}</option>{% endfor %}</select></td></tr>
+{% call row("Price:", "price", p.price, "w-[70px]", 30) %}{% endcall %}
+<tr>
+<td class="px-1">{{ "Buy Links:"|t }}</td><td class="px-1"><textarea name="buy_links" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Buy Links"|t }}">{{ p.buy_links }}</textarea></td></tr>
+<tr>
+<td class="px-1">{{ status|t }}</td><td class="px-1"><input type="radio" name="status" value="1" class="radio inline-block align-middle"{% if p.active %} checked{% endif %} aria-label="{{ "Active"|t }}"> {{ "Active"|t }} &nbsp;&nbsp; <input type="radio" name="status" value="0" class="radio inline-block align-middle"{% if !p.active %} checked{% endif %} aria-label="{{ "Inactive"|t }}"> {{ "Inactive"|t }}</td></tr>
+<tr>
+<td class="px-1">&nbsp;</td><td class="px-1"><button class="btn">{{ button|t }}</button></td></tr>
+</table>
+</div>
+<br><div class="text-center">
+<i>{{ "Plans are for reference only and will be published at the Advertising module so your clients know what you have to offer, conditions, prices and a link to pay for your service."|t }}</i></div>{% endmacro plan %}

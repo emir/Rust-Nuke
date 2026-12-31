@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO visitors (kind, name, hits) VALUES ('browser', ?, 1), ('os', ?, 1) ON CONFLICT DO UPDATE SET hits = hits + 1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "478ef67d13122952be61fb83dcd0c4d66051427153e9249f84d411aa270b390e"
+}

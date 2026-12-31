@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO banners (client_id, position, name, code, image_url, width, height, click_url, alt, purchased, active, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 12
+    },
+    "nullable": []
+  },
+  "hash": "b9da8454b8dd66a87ff2471754f81eecd33fd9a4e443a2b897037be227ce36f3"
+}

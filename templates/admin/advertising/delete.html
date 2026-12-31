@@ -1,0 +1,12 @@
+{% import "admin/advertising/parts.html" as p %}{% import "advertising/parts.html" as a %}<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "Delete Banner"|t }}</b></span><br><br>{% call a::show(b) %}{% endcall %}
+<br><br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+{% call p::heads(["Banner Name", "Impressions", "Imp. Left", "Clicks", "% Clicks", "Client Name"]) %}{% endcall %}
+<tr>
+<td class="px-1 text-center">{{ b.name }}</td><td class="px-1 text-center">{{ b.made }}</td><td class="px-1 text-center">{{ b.left() }}</td><td class="px-1 text-center">{{ b.clicks }}</td><td class="px-1 text-center">{{ b.percent() }}%</td><td class="px-1 text-center">{{ client }}</td></tr>
+</table>
+</div>
+<br>{{ "Are you sure you want to delete this Banner?"|t }}<br><br><form method="post">[ <a href="/admin/advertising">{{ "No"|t }}</a> | <button class="link">{{ "Yes"|t }}</button> ]</form></div>
+</section>

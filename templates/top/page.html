@@ -1,0 +1,11 @@
+<section class="table-box">
+<h1 class="title text-center">{{ "Welcome to the TOP page for"|t }} {{ site }}!</h1>
+</section>
+<section class="table-box">
+{% for l in lists %}<div class="p-2.5">
+<h2 class="option mb-3">{{ l.title }}</h2>
+<ul>
+{% for r in l.rows %}<li><b class="text-[13px]">&middot;</b>&nbsp;{{ loop.index }}: <a href="{{ r.url }}">{{ r.name }}</a>{{ r.note }} - ({{ r.value }} {{ l.unit|t }})</li>
+{% endfor %}</ul>
+</div>
+{% endfor %}</section>

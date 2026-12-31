@@ -153,7 +153,7 @@ async fn add(ctx: Ctx, k: Kind, form: Fields) -> Result {
     let user = ctx.user.as_ref();
     let (user_id, name) = (user.map(|u| u.id), user.map_or("", |u| u.username.as_str()));
     let mut tx = db::write(&ctx.app.db).await?;
-    if let Some(problem) = i.problem(&mut tx, k, 0).await? { return says(&ctx, k, true, problem).await }
+    if let Some(problem) = i.problem(&mut tx, k, 0).await? { drop(tx); return says(&ctx, k, true, problem).await }
     sqlx::query!(
         "INSERT INTO catalog_items (kind, category_id, title, url, description, author, email, file_size, version, homepage, submitter_id, submitter, hits, approved, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)",
@@ -198,7 +198,7 @@ async fn save(ctx: Ctx, k: Kind, id: i64, form: Fields) -> Result {
     let hits = if form.has("hits") { form.int("hits").max(0) } else { old.hits };
     let now = now();
     let mut tx = db::write(&ctx.app.db).await?;
-    if let Some(problem) = i.problem(&mut tx, k, id).await? { return says(&ctx, k, true, problem).await }
+    if let Some(problem) = i.problem(&mut tx, k, id).await? { drop(tx); return says(&ctx, k, true, problem).await }
     sqlx::query!(
         "UPDATE catalog_items SET category_id = ?, title = ?, url = ?, description = ?, author = ?, email = ?, file_size = ?, version = ?, homepage = ?, hits = ? WHERE id = ?",
         i.category_id, i.title, i.url, i.description, i.author, i.email, i.file_size, i.version, i.homepage, hits, id

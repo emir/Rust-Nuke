@@ -1,0 +1,14 @@
+<section class="table-box">
+{% if list.is_empty() %}<div class="text-center">{{ "Sorry at this time we don't have any advertising plans available."|t }}<br><br>[ <a href="/advertising">{{ "Go Back"|t }}</a> ]</div>
+{% else %}{{ "The following list shows our advertising plans, prices and a direct link to buy your ads:"|t }}<br><br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+<tr>
+<td class="px-1 bar2 text-center whitespace-nowrap"><b>{{ "Plan Name"|t }}</b></td><td class="px-1 bar2">&nbsp;<b>{{ "Description"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Quantity"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Price"|t }}</b></td><td class="px-1 bar2 text-center whitespace-nowrap"><b>{{ "Buy Links"|t }}</b></td></tr>
+{% for p in list %}<tr>
+<td class="px-1 align-top"><b>{{ p.name }}</b></td><td class="px-1">{{ p.html()|safe }}</td><td class="px-1"><div class="text-center">{{ p.quantity }}<br>{{ p.unit_name() }}</div>
+</td><td class="px-1">{{ p.price }}</td><td class="px-1 whitespace-nowrap"><div class="text-center">
+{{ p.buy_links|safe }}</div>
+</td></tr>
+{% endfor %}</table>
+</div>
+{% endif %}</section>

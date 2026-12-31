@@ -28,7 +28,8 @@ async fn find(ctx: &Ctx, me: &Admin, id: i64) -> Result<Author> {
     }
 }
 
-fn rights() -> impl Iterator<Item = &'static Module> { modules::ALL.iter().filter(|m| m.panel.is_some()) }
+/// Banners can hold any HTML, so they stay with the Super Users.
+fn rights() -> impl Iterator<Item = &'static Module> { modules::ALL.iter().filter(|m| m.panel.is_some() && m.name != super::advertising::MODULE) }
 
 #[derive(Template)]
 #[template(path = "admin/authors.html")]
@@ -71,7 +72,7 @@ async fn add(SuperCtx(ctx): SuperCtx, form: Fields) -> Result {
     };
     let is_super = form.yes("super");
     let new = sqlx::query!("INSERT INTO admins (user_id, is_super) VALUES (?, ?) ON CONFLICT DO NOTHING", id, is_super).execute(&mut *tx).await?;
-    if new.rows_affected() == 0 { return problem(&ctx, t("This member is an administrator already"), "/admin/authors").await }
+    if new.rows_affected() == 0 { drop(tx); return problem(&ctx, t("This member is an administrator already"), "/admin/authors").await }
     grant(&mut tx, id, &form).await?;
     tx.commit().await?;
     go("/admin/authors")

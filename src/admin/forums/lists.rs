@@ -72,7 +72,7 @@ async fn upload(AdminCtx(ctx, _): AdminCtx, mut form: Multipart) -> Result {
     let here = format!("/admin/forums/{list}/{id}");
     let mut tx = db::write(&ctx.app.db).await?;
     let added = match &file { Some((name, image)) => add_image(&mut tx, name, image).await?, None => None };
-    let Some(image) = added else { return problem(&ctx, "Upload picture", "The picture must be a small GIF, PNG or JPEG file.", (&here, "this page")).await };
+    let Some(image) = added else { drop(tx); return problem(&ctx, "Upload picture", "The picture must be a small GIF, PNG or JPEG file.", (&here, "this page")).await };
     tx.commit().await?;
     go(&format!("{here}?image={image}"))
 }
@@ -167,7 +167,7 @@ async fn save_smiley(AdminCtx(ctx, _): AdminCtx, Path(id): Path<i64>, form: Fiel
     let Some(image) = image.filter(|_| !code.is_empty()) else { return problem(&ctx, SMILIES.1, "You must enter a code and choose a picture.", SMILIES).await };
     let mut tx = db::write(&ctx.app.db).await?;
     if sqlx::query_scalar!(r#"SELECT EXISTS (SELECT 1 FROM forum_smilies WHERE code = ? AND id <> ?) AS "e!: bool""#, code, id).fetch_one(&mut *tx).await? {
-        return problem(&ctx, SMILIES.1, "There is another smiley with this code.", SMILIES).await;
+        drop(tx); return problem(&ctx, SMILIES.1, "There is another smiley with this code.", SMILIES).await;
     }
     if id == 0 {
         sqlx::query!("INSERT INTO forum_smilies (code, image, emotion) VALUES (?, ?, ?)", code, image, emotion).execute(&mut *tx).await?;
@@ -238,7 +238,7 @@ async fn import(AdminCtx(ctx, _): AdminCtx, mut form: Multipart) -> Result {
         ).execute(&mut *tx).await?;
         added += 1;
     }
-    if added == 0 { return problem(&ctx, SMILIES.1, "None of the pictures of this pack was found. Nothing has been changed.", SMILIES).await }
+    if added == 0 { drop(tx); return problem(&ctx, SMILIES.1, "None of the pictures of this pack was found. Nothing has been changed.", SMILIES).await }
     for image in old.iter().chain(known.iter().map(|k| &k.0)) { drop_image(&mut tx, image).await? }
     tx.commit().await?;
     let mut text = t("The Smiley Pack was imported successfully!");

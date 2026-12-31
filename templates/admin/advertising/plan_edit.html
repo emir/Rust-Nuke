@@ -1,0 +1,7 @@
+{% import "admin/advertising/parts.html" as x %}<section class="table-box">
+<form method="post">
+<div class="text-center">
+<span class="title"><b>{{ "Advertising Plan Edit"|t }}</b></span></div>
+<br><br>{% call x::plan(p, "Status:", "Save Changes") %}{% endcall %}
+</form>
+</section>

@@ -47,7 +47,7 @@ async fn store(ctx: &Ctx, id: Option<i64>, title: &str, back: &str) -> Result {
     if title.is_empty() { return say(ctx, "You must complete all compulsory fields", back).await }
     let mut tx = db::write(&ctx.app.db).await?;
     if sqlx::query_scalar!(r#"SELECT EXISTS (SELECT 1 FROM categories WHERE title = ? AND id IS NOT ?) AS "e!: bool""#, title, id).fetch_one(&mut *tx).await? {
-        return say(ctx, "This Category already exists!", back).await;
+        drop(tx); return say(ctx, "This Category already exists!", back).await;
     }
     match id {
         Some(id) => sqlx::query!("UPDATE categories SET title = ? WHERE id = ?", title, id).execute(&mut *tx).await?,

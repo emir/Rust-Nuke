@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM ad_clients WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "dea67c08f8c5224e57d25d797e9365e19ef3ec6b20e2216cb1bc825eeaf0b617"
+}

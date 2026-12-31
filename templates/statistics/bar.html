@@ -1,0 +1,4 @@
+{% macro bar(width, alt) %}<img src="/static/themes/DeepBlue/images/leftbar.gif" width="7" height="15" alt="{{ alt }}" class="inline h-[15px]"><img src="/static/themes/DeepBlue/images/mainbar.gif" width="{{ width }}" height="15" alt="" class="inline h-[15px] max-w-none" style="width:{{ width }}px"><img src="/static/themes/DeepBlue/images/rightbar.gif" width="7" height="15" alt="" class="inline h-[15px]">{% endmacro bar %}
+{% macro head(site) %}<section class="table-box">
+<h1 class="title text-center">{{ site }} {{ "Access Statistics"|t }}</h1>
+</section>{% endmacro head %}

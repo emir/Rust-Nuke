@@ -1,0 +1,45 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT u.username AS \"url!: String\", u.username AS \"name!\", COUNT(*) AS \"n!: i64\" FROM users u JOIN stories s ON s.author_id = u.id WHERE live AND author_id IS NOT admin_id GROUP BY u.id ORDER BY 3 DESC, u.id LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "url!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "8656012bc05d520a0a3af1ab1aec528da01d1a33e64ae2fdc63ac25fc65174e2"
+}

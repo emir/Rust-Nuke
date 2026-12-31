@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM ad_sessions WHERE token_hash = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "320715696b03e6bf09f92bb72cabe9363454f10cb64bf576b6a97ab0cdd3fbe3"
+}

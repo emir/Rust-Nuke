@@ -87,7 +87,7 @@ async fn save(AdminCtx(ctx, _): AdminCtx, Path(id): Path<i64>, form: Fields) -> 
     let (link, url) = (cut(form.get("name"), 30), clean_url(form.get("url")));
     let mut tx = db::write(&ctx.app.db).await?;
     if sqlx::query_scalar!(r#"SELECT EXISTS (SELECT 1 FROM topics WHERE name = ? AND id <> ?) AS "e!: bool""#, name, id).fetch_one(&mut *tx).await? {
-        return problem(&ctx, "This topic already exists.", &back).await;
+        drop(tx); return problem(&ctx, "This topic already exists.", &back).await;
     }
     sqlx::query!("UPDATE topics SET name = ?, title = ?, image = ? WHERE id = ?", name, title, image, id).execute(&mut *tx).await?;
     if !link.is_empty() && !url.is_empty() {

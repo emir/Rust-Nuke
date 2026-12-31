@@ -21,14 +21,15 @@ pub fn router(app: App) -> Router {
         .route("/", get(home))
         .route("/login", post(login))
         .route("/logout", get(logout))
-        .merge(crate::account::router()).merge(crate::catalog::router()).merge(crate::content::router()).merge(crate::encyclopedia::router())
+        .merge(crate::account::router()).merge(crate::advertising::router()).merge(crate::avantgo::router()).merge(crate::feedback::router())
+        .merge(crate::search::router()).merge(crate::statistics::router()).merge(crate::top::router())
+        .merge(crate::catalog::router()).merge(crate::content::router()).merge(crate::encyclopedia::router())
         .merge(crate::faq::router()).merge(crate::journal::router()).merge(crate::reviews::router())
         .merge(crate::comments::router())
         .merge(crate::forums::router())
         .merge(crate::news::router())
         .merge(crate::private_messages::router())
         .merge(crate::surveys::router())
-        .route("/{module}", get(module))
         .nest("/admin", admin::router())
         .fallback(async |ctx: Ctx| not_found(&ctx).await)
         .layer(middleware::from_fn_with_state(app, ctx::middleware))
@@ -106,19 +107,26 @@ async fn home(ctx: Ctx) -> Result {
     if modules::by_name(name).is_none() || modules::access(&ctx, name).await? != Access::Granted {
         body += &HomeMissing { admin: ctx.admin.is_some() }.render()?;
     }
-    // Modules join here as they are built.
     body += &match name.as_str() {
+        "Advertising" => crate::advertising::home(&ctx).await?,
+        "AvantGo" => return go("/avantgo"),
         "Content" => crate::content::home(&ctx).await?,
         "Downloads" => crate::catalog::lists::main(&ctx, crate::catalog::Kind::Downloads).await?,
         "Encyclopedia" => crate::encyclopedia::home(&ctx).await?,
         "FAQ" => crate::faq::home(&ctx).await?,
+        "Feedback" => crate::feedback::home(&ctx).await?,
         "Forums" => crate::forums::home(&ctx).await?,
         "Journal" => crate::journal::home(&ctx).await?,
+        "Members_List" => crate::forums::memberlist::home(&ctx).await?,
         "News" => crate::news::index(&ctx).await?,
+        "Recommend_Us" => crate::feedback::recommend(&ctx).await?,
         "Reviews" => crate::reviews::home(&ctx).await?,
+        "Search" => crate::search::home(&ctx).await?,
+        "Statistics" => crate::statistics::home(&ctx).await?,
         "Stories_Archive" => crate::news::archive::months(&ctx).await?,
         "Submit_News" => crate::news::submit::form(&ctx).await?,
         "Surveys" => crate::surveys::list(&ctx).await?,
+        "Top" => crate::top::home(&ctx).await?,
         "Topics" => crate::news::topics::list(&ctx).await?,
         "Web_Links" => crate::catalog::lists::main(&ctx, crate::catalog::Kind::Links).await?,
         _ => String::new(),
@@ -151,14 +159,6 @@ pub async fn too_many_posts(ctx: &Ctx, back: &str) -> Result<Option<Response>> {
     if !limiter.blocked(&ctx.ip) { limiter.hit(&ctx.ip); return Ok(None) }
     let page = ctx.page(&t("Error"), Notice { title: "", text: t("Too many attempts. Please try again later."), back }).await?;
     Ok(Some((StatusCode::TOO_MANY_REQUESTS, page).into_response()))
-}
-
-/// Modules of later stages: the access rules already apply, the content is still to come.
-async fn module(ctx: Ctx, Path(path): Path<String>) -> Result {
-    let Some(m) = modules::by_path(&path) else { return not_found(&ctx).await };
-    enter(&ctx, m.name).await?;
-    let title = sqlx::query_scalar!("SELECT title FROM modules WHERE name = ?", m.name).fetch_one(&ctx.app.db).await?;
-    ctx.page(&title, Notice { title: &title, text: t("This module has not been built yet."), back: "/" }).await
 }
 
 async fn login(ctx: Ctx, form: Fields) -> Result {

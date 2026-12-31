@@ -1,0 +1,155 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT s.id, s.title, author, author_id, admin, admin_id, published_at, topic_id, t.title AS topic, comments_open,\n                 s.title LIKE ?1 ESCAPE '\\' AS \"in_title!: bool\", (intro LIKE ?1 ESCAPE '\\' OR body LIKE ?1 ESCAPE '\\' OR notes LIKE ?1 ESCAPE '\\') AS \"in_text!: bool\",\n                 (SELECT COUNT(*) FROM comments m WHERE m.story_id = s.id AND m.approved) AS \"comments!: i64\"\n               FROM stories s JOIN topics t ON t.id = topic_id\n               WHERE live AND (s.title LIKE ?1 ESCAPE '\\' OR intro LIKE ?1 ESCAPE '\\' OR body LIKE ?1 ESCAPE '\\' OR notes LIKE ?1 ESCAPE '\\')\n                 AND (?2 = 0 OR topic_id = ?2) AND (?3 = 0 OR category_id = ?3) AND (?4 = '' OR admin = ?4) AND published_at >= ?5\n               ORDER BY published_at DESC, s.id DESC LIMIT ?6 OFFSET ?7",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "author",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "author"
+          }
+        }
+      },
+      {
+        "name": "author_id",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "author_id"
+          }
+        }
+      },
+      {
+        "name": "admin",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "admin"
+          }
+        }
+      },
+      {
+        "name": "admin_id",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "admin_id"
+          }
+        }
+      },
+      {
+        "name": "published_at",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "published_at"
+          }
+        }
+      },
+      {
+        "name": "topic_id",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "topic_id"
+          }
+        }
+      },
+      {
+        "name": "topic",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "topics",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "comments_open",
+        "ordinal": 9,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "comments_open"
+          }
+        }
+      },
+      {
+        "name": "in_title!: bool",
+        "ordinal": 10,
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "name": "in_text!: bool",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "comments!: i64",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "c21c4d0122764e705915985fc654539aba517cb03ed09863be64ab0885be0173"
+}

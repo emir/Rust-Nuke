@@ -1,0 +1,33 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT e.id, (SELECT COUNT(*) FROM encyclopedia_terms t WHERE encyclopedia_id = e.id AND (t.title LIKE ?1 ESCAPE '\\' OR t.body LIKE ?1 ESCAPE '\\')) AS \"n!: i64\"\n               FROM encyclopedias e WHERE active ORDER BY e.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "encyclopedias",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "23e27fd58eadd39a8340a76fc3f6279e1af0b04134acaddfdc6e841a703ff18a"
+}

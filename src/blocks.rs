@@ -9,6 +9,7 @@ pub const FILES: &[(&str, &str)] = &[
     ("random_headlines", "Random Headlines"), ("survey", "Survey"), ("forums", "Forums"), ("top10_downloads", "Top 10 Downloads"), ("top10_links", "Top 10 Links"),
     ("reviews", "Reviews"), ("content", "Content"), ("encyclopedia", "Encyclopedia"),
     ("languages", "Languages"), ("login", "Login"), ("modules", "Modules"), ("search", "Search"), ("user_info", "User Info"), ("online", "Who's Online"),
+    ("advertising", "Advertising"), ("total_hits", "Total Hits"),
 ];
 
 #[derive(Clone, Debug)]
@@ -78,6 +79,9 @@ struct LoginBlock;
 #[derive(Template)]
 #[template(path = "blocks/search.html")]
 struct SearchBlock;
+#[derive(Template)]
+#[template(path = "blocks/total_hits.html")]
+struct TotalHitsBlock<'a> { total: i64, since: &'a str }
 #[derive(Template)]
 #[template(path = "blocks/user_info.html")]
 struct UserInfoBlock<'a> { user: Option<&'a str>, anonymous: &'a str, latest: Option<String>, today: i64, yesterday: i64, overall: i64, online: Online, names: Vec<String>, mail: (i64, i64) }
@@ -163,7 +167,10 @@ pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
     let user = ctx.user.as_ref().map(|u| u.username.as_str());
     let (mut class, mut html) = ("p-0.5 break-words", None);
     match (b.kind.as_str(), b.file.as_str()) {
-        ("html" | "rss", _) => html = Some(b.content.clone()).filter(|c| !c.trim().is_empty()),
+        ("html", _) => html = Some(crate::advertising::fill(ctx, &b.content).await?).filter(|c| !c.trim().is_empty()),
+        ("rss", _) => html = Some(b.content.clone()).filter(|c| !c.trim().is_empty()),
+        (_, "advertising") => { class = "p-0.5 text-center"; html = crate::advertising::banner(ctx, crate::advertising::BLOCK).await? }
+        (_, "total_hits") => { class = "p-0.5 text-center"; html = Some(TotalHitsBlock { total: crate::statistics::total(ctx).await?, since: &ctx.settings.start_date }.render()?) }
         (_, "modules") => { class = ""; html = Some(modules_block(ctx).await?) }
         (_, "admin") => { class = ""; html = Some(AdminBlock.render()?) }
         (_, "userbox") => if let Some(u) = &ctx.user {

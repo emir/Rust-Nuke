@@ -1,0 +1,45 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT '/reviews/' || id AS \"url!: String\", title AS \"name!\", hits AS \"n!: i64\" FROM reviews WHERE approved AND hits > 0 ORDER BY hits DESC, id DESC LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "url!: String",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "reviews",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "reviews",
+            "name": "hits"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "acccd770d57e88c7f04d737c1afdd2e4a20d3fe9b11e121f40c5609167585a76"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM ad_sessions WHERE expires_at <= ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "3cbaa77a69ee9bb17ce4e7073d6156cc62b0dc2ac5c5c232639560cf864e0d5f"
+}

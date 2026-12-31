@@ -1,0 +1,45 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT admin AS \"url!: String\", admin AS \"name!\", COUNT(*) AS \"n!: i64\" FROM stories WHERE live AND admin <> '' GROUP BY admin ORDER BY 3 DESC, admin LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "url!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "admin"
+          }
+        }
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "admin"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "d1eaaa2e3171c629059824216a2e479d18c0151f22174e7690747ad89dedce86"
+}

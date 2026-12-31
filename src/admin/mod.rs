@@ -1,4 +1,5 @@
 //! Administration: entry, menu and rights. Each panel has its own file.
+mod advertising;
 mod authors;
 mod blocks;
 mod catalog;
@@ -32,6 +33,7 @@ pub fn router() -> Router {
         .route("/login", get(async || Redirect::to("/admin")).post(login))
         .route("/logout", get(logout))
         .route("/first", axum::routing::post(create_first))
+        .merge(advertising::router())
         .merge(authors::router())
         .merge(blocks::router())
         .merge(catalog::router())
@@ -88,7 +90,7 @@ async fn menu(AdminCtx(ctx, admin): AdminCtx) -> Result {
     let page = Menu {
         site: &ctx.settings.site_name, graphic: ctx.settings.admin_graphic, is_super: admin.is_super,
         panels: rows(PANELS.iter().map(|&(path, icon, label)| Icon { path, icon, label })),
-        modules: rows(registry::ALL.iter().filter(|m| admin.manages(m.name)).filter_map(|m| {
+        modules: rows(registry::ALL.iter().filter(|m| admin.manages(m.name) && (admin.is_super || m.name != advertising::MODULE)).filter_map(|m| {
             m.panel.map(|(icon, label)| Icon { path: m.path, icon, label })
         })),
         home: &ctx.settings.home_module, online: online(&ctx).await?, today, yesterday,
@@ -180,7 +182,7 @@ async fn create_first(ctx: Ctx, form: Fields) -> Result {
     let hash = auth::hash_password(password).await?;
     let mut tx = db::write(&ctx.app.db).await?;
     // Two people may have sent the form; only the first one becomes Super User.
-    if sqlx::query_scalar!(r#"SELECT COUNT(*) AS "n!: i64" FROM admins"#).fetch_one(&mut *tx).await? > 0 { return gate(&ctx).await }
+    if sqlx::query_scalar!(r#"SELECT COUNT(*) AS "n!: i64" FROM admins"#).fetch_one(&mut *tx).await? > 0 { drop(tx); return gate(&ctx).await }
     let now = db::now();
     let id = sqlx::query!(
         "INSERT INTO users (username, email, url, password_hash, created_at) VALUES (?, ?, ?, ?, ?)", name, email, url, hash, now

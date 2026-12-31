@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE ad_plans SET active = NOT active WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "f5fff6ab7ef9746a06448fd72c8f8728c39590ddfa0650dab33b66192f719ebf"
+}

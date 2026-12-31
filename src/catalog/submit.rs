@@ -55,7 +55,7 @@ pub async fn send(ctx: Ctx, k: Kind, form: Fields) -> Result {
     i.description = cut(&i.description, 255);
     let mut tx = crate::db::write(&ctx.app.db).await?;
     // A second copy of a waiting submission has the same address, so it is refused as well.
-    if let Some(problem) = i.problem(&mut tx, k, 0).await? { return page(&ctx, k, &k.title(), Says { bold: problem, text: String::new(), back: Some(add) }).await }
+    if let Some(problem) = i.problem(&mut tx, k, 0).await? { drop(tx); return page(&ctx, k, &k.title(), Says { bold: problem, text: String::new(), back: Some(add) }).await }
     let (kind, now) = (k.key(), now());
     sqlx::query!(
         "INSERT INTO catalog_items (kind, category_id, title, url, description, author, email, file_size, version, homepage, submitter_id, submitter, approved, created_at)
@@ -103,7 +103,7 @@ pub async fn request(ctx: Ctx, k: Kind, id: i64, form: Fields) -> Result {
     // The form for links does not ask for the author.
     if !k.files() { (i.author, i.email) = (item.author, item.email) }
     let mut tx = crate::db::write(&ctx.app.db).await?;
-    if let Some(problem) = i.problem(&mut tx, k, id).await? { return page(&ctx, k, &k.title(), Says { bold: problem, text: String::new(), back: Some(form_page) }).await }
+    if let Some(problem) = i.problem(&mut tx, k, id).await? { drop(tx); return page(&ctx, k, &k.title(), Says { bold: problem, text: String::new(), back: Some(form_page) }).await }
     // One open request for each member and item: the last one counts.
     sqlx::query!("DELETE FROM catalog_changes WHERE item_id = ? AND user_id = ?", id, user.id).execute(&mut *tx).await?;
     sqlx::query!(

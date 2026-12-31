@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT body, country FROM ad_terms",
+  "describe": {
+    "columns": [
+      {
+        "name": "body",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ad_terms",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "country",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ad_terms",
+            "name": "country"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "eb5895ee92b702c1d8b520bb32b7bda32b524a46f52128e30b5aa0613067d9a9"
+}

@@ -1,0 +1,49 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT COALESCE(SUM(hits), 0) AS \"hits!: i64\", COUNT(DISTINCT strftime('%Y', hour * 3600, 'unixepoch')) AS \"years!: i64\", COUNT(DISTINCT strftime('%Y-%m', hour * 3600, 'unixepoch')) AS \"months!: i64\",\n             COUNT(DISTINCT hour / 24) AS \"days!: i64\", COUNT(*) AS \"hours!: i64\" FROM hits",
+  "describe": {
+    "columns": [
+      {
+        "name": "hits!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "years!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "months!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "days!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "hours!: i64",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "685b5da86ff52d2807bba33e1fffde63d476e941f043145ed8100313b8808dff"
+}

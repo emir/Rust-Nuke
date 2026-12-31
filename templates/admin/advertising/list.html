@@ -1,0 +1,25 @@
+{% import "admin/advertising/parts.html" as p %}{% macro table(rows, list) %}<br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+{% call p::heads(["Banner Name", "Client", "Impressions", "Imp. Left", "Clicks", "% Clicks", "Position", "Class", "Functions"]) %}{% endcall %}
+{% for b in rows %}<tr>
+<td class="px-1 text-center">{% if b.code.is_some() %}{{ b.name }}{% else %}<a href="{{ b.image_url }}" target="_blank" rel="noopener">{{ b.name }}</a>{% endif %}</td><td class="px-1 text-center"><a href="/admin/advertising/clients/{{ b.client_id }}">{{ list.client(b) }}</a></td><td class="px-1 text-center">{{ b.made }}</td><td class="px-1 text-center">{{ b.left() }}</td>{% if b.code.is_some() %}<td class="px-1 text-center">N/A</td><td class="px-1 text-center">N/A</td>{% else %}<td class="px-1 text-center">{{ b.clicks }}</td><td class="px-1 text-center">{{ b.percent() }}%</td>{% endif %}<td class="px-1 text-center"><a href="/admin/advertising/positions/{{ b.position }}">{{ list.position(b) }}</a></td><td class="px-1 text-center">{{ b.kind() }}</td><td class="px-1 text-center">{% let url = format!("/admin/advertising/{}", b.id) %}{% call p::functions(url, b.active) %}{% endcall %}</td></tr>
+{% endfor %}</table>
+</div>{% endmacro table %}<section class="table-box">
+<div class="text-center">
+<span class="option"><b>{{ "Current Active Banners"|t }}</b></span></div>
+{% call table(active, self) %}{% endcall %}
+<br><div class="text-center">
+<span class="option"><b>{{ "Inactive Banners"|t }}</b></span></div>
+{% call table(inactive, self) %}{% endcall %}
+</section>
+<section class="table-box">
+<div class="text-center">
+<span class="option"><b>{{ "Advertising Clients"|t }}</b></span></div>
+<br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+{% call p::heads(["Client Name", "Active Banners", "Inactive Banners", "Contact Name", "Contact Email", "Functions"]) %}{% endcall %}
+{% for c in clients %}<tr>
+<td class="px-1 text-center">{{ c.name }}</td><td class="px-1 text-center">{{ c.active }}</td><td class="px-1 text-center">{{ c.inactive }}</td><td class="px-1 text-center">{{ c.contact }}</td><td class="px-1 text-center">{% if !c.email.is_empty() %}<a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}</td><td class="px-1 text-center whitespace-nowrap">{% let url = format!("/admin/advertising/clients/{}", c.id) %}{% call p::both(url) %}{% endcall %}</td></tr>
+{% endfor %}</table>
+</div>
+</section>

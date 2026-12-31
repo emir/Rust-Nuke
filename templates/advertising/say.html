@@ -1,0 +1,3 @@
+<section class="table-box">
+<div class="text-center">{% if bold %}<b>{{ text|t }}</b>{% else %}{{ text|t }}{% endif %}{% if !more.is_empty() %} {{ more }}{% endif %}<br><br>[ <a href="{{ back }}">{{ "Go Back"|t }}</a> ]</div>
+</section>

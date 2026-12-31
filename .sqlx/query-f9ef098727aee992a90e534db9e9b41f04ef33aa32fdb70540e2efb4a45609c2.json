@@ -1,0 +1,45 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT s.id AS \"id!\", title, AVG(score) AS \"score!: f64\" FROM stories s JOIN story_votes v ON v.story_id = s.id WHERE live GROUP BY s.id ORDER BY 3 DESC, COUNT(*) DESC, s.id DESC LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "score!: f64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f9ef098727aee992a90e534db9e9b41f04ef33aa32fdb70540e2efb4a45609c2"
+}

@@ -1,0 +1,5 @@
+{% macro cells(b) %}<td class="px-1 text-center">{{ b.name }}</td><td class="px-1 text-center">{{ b.made }}</td><td class="px-1 text-center">{{ b.total() }}</td><td class="px-1 text-center">{{ b.left() }}</td>{% if b.code.is_some() %}<td class="px-1 text-center">N/A</td><td class="px-1 text-center">N/A</td>{% else %}<td class="px-1 text-center">{{ b.clicks }}</td><td class="px-1 text-center">{{ b.percent() }}%</td>{% endif %}<td class="px-1 text-center">{{ b.kind() }}</td>{% endmacro cells %}
+{% macro heads() %}{% for h in ["Name", "Imp. Made", "Imp. Total", "Imp. Left", "Clicks", "% Clicks", "Type"] %}<td class="px-1 bar2 text-center"><b>{{ h|t }}</b></td>{% endfor %}{% endmacro heads %}
+{% macro show(b) %}{% if let Some(code) = &b.code %}<div class="mx-auto w-fit text-left">
+{{ code|safe }}</div>{% else %}<div class="text-center">
+<img src="{{ b.image_url }}" width="{{ b.width }}" height="{{ b.height }}" alt="{{ b.alt }}" title="{{ b.alt }}" class="inline align-middle border border-black"></div>{% endif %}{% endmacro show %}

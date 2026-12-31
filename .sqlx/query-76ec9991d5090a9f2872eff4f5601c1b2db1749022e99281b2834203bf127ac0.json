@@ -1,0 +1,28 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT EXISTS (SELECT 1 FROM ad_clients) AS \"clients!: bool\", NOT EXISTS (SELECT 1 FROM modules WHERE name = 'Advertising' AND active) AS \"module_off!: bool\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "clients!: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "module_off!: bool",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "76ec9991d5090a9f2872eff4f5601c1b2db1749022e99281b2834203bf127ac0"
+}

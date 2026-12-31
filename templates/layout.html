@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/app.css">
 <link rel="alternate" type="application/rss+xml" title="{{ site.backend_title }}" href="/backend.xml"></head>
 <body class="bg-navy pt-[13px] font-nuke text-[11px] leading-[13px] text-black">
-<div class="mx-auto max-w-[840px] bg-mist">
+{% if let Some(b) = banner %}<div class="text-center mb-[13px]">{{ b|safe }}</div>
+{% endif %}<div class="mx-auto max-w-[840px] bg-mist">
   <header class="relative h-[88px] overflow-hidden bg-white">
     <!-- Banner: 473x88, same geometry as logo-graphic.gif -->
     <svg class="absolute right-0 top-0" width="473" height="88" viewBox="0 0 473 88" font-family="Verdana,'DejaVu Sans',sans-serif" font-weight="bold" aria-hidden="true">

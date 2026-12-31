@@ -1,0 +1,93 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT username, email, show_email, location, created_at, url, posts AS \"posts!: i64\" FROM (\n             SELECT *, CASE ?1 WHEN 'username' THEN lower(username) WHEN 'location' THEN lower(location) WHEN 'posts' THEN posts WHEN 'topten' THEN posts\n                         WHEN 'email' THEN CASE WHEN show_email OR ?2 THEN lower(email) ELSE '' END WHEN 'website' THEN lower(url) ELSE id END AS sort_key\n             FROM (SELECT u.*, (SELECT COUNT(*) FROM forum_posts p WHERE p.user_id = u.id) AS posts FROM users u))\n           ORDER BY CASE WHEN ?3 THEN sort_key END DESC, CASE WHEN NOT ?3 THEN sort_key END, id LIMIT ?4 OFFSET ?5",
+  "describe": {
+    "columns": [
+      {
+        "name": "username",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "email",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "name": "show_email",
+        "ordinal": 2,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "show_email"
+          }
+        }
+      },
+      {
+        "name": "location",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "location"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "url",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "url"
+          }
+        }
+      },
+      {
+        "name": "posts!: i64",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7ab3b47724698bc9b58e300fc6af8c35ffddc3568349d25c22a6cb3701cf8750"
+}

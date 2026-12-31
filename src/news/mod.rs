@@ -72,6 +72,7 @@ pub(crate) use stories;
 impl Story {
     pub fn when(&self) -> String { text::long_date(self.published_at) }
     pub fn date(&self) -> String { text::short_date(self.published_at, "%Y-%m-%d") }
+    pub fn date_and_time(&self) -> String { text::short_date(self.published_at, "%Y-%m-%d %H:%M:%S") }
     pub fn image_url(&self) -> String { topics::image_url(self.topic_id, &self.image) }
     pub fn author_name(&self, anonymous: &str) -> String { if self.author.is_empty() { anonymous.into() } else { self.author.clone() } }
     pub fn average(&self) -> String { text::average(self.score) }

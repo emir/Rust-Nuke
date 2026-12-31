@@ -1,0 +1,5 @@
+{% import "admin/advertising/parts.html" as x %}<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "Edit Advertising Position"|t }}</b></span><br><br><form method="post">{{ "Position Name:"|t }} {% call x::input("ad_position_name", p.name, "w-[140px]", 60, "Position Name") %}{% endcall %} {{ "Position Number:"|t }} <b>{{ p.number }}</b><br><br><button class="btn">{{ "Save Changes"|t }}</button></form>
+</div>
+</section>

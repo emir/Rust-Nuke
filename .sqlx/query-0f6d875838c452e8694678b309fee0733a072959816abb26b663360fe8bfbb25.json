@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE banners SET clicks = clicks + 1 WHERE id = ? AND active",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "0f6d875838c452e8694678b309fee0733a072959816abb26b663360fe8bfbb25"
+}

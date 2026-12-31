@@ -19,11 +19,15 @@ pub async fn hash_password(password: String) -> Result<String> {
 
 /// Checks a name and password; unknown names take as long as wrong passwords.
 pub async fn check_password(db: &SqlitePool, username: &str, password: String) -> Result<Option<i64>> {
+    let row = sqlx::query!("SELECT id, password_hash FROM users WHERE username = ?", username).fetch_optional(db).await?;
+    verify(row.map(|r| (r.id, r.password_hash)), password).await
+}
+/// The id, if the password belongs to this account.
+pub async fn verify(account: Option<(i64, String)>, password: String) -> Result<Option<i64>> {
     static NOBODY: LazyLock<String> =
         LazyLock::new(|| Argon2::default().hash_password(b"nobody").expect("default parameters").to_string());
-    let row = sqlx::query!("SELECT id, password_hash FROM users WHERE username = ?", username).fetch_optional(db).await?;
     if password.len() > MAX_PASSWORD { return Ok(None) }
-    let (id, hash) = row.map_or((None, None), |r| (Some(r.id), Some(r.password_hash)));
+    let (id, hash) = account.unzip();
     let ok = tokio::task::spawn_blocking(move || {
         PasswordHash::new(hash.as_deref().unwrap_or(&NOBODY))
             .is_ok_and(|h| Argon2::default().verify_password(password.as_bytes(), &h).is_ok())

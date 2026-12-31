@@ -1,0 +1,40 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT '/news/category/' || c.id AS \"url!: String\", c.title AS \"name!\", SUM(reads) AS \"n!: i64\" FROM categories c JOIN stories s ON s.category_id = c.id WHERE live GROUP BY c.id HAVING SUM(reads) > 0 ORDER BY 3 DESC, c.id LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "url!: String",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "63d7129f6a3bfa34ee23dfcc56ab4a72b6adc16fb060a266f0288870df34637b"
+}

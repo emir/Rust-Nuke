@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT i.id, i.title, c.title AS category, hits FROM catalog_items i JOIN catalog_categories c ON c.id = category_id WHERE i.kind = 'downloads' AND approved AND hits > 0 ORDER BY hits DESC, i.id DESC LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "category",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_categories",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "hits",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "hits"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "d4e8fecae1223e77c414d5850af5011fa41ce1dd43d6f42c8416d0d23ae3b7cd"
+}

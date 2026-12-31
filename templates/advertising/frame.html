@@ -1,0 +1,9 @@
+<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ site }} {{ title|t }}</b></span></div>
+</section>
+{{ body|safe }}
+<section class="table-box">
+<div class="text-center">
+<b>{{ "Advertising Menu"|t }}</b><br><br>[ <a href="/advertising">{{ "Main Page"|t }}</a> | <a href="/advertising/stats">{{ "Site Stats"|t }}</a> | <a href="/advertising/terms">{{ "Terms"|t }}</a> | <a href="/advertising/plans">{{ "Plans and Prices"|t }}</a> | {% if home %}{{ "My Ads"|t }}{% else %}<a href="/advertising/client">{% if client %}{{ "My Ads"|t }}{% else %}{{ "Client Login"|t }}{% endif %}</a>{% endif %} ]</div>
+</section>

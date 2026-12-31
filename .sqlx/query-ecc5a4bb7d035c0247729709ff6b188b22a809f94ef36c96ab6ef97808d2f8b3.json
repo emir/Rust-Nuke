@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO hits (hour, hits) VALUES (?, 1) ON CONFLICT DO UPDATE SET hits = hits + 1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "ecc5a4bb7d035c0247729709ff6b188b22a809f94ef36c96ab6ef97808d2f8b3"
+}

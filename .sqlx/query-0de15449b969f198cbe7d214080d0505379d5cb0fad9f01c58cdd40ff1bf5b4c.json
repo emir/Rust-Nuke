@@ -1,0 +1,45 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT '/content/' || id AS \"url!: String\", title AS \"name!\", reads AS \"n!: i64\" FROM pages WHERE active AND reads > 0 ORDER BY reads DESC, id DESC LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "url!: String",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pages",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pages",
+            "name": "reads"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "0de15449b969f198cbe7d214080d0505379d5cb0fad9f01c58cdd40ff1bf5b4c"
+}

@@ -1,0 +1,27 @@
+{% macro nav(url, icon, text) %}<a href="{{ url }}" class="text-[#006699] no-underline hover:underline hover:text-[#DD6900] whitespace-nowrap"><img src="/static/modules/Forums/templates/subSilver/images/icon_mini_{{ icon }}.gif" width="12" height="13" alt="" class="inline mx-[3px]">{{ text }}</a> {% endmacro nav %}
+{%- macro th(text) %}<th class="h-7 px-1 text-[11px] font-bold text-[#FFA34F] whitespace-nowrap bg-[#006699] bg-[url(modules/Forums/templates/subSilver/images/cellpic3.gif)] border-t border-white">{{ text|t }}</th>{% endmacro th -%}
+<section class="table-box">
+<h1 class="title text-center">{{ b.site() }}: {{ "Members List"|t }}</h1>
+</section>
+<section class="table-box">
+<nav aria-label="{{ "Forum"|t }}" class="flex flex-wrap justify-center gap-x-3 gap-y-1 mb-4">
+{%- call nav("/forums/faq", "faq", "FAQ"|t) %}{% endcall %}{% call nav("/forums/search", "search", "Search"|t) %}{% endcall %}{% call nav("/forums/groups", "groups", "Usergroups"|t) %}{% endcall %}
+{%- if let Some(me) = &b.me %}{% call nav("/your-account/edit", "profile", "Profile"|t) %}{% endcall %}<a href="/private-messages" class="text-[#006699] no-underline hover:underline hover:text-[#DD6900] whitespace-nowrap"><img src="/static/modules/Forums/templates/subSilver/images/icon_mini_message.gif" width="12" height="13" alt="" class="inline mx-[3px]">{% if b.unread == 0 %}{{ "You have no new messages"|t }}{% else if b.unread == 1 %}{{ "You have 1 new message"|t }}{% else %}{{ "You have {n} new messages"|t|replace("{n}", b.unread.to_string().as_str()) }}{% endif %}</a> <a href="/logout" class="text-[#006699] no-underline hover:underline hover:text-[#DD6900] whitespace-nowrap"><img src="/static/modules/Forums/templates/subSilver/images/icon_mini_login.gif" width="12" height="13" alt="" class="inline mx-[3px]">{{ "Log out"|t }} [ {{ me.username }} ]</a>
+{%- else %}{% call nav("/your-account/new", "profile", "Profile"|t) %}{% endcall %}{% call nav("/private-messages", "message", "Log in to check your private messages"|t) %}{% endcall %}{% call nav("/forums/login", "login", "Log in"|t) %}{% endcall %}{% endif %}</nav>
+<form action="/members">
+<div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+<a href="/forums" class="text-[#006699] no-underline hover:underline hover:text-[#DD6900] font-bold">{{ b.site() }} {{ "Forum Index"|t }}</a>
+<div class="flex flex-wrap items-center gap-2 ml-auto"><label>{{ "Select sort method:"|t }} <select name="mode" class="field">{% for (key, label) in *sorts %}<option value="{{ key }}"{% if *key == mode %} selected{% endif %}>{{ label|t }}</option>{% endfor %}</select></label><label>{{ "Order"|t }} <select name="order" class="field"><option value="ASC"{% if !down %} selected{% endif %}>{{ "Ascending"|t }}</option><option value="DESC"{% if down %} selected{% endif %}>{{ "Descending"|t }}</option></select></label><button class="btn">{{ "Sort"|t }}</button></div>
+</div>
+<div class="overflow-x-auto">
+<table class="forumline w-full border-separate border-spacing-px bg-white border-2 border-[#006699]">
+<thead><tr>{% call th("#") %}{% endcall %}<th class="h-7 px-1 text-[11px] font-bold text-[#FFA34F] whitespace-nowrap bg-[#006699] bg-[url(modules/Forums/templates/subSilver/images/cellpic3.gif)] border-t border-white"><span class="sr-only">{{ "Private Message"|t }}</span></th>{% call th("Username") %}{% endcall %}{% call th("Email") %}{% endcall %}{% call th("Location") %}{% endcall %}{% call th("Joined") %}{% endcall %}{% call th("Posts") %}{% endcall %}{% call th("Website") %}{% endcall %}</tr></thead>
+<tbody>
+{% for u in rows %}{% let cell = u.cell() %}<tr><td class="{{ cell }}"><span class="text-[12px]">{{ u.number }}</span></td><td class="{{ cell }}"><a href="/private-messages/new?to={{ u.username|urlencode }}"><img src="/static/modules/Forums/templates/subSilver/images/lang_english/icon_pm.gif" alt="{{ "Send private message"|t }}" title="{{ "Send private message"|t }}" class="inline"></a></td><td class="{{ cell }}"><a href="/your-account/user/{{ u.username|urlencode }}" class="text-[12px] text-[#006699] no-underline hover:underline hover:text-[#DD6900]">{{ u.username }}</a></td><td class="{{ cell }}">{% if let Some(url) = &u.email %}<a href="{{ url }}"><img src="/static/modules/Forums/templates/subSilver/images/lang_english/icon_email.gif" alt="{{ "Send email"|t }}" title="{{ "Send email"|t }}" class="inline"></a>{% endif %}</td><td class="{{ cell }}"><span class="text-[12px]">{{ u.location }}</span></td><td class="{{ cell }}"><span class="text-[10px] whitespace-nowrap">{{ u.joined }}</span></td><td class="{{ cell }}"><span class="text-[12px]">{{ u.posts }}</span></td><td class="{{ cell }}">{% if !u.url.is_empty() %}<a href="{{ u.url }}" target="_blank" rel="noopener nofollow"><img src="/static/modules/Forums/templates/subSilver/images/lang_english/icon_www.gif" alt="{{ "Visit posters website"|t }}" title="{{ "Visit posters website"|t }}" class="inline"></a>{% endif %}</td></tr>
+{% endfor %}<tr><td colspan="8" class="h-7 bg-[#D1D7DC] bg-[url(modules/Forums/templates/subSilver/images/cellpic1.gif)]"></td></tr>
+</tbody>
+</table>
+</div>
+<div class="flex justify-between gap-2 mt-2 font-bold"><span class="font-normal">{{ page_of|safe }}</span><span class="text-right"><span class="text-[10px] font-normal">{{ b.zone() }}</span><br>{% if pages.is_empty() %}&nbsp;{% else %}{{ pages|safe }}{% endif %}</span></div>
+</form>
+</section>

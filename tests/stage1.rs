@@ -77,7 +77,8 @@ async fn forms_from_other_sites_are_refused() {
 
 const SUPER_PAGES: &[&str] = &["/admin/preferences", "/admin/modules", "/admin/modules/News", "/admin/modules/FAQ/home", "/admin/blocks", "/admin/blocks/1",
     "/admin/blocks/1/show", "/admin/blocks/1/status", "/admin/headlines", "/admin/headlines/1", "/admin/headlines/1/delete", "/admin/messages",
-    "/admin/messages/1", "/admin/messages/1/delete", "/admin/authors", "/admin/authors/1", "/admin/backup"];
+    "/admin/messages/1", "/admin/messages/1/delete", "/admin/authors", "/admin/authors/1", "/admin/backup",
+    "/admin/advertising", "/admin/advertising/clients/add", "/admin/advertising/positions", "/admin/advertising/terms", "/admin/advertising/plans"];
 
 #[tokio::test]
 async fn rights_of_administrators() {
@@ -271,8 +272,14 @@ async fn pages_are_sound() {
         "/content", "/content/1", "/content/category/1", "/admin/content", "/admin/content/1", "/admin/content/1/delete", "/admin/content/category/1", "/admin/content/category/1/delete",
         "/encyclopedia", "/encyclopedia/1", "/encyclopedia/1/letter/T", "/encyclopedia/term/1", "/encyclopedia/search?query=t", "/encyclopedia/search", "/admin/encyclopedia", "/admin/encyclopedia/1", "/admin/encyclopedia/1/delete", "/admin/encyclopedia/1/letter/T",
         "/admin/encyclopedia/terms/1", "/admin/encyclopedia/terms/1/delete", "/faq/1", "/admin/faq", "/admin/faq/1", "/admin/faq/1/edit", "/admin/faq/1/delete", "/admin/faq/questions/1", "/admin/faq/questions/1/delete",
-        "/journal", "/journal/all", "/journal/search", "/journal/search?forwhat=e&bywhat=title", "/journal/user/Boss", "/journal/mine", "/journal/mine?all=1", "/journal/add", "/journal/1", "/journal/1/edit", "/journal/1/delete", "/journal/1/comment", "/journal/1/friend"];
-    for module in ["Content", "Encyclopedia", "Reviews"] { s.post(&format!("/admin/modules/{module}/status"), &owner, "active=1").await; }
+        "/journal", "/journal/all", "/journal/search", "/journal/search?forwhat=e&bywhat=title", "/journal/user/Boss", "/journal/mine", "/journal/mine?all=1", "/journal/add", "/journal/1", "/journal/1/edit", "/journal/1/delete", "/journal/1/comment", "/journal/1/friend",
+        "/search", "/search?query=text", "/search?query=text&type=comments", "/search?query=neo&type=users", "/search?query=game&type=reviews", "/search?query=x", "/top", "/members", "/statistics", "/statistics/detailed", "/feedback", "/recommend-us", "/avantgo", "/avantgo/1",
+        "/advertising", "/advertising/stats", "/advertising/terms", "/advertising/plans", "/advertising/client", "/admin/advertising/add", "/admin/advertising/1", "/admin/advertising/1/delete", "/admin/advertising/2", "/admin/advertising/clients/1",
+        "/admin/advertising/clients/1/delete", "/admin/advertising/positions/0", "/admin/advertising/positions/0/delete", "/admin/advertising/plans/1", "/admin/advertising/plans/1/delete"];
+    for module in ["Content", "Encyclopedia", "Reviews", "Advertising"] { s.post(&format!("/admin/modules/{module}/status"), &owner, "active=1").await; }
+    s.post("/admin/advertising/clients/add", &owner, "name=A&contact=A&email=a@b.example&login=a&passwd=long+enough&extrainfo=").await;
+    for class in ["image", "code"] { s.post("/admin/advertising/add", &owner, &format!("cid=1&adname=A&ad_class={class}&imageurl=/static/images/logo.gif&ad_width=9&ad_height=9&clickurl=https://example.com/&ad_code=x&position=0&active=1")).await; }
+    s.post("/admin/advertising/plans", &owner, "name=A&description=x&delivery=1&type=0&price=1&buy_links=x&status=1").await;
     s.post("/admin/downloads/category", &owner, "title=Files&cdescription=About").await;
     s.post("/admin/web-links/category", &owner, "title=Sites&cdescription=About").await;
     s.post("/admin/downloads/add", &owner, "title=One&url=https://example.com/a&cat=1&description=x&auth_name=A&email=a@b.example&version=1&homepage=https://example.com&filesize=9").await;

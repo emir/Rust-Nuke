@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site }} - AvantGo</title>
+<link rel="stylesheet" href="/static/theme.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<div class="p-2 text-center text-[13px] leading-[17px]">
+<a href="/"><img src="/static/images/rust-nuke.svg" alt="{{ slogan }}" class="inline"></a>
+<h1 class="text-[24px] leading-7 font-bold my-4">{{ site }}</h1>
+<table class="mx-auto text-left border-separate border-spacing-0.5">
+<thead><tr class="bg-[#efefef]"><th class="font-normal text-left px-0.5">{{ "Title"|t }}</th><th class="font-normal text-left px-0.5">{{ "Date"|t }}</th></tr></thead>
+<tbody>
+{% for s in stories %}<tr><td class="px-0.5"><a href="/avantgo/{{ s.id }}">{{ s.title }}</a></td><td class="px-0.5 whitespace-nowrap">{{ s.date_and_time() }}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</body></html>

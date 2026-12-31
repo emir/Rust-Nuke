@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE banners SET made = made + 1, active = purchased = 0 OR made + 1 < purchased WHERE id = ? AND active RETURNING made, clicks, active",
+  "describe": {
+    "columns": [
+      {
+        "name": "made",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "banners",
+            "name": "made"
+          }
+        }
+      },
+      {
+        "name": "clicks",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "banners",
+            "name": "clicks"
+          }
+        }
+      },
+      {
+        "name": "active",
+        "ordinal": 2,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "banners",
+            "name": "active"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a515330234a0b5e06144ea62b87bdf01b931db24130d6836ac4f2c54586556e5"
+}

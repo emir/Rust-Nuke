@@ -1,0 +1,4 @@
+<section class="table-box">
+<div class="text-center">
+<b>{{ "Delete Advertising Client:"|t }} {{ name }}</b><br><br> {{ "You are about to delete the client and all its Banners!!!"|t }}<br><br>{% if active.is_empty() %}{{ "This client doesn't have any banner running now."|t }}<br><br>{% else %}<b>{{ "Warning!!!"|t }}</b><br> {{ "This client has the following ACTIVE BANNERS running now:"|t }}<br><br>{% for b in active %}{% if let Some(code) = &b.code %}{{ code|safe }}{% else %}<a href="{{ b.click_url }}"><img src="{{ b.image_url }}" alt="{{ b.alt }}" title="{{ b.alt }}" class="inline align-middle border border-black"></a><br> <a href="{{ b.click_url }}">{{ b.click_url }}</a>{% endif %}<br><br>{% endfor %}{% endif %}{{ "You are about to delete the client and all its Banners!!!"|t }}<br><br> <form method="post">[ <a href="/admin/advertising">{{ "No"|t }}</a> | <button class="link">{{ "Yes"|t }}</button> ]</form></div>
+</section>

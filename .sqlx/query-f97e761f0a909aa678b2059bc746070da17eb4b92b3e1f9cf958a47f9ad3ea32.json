@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ad_plans (name, description, quantity, unit, price, buy_links, active) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "f97e761f0a909aa678b2059bc746070da17eb4b92b3e1f9cf958a47f9ad3ea32"
+}

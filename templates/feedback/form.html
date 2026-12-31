@@ -1,0 +1,11 @@
+{% import "macros.html" as m %}<section class="table-box text-center">
+<h1 class="title">{{ site }}: {{ "Feedback Form"|t }}</h1>
+<p class="my-3">{{ "All comments and suggestions about this web site are very welcome and a valuable source of information for us. Thanks!"|t }}</p>
+{% for e in errors %}<p class="option italic{% if loop.last %} mb-3{% endif %}">{{ e|t }}</p>
+{% endfor %}<form method="post" class="flex flex-col items-center gap-3">
+<label class="font-bold">{{ "Your Name:"|t }}<br><input name="sender_name" value="{{ name }}" maxlength="60" class="field w-56 font-normal"></label>
+<label class="font-bold">{{ "Your Email:"|t }}<br><input name="sender_email" value="{{ email }}" maxlength="255" class="field w-56 font-normal"></label>
+<label class="font-bold">{{ "Message:"|t }}<br><textarea name="message" class="field h-20 w-56 font-normal">{{ message }}</textarea></label>
+{% call m::trap() %}{% endcall %}<button class="btn">{{ "Send"|t }}</button>
+</form>
+</section>

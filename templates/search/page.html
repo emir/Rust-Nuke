@@ -1,0 +1,40 @@
+{% macro folder() %}<img src="/static/images/folders.gif" width="9" height="9" alt="" class="inline-block">&nbsp;{% endmacro folder %}<section class="table-box">
+<h1 class="title text-center mb-4">{{ heading }}</h1>
+<div class="flow-root">
+<img src="{{ image.0 }}" alt="{{ image.1 }}" class="float-right ml-2">
+<form action="/search">
+<input name="query" value="{{ query }}" maxlength="100" class="field w-[175px] max-w-full" aria-label="{{ "Search for"|t }}">&nbsp;&nbsp;<button class="btn">{{ "Search"|t }}</button><br><br>
+{% if let Some(id) = story %}<input type="hidden" name="sid" value="{{ id }}">{% endif %}<div class="flex flex-wrap gap-1 mb-1">
+<select name="topic" class="field max-w-full" aria-label="{{ "Topic"|t }}"><option value="">{{ "All Topics"|t }}</option>{% for x in topics %}<option value="{{ x.id }}"{% if x.id == topic %} selected{% endif %}>{{ x.title }}</option>{% endfor %}</select>
+<select name="category" class="field max-w-full" aria-label="{{ "Category"|t }}"><option value="0">{{ "Articles"|t }}</option>{% for (id, title) in categories %}<option value="{{ id }}"{% if *id == category %} selected{% endif %}>{{ title }}</option>{% endfor %}</select>
+<select name="author" class="field max-w-full" aria-label="{{ "Author"|t }}"><option value="">{{ "All Authors"|t }}</option>{% for a in authors %}<option value="{{ a }}"{% if a.as_str() == author.as_str() %} selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+<select name="days" class="field max-w-full" aria-label="{{ "Period"|t }}">{% for (n, label) in *periods %}<option value="{{ n }}"{% if *n == days %} selected{% endif %}>{{ label|t }}</option>{% endfor %}</select>
+</div>
+<span class="mr-1">{{ "Search on:"|t }}</span>{% for (key, label) in kinds %}<label class="inline-flex items-center gap-1 mr-2"><input type="radio" name="type" value="{{ key }}" class="radio"{% if *key == kind.as_str() %} checked{% endif %}>{{ label|t }}</label>{% endfor %}
+</form>
+</div>
+{% if short %}<div class="table-box text-left my-1">
+<div class="text-center">
+<b>{{ "Search System Error"|t }}</b><br><br>{{ "Your query should be at least 3 characters long to be processed."|t }}<br>{{ "Please, fix the problem and try again..."|t }}</div>
+</div>
+{% endif %}{% if let Some(hits) = hits %}<hr class="border-[#888] mt-4 mb-2">
+<p class="text-center mb-6"><b>{{ "Search Results"|t }}</b></p>
+<ul>{% for h in hits %}<li class="mb-6">{% call folder() %}{% endcall %}<span class="option">{% match h %}
+{%- when Hit::Story { id, title, author, linked, admin: poster, when, found, topic_id, topic, comments } -%}
+<a href="/news/{{ id }}"><b>{{ title }}</b></a></span><br>{{ "Contributed by"|t }} {% if let Some(a) = author %}{% if *linked %}<a href="/your-account/user/{{ a }}">{{ a }}</a>{% else %}{{ a }}{% endif %}{% else %}{{ anonymous }}{% endif %}<br>{{ "Posted by"|t }} {% if let Some(p) = poster %}<a href="/your-account/user/{{ p }}">{{ p }}</a>{% endif %} {{ "on"|t }} {{ when }}{% if !found.is_empty() %}<br>{{ found|t }}{% endif %}<br>{{ "Topic:"|t }} <a href="/search?query=&amp;topic={{ topic_id }}">{{ topic }}</a>{% if let Some(n) = comments %} ({% if *n == 0 %}{{ "No Comments"|t }}{% else if *n == 1 %}1 {{ "Comment"|t }}{% else %}{{ n }} {{ "Comments"|t }}{% endif %}){% endif %}{% if admin %} [ <a href="/admin/news/{{ id }}">{{ "Edit"|t }}</a> | <a href="/admin/news/{{ id }}/delete">{{ "Delete"|t }}</a>&nbsp;]{% endif %}
+{%- when Hit::Comment { id, story_id, title, name, member, when, story, replies } -%}
+<a href="/news/{{ story_id }}/comments/{{ id }}"><b>{{ title }}</b></a></span><br>{{ "Posted by"|t }} {% if *member %}<a href="/your-account/user/{{ name }}">{{ name }}</a>{% else if name.is_empty() %}{{ anonymous }}{% else %}{{ name }}{% endif %} {{ "on"|t }} {{ when }}<br>{{ "Attached to Article:"|t }} {{ story }}<br>({% if *replies == 1 %}1 {{ "Reply"|t }}{% else %}{{ replies }} {{ "Replies"|t }}{% endif %}){% if admin %} [ <a href="/admin/moderation/comments/{{ id }}/delete">{{ "Delete"|t }}</a>&nbsp;]{% endif %}
+{%- when Hit::User { id, username, name } -%}
+<a href="/your-account/user/{{ username }}"><b>{{ username }}</b></a></span> ({% if name.is_empty() %}{{ "No name entered"|t }}{% else %}{{ name }}{% endif %}){% if admin %} [ <a href="/admin/your-account/{{ id }}">{{ "Edit"|t }}</a> | <a href="/admin/your-account/{{ id }}/delete">{{ "Delete"|t }}</a>&nbsp;]{% endif %}
+{%- when Hit::Review { id, title, reviewer, score, pages } -%}
+<a href="/reviews/{{ id }}"><b>{{ title }}</b></a></span><br>{{ "Posted by"|t }} {{ reviewer }}<br>{{ "Score for this Review:"|t }} {{ score }}/10<br>({% if *pages == 1 %}1 {{ "Page"|t }}{% else %}{{ pages }} {{ "Pages"|t }}{% endif %}){% if admin %} [ <a href="/admin/reviews/{{ id }}">{{ "Edit"|t }}</a> | <a href="/admin/reviews/{{ id }}/delete">{{ "Delete"|t }}</a>&nbsp;]{% endif %}
+{%- endmatch %}</li>{% endfor %}{% if hits.is_empty() %}<li><p class="option text-center mb-6">{{ "No matches found to your query"|t }}</p></li>{% endif %}</ul>
+{% if let Some(url) = previous %}<p class="text-center mt-4"><a href="{{ url }}"><b>10 {{ "previous matches"|t }}</b></a></p>{% endif %}{% if let Some(url) = next %}<p class="text-center mt-4"><a href="{{ url }}"><b>{{ "next matches"|t }}</b></a></p>{% endif %}
+{% endif %}</section>
+{% if let Some(m) = more %}<section class="table-box">
+<p class="title">... {{ "more"|t }}<br><br>{{ "Didn't find what you're looking for?"|t }}</p><br>
+<p>{{ "Search"|t }} "<b>{{ query }}</b>" {{ "on:"|t }}</p><br>
+<ul class="list-disc pl-10">{% for (label, url, n) in m.places %}<li><a href="{{ url }}">{{ label|t }}</a> ({{ n }} {{ "Search Results"|t }})</li>{% endfor %}
+<li><a href="https://www.google.com/search?q={{ m.word }}" target="_blank" rel="noopener">Google</a></li><li><a href="https://groups.google.com/groups?q={{ m.word }}" target="_blank" rel="noopener">Google Groups</a></li></ul>
+</section>
+{% endif %}

@@ -1,0 +1,7 @@
+{% import "admin/advertising/parts.html" as p %}<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "Edit Terms of Service"|t }}</b></span><br><br><i>{{ "(To embed your site name into the text use [sitename] and to use your country name type [country] in the text and it will be replaced from Advertising module)"|t }}</i><br><br><form method="post">{{ "Terms of Service Body:"|t }}<br><br><textarea name="terms_body" class="field h-[280px] w-[490px] max-w-full" aria-label="{{ "Terms of Service Body"|t }}">{{ body }}</textarea><br><br>{{ "Your Country Name:"|t }}<br><br>{% call p::input("country", country, "w-[210px]", 60, "Your Country Name") %}{% endcall %}<br><br><button class="btn">{{ "Save Changes"|t }}</button></form>
+</div>
+<br><div class="mx-auto w-fit text-center">
+<i>{{ "Carefully review the default Terms. Change whatever you want to change according with your advertising politics. This will be published in the Advertising module."|t }}</i></div>
+</section>

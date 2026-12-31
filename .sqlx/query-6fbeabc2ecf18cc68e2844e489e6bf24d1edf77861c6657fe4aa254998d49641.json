@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT DISTINCT admin FROM stories WHERE live AND admin <> '' ORDER BY admin COLLATE NOCASE",
+  "describe": {
+    "columns": [
+      {
+        "name": "admin",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "admin"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6fbeabc2ecf18cc68e2844e489e6bf24d1edf77861c6657fe4aa254998d49641"
+}

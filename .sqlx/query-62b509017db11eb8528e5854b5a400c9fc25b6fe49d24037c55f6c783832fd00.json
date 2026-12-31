@@ -1,0 +1,28 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT CAST(strftime(?, hour * 3600, 'unixepoch') AS INTEGER) AS \"part!: i64\", SUM(hits) AS \"hits!: i64\" FROM hits WHERE hour >= ? AND hour < ? GROUP BY 1 ORDER BY 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "part!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "hits!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "62b509017db11eb8528e5854b5a400c9fc25b6fe49d24037c55f6c783832fd00"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE ad_clients SET name = ?, contact = ?, email = ?, login = ?, info = ?, password_hash = COALESCE(?, password_hash) WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "0c42f8fa690a7d01ce570c2b45501ac71e87f10adafdfbd99508aa86703b8da7"
+}

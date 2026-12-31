@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO ad_sessions (token_hash, client_id, expires_at) VALUES (?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "09ff5861dab22e93c36a86f63f1ed4fd378f8d35f5f1b673201facb2ba275293"
+}

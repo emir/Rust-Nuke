@@ -1,0 +1,13 @@
+{% import "statistics/bar.html" as b %}{% call b::head(site) %}{% endcall %}
+<section class="table-box">
+<div class="table-box text-center">
+<p class="option">{{ site }} {{ "Access Statistics"|t }}</p>
+<p class="mt-4">{{ "We received"|t }} <b>{{ total }}</b> {{ "page views since"|t }} {{ since }}<br>{{ "Today is:"|t }} {{ today }}</p>
+{% if let Some([month, day, hour]) = busiest %}<p class="mt-3">{{ "Busiest Month:"|t }} {{ month.0 }} ({{ month.1 }} {{ "Hits"|t }})<br>{{ "Busiest Day:"|t }} {{ day.0 }} ({{ day.1 }} {{ "Hits"|t }})<br>{{ "Busiest Hour:"|t }} {{ hour.0 }} ({{ hour.1 }} {{ "Hits"|t }})</p>
+{% endif %}<p class="mt-4">[ <a href="/statistics">{{ "Return to Basic Statistics"|t }}</a>&nbsp;]</p>
+</div>
+{% for table in tables %}<div class="mt-9">
+{{ table|safe }}
+</div>
+{% endfor %}<p class="text-center my-6">[ <a href="/statistics">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</section>

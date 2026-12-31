@@ -1,0 +1,76 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, name, contact, email, (SELECT COUNT(*) FROM banners WHERE client_id = c.id AND active) AS \"active!: i64\", (SELECT COUNT(*) FROM banners WHERE client_id = c.id AND NOT active) AS \"inactive!: i64\"\n           FROM ad_clients c ORDER BY name COLLATE NOCASE, id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "ad_clients",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ad_clients",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "contact",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ad_clients",
+            "name": "contact"
+          }
+        }
+      },
+      {
+        "name": "email",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "ad_clients",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "name": "active!: i64",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "inactive!: i64",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "499a56dcd71840f07ef3976a62ed5a12b59ba68b04c6d3de9dffe8584728be9e"
+}

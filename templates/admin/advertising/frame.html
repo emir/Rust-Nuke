@@ -1,0 +1,7 @@
+<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "Banners Administration"|t }}</b></span><br><br>[ {% if !main %}<a href="/admin/advertising">{{ "Banners"|t }}</a> - {% endif %}<a href="/admin/advertising/positions">{{ "Ads Positions"|t }}</a> - {% if clients %}<a href="/admin/advertising/add">{{ "Add a New Banner"|t }}</a>{% else %}<i>{{ "Add a New Banner"|t }}</i>{% endif %} - <a href="/admin/advertising/clients/add">{{ "Add a New Client"|t }}</a> - <a href="/admin/advertising/terms">{{ "Terms"|t }}</a> - <a href="/admin/advertising/plans">{{ "Plans & Prices"|t }}</a> ]</div>
+{% if module_off %}<br><div class="text-center">{{ "[ Warning: Advertising Module is inactive! ]"|t }}</div>
+{% endif %}<p class="mt-2 text-center">[ <a href="/admin">{{ "Administration Menu"|t }}</a>&nbsp;]</p>
+</section>
+{{ body|safe }}

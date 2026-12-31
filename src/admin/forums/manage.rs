@@ -72,7 +72,7 @@ async fn change(AdminCtx(ctx, _): AdminCtx, form: Fields) -> Result {
     match button(&form) {
         ("add", _) => {
             let title = cut(form.get("title"), 100);
-            if title.is_empty() { return problem(&ctx, BACK.1, "You must enter a name.", BACK).await }
+            if title.is_empty() { drop(tx); return problem(&ctx, BACK.1, "You must enter a name.", BACK).await }
             sqlx::query!("INSERT INTO forum_categories (title, position) SELECT ?, COALESCE(MAX(position), 0) + 1 FROM forum_categories", title).execute(&mut *tx).await?;
         }
         (op @ ("category-up" | "category-down"), id) => {

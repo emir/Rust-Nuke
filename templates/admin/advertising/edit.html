@@ -1,0 +1,36 @@
+{% import "admin/advertising/parts.html" as p %}{% import "advertising/parts.html" as a %}<section class="table-box">
+<form method="post">
+<div class="text-center">
+<span class="title"><b>{{ "Edit Banner"|t }}</b></span></div>
+<br><br>{% call a::show(b) %}{% endcall %}
+<br><br><div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5">
+<tr>
+<td class="px-1">{{ "Client Name:"|t }}</td><td class="px-1"><select name="cid" class="field max-w-full" aria-label="{{ "Client Name"|t }}">{% for c in clients %}<option value="{{ c.id }}"{% if b.is_of(c.id) %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></td></tr>
+{% call p::row("Banner Name:", "adname", b.name, "w-[140px]", 50) %}{% endcall %}
+<tr>
+<td class="px-1">{{ "Added Date:"|t }}</td><td class="px-1">{{ b.date() }}</td></tr>
+<tr>
+<td class="px-1">{{ "Impressions Purchased:"|t }}</td><td class="px-1"><b>{{ b.total() }}</b></td></tr>
+<tr>
+<td class="px-1">{{ "Impressions Made:"|t }}</td><td class="px-1"><b>{{ b.made }}</b></td></tr>
+<tr>
+<td class="px-1">{{ "Add More Impressions:"|t }}</td><td class="px-1">{% call p::input("impadded", "0", "w-[84px]", 11, "Add More Impressions") %}{% endcall %}{% if b.purchased != 0 %} <i>{{ "(write X for unlimited)"|t }}</i>{% endif %}</td></tr>
+<tr>
+<td class="px-1">{{ "Ad Class:"|t }}</td><td class="px-1"><b>{{ b.kind() }}</b></td></tr>
+{% if let Some(code) = &b.code %}<tr>
+<td class="px-1">{{ "Javascript/HTML Code:"|t }}</td><td class="px-1"><textarea name="ad_code" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Javascript/HTML Code"|t }}">{{ code }}</textarea></td></tr>
+{% else %}{% call p::row("Image URL:", "imageurl", b.image_url, "w-[350px]", 500) %}{% endcall %}
+<tr>
+<td class="px-1">{{ "Image Size:"|t }}</td><td class="px-1">{% call p::size(b.width, b.height) %}{% endcall %}</td></tr>
+{% call p::row("Click URL:", "clickurl", b.click_url, "w-[350px]", 500) %}{% endcall %}
+{% call p::row("Alternate Text:", "alttext", b.alt, "w-[350px]", 255) %}{% endcall %}
+{% endif %}<tr>
+<td class="px-1">{{ "Type:"|t }}</td><td class="px-1"><select name="position" class="field max-w-full" aria-label="{{ "Type"|t }}">{% for x in positions %}<option value="{{ x.number }}"{% if b.is_at(x.number) %} selected{% endif %}>{{ x.number }} - {{ x.name }}</option>{% endfor %}</select></td></tr>
+{% call p::active(b.active) %}{% endcall %}
+<tr>
+<td class="px-1">&nbsp;</td><td class="px-1"><button class="btn">{{ "Save Changes"|t }}</button></td></tr>
+</table>
+</div>
+</form>
+</section>

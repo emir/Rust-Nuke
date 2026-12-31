@@ -1,0 +1,5 @@
+{% import "statistics/bar.html" as b %}{% call b::head(site) %}{% endcall %}
+<section class="table-box">
+{{ table|safe }}
+<p class="text-center mt-6">[ <a href="/statistics">{{ "Back to Main"|t }}</a> | <a href="/statistics/detailed">{{ "Back to Detailed Statistics"|t }}</a>&nbsp;]</p>
+</section>

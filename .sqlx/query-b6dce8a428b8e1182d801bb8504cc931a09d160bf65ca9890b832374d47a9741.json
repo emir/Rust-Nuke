@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE banners SET position = ?1, active = COALESCE(?2, active) AND (purchased = 0 OR made < purchased) WHERE position = ?3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "b6dce8a428b8e1182d801bb8504cc931a09d160bf65ca9890b832374d47a9741"
+}

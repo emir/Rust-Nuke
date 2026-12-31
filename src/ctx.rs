@@ -1,5 +1,5 @@
 //! Everything known about the request being answered: site, visitor, rights.
-use crate::{App, auth, blocks::{self, Shown}, db::now, error::{AppError, Result}, members::{self, Activity}, settings::Settings};
+use crate::{App, advertising, auth, blocks::{self, Shown}, db::now, error::{AppError, Result}, members::{self, Activity}, settings::Settings, statistics};
 use askama::Template;
 use axum::{
     extract::{ConnectInfo, FromRequest, FromRequestParts, Request, State},
@@ -41,6 +41,8 @@ pub struct Ctx {
     pub ip: String,
     pub token: Option<String>,
     pub path: String,
+    /// Browser and system, for the statistics.
+    agent: (&'static str, &'static str),
     secure: bool,
     started: Instant,
 }
@@ -57,6 +59,7 @@ struct Layout<'a> {
     body: &'a str,
     seconds: String,
     broadcast: Option<Broadcast>,
+    banner: Option<String>,
 }
 struct Broadcast { from: String, text: String, member: bool }
 use crate::i18n::filters;
@@ -64,13 +67,14 @@ use crate::i18n::filters;
 impl Ctx {
     async fn render(&self, title: &str, body: &str, home: bool) -> Result {
         members::award(self, Activity::PageView).await?;
+        statistics::count(&self.app, self.agent).await?;
         let mut b = blocks::for_page(self, home).await?;
         let mut take = |place: &str| b.extract_if(.., |b| b.position == place).collect::<Vec<_>>();
         let layout = Layout {
             site: &self.settings, title, body,
             left: take("left"), right: take("right"), up: take("up"), down: take("down"),
             seconds: format!("{:.3}", self.started.elapsed().as_secs_f64()),
-            broadcast: self.broadcast().await?,
+            broadcast: self.broadcast().await?, banner: advertising::banner(self, advertising::PAGE_TOP).await?,
         };
         Ok(Html(layout.render()?).into_response())
     }
@@ -100,12 +104,10 @@ impl Ctx {
     pub fn manages(&self, module: &str) -> bool { self.admin.as_ref().is_some_and(|a| a.manages(module)) }
 
     /// The session cookie; `None` clears it.
-    pub fn cookie(&self, token: Option<&str>) -> HeaderValue {
-        let life = if token.is_some() { auth::SESSION_LIFE } else { 0 };
-        let cookie = format!(
-            "{}={}; Path=/; Max-Age={life}; HttpOnly; SameSite=Lax{}",
-            auth::COOKIE, token.unwrap_or(""), if self.secure { "; Secure" } else { "" }
-        );
+    pub fn cookie(&self, token: Option<&str>) -> HeaderValue { self.named_cookie(auth::COOKIE, token, auth::SESSION_LIFE) }
+    pub fn named_cookie(&self, name: &str, token: Option<&str>, life: i64) -> HeaderValue {
+        let life = if token.is_some() { life } else { 0 };
+        let cookie = format!("{name}={}; Path=/; Max-Age={life}; HttpOnly; SameSite=Lax{}", token.unwrap_or(""), if self.secure { "; Secure" } else { "" });
         HeaderValue::from_str(&cookie).expect("cookie is ASCII")
     }
     pub fn with_session(&self, to: &str, token: Option<&str>) -> Response {
@@ -118,6 +120,11 @@ impl<S: Send + Sync> FromRequestParts<S> for Ctx {
     async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self> {
         Ok(parts.extensions.get::<Ctx>().cloned().expect("context middleware runs on every route"))
     }
+}
+
+pub fn read_cookie(headers: &HeaderMap, name: &str) -> Option<String> {
+    headers.get_all(header::COOKIE).iter().filter_map(|v| v.to_str().ok()).flat_map(|v| v.split(';')).filter_map(|c| c.trim().split_once('='))
+        .find(|(n, _)| *n == name).map(|(_, v)| v.to_owned()).filter(|v| !v.is_empty())
 }
 
 /// Browsers say where a form was sent from; forms on other sites are refused.
@@ -144,13 +151,11 @@ pub async fn middleware(State(app): State<App>, mut req: Request, next: Next) ->
         .or_else(|| req.extensions().get::<ConnectInfo<SocketAddr>>().map(|c| c.0.ip().to_string()))
         .unwrap_or_else(|| "unknown".into());
     let secure = proxy && get("x-forwarded-proto") == Some("https");
-    let token = headers.get_all(header::COOKIE).iter().filter_map(|v| v.to_str().ok())
-        .flat_map(|v| v.split(';')).filter_map(|c| c.trim().split_once('='))
-        .find(|(name, _)| *name == auth::COOKIE).map(|(_, v)| v.to_owned()).filter(|v| !v.is_empty());
+    let (token, agent) = (read_cookie(headers, auth::COOKIE), statistics::agent(get("user-agent").unwrap_or("")));
 
     let settings = app.settings();
     let mut ctx = Ctx {
-        app: app.clone(), user: None, admin: None, subscriber: false, ip, token, secure, started,
+        app: app.clone(), user: None, admin: None, subscriber: false, ip, token, secure, started, agent,
         path: req.uri().path().to_owned(), settings: settings.clone(),
     };
     load_visitor(&mut ctx).await?;

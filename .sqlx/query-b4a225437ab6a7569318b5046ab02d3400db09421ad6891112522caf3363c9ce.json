@@ -1,0 +1,40 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT '/surveys/' || p.id || '/results' AS \"url!: String\", title AS \"name!\", COUNT(*) AS \"n!: i64\" FROM polls p JOIN poll_votes v ON v.poll_id = p.id GROUP BY p.id ORDER BY 3 DESC, p.id DESC LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "url!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "polls",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "b4a225437ab6a7569318b5046ab02d3400db09421ad6891112522caf3363c9ce"
+}

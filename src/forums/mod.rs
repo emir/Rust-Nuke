@@ -1,6 +1,7 @@
 //! The forums: what every page needs, the index and the list of topics.
 pub mod bbcode;
 pub mod groups;
+pub mod memberlist;
 mod moderate;
 pub mod people;
 pub mod posting;
@@ -34,6 +35,7 @@ pub fn router() -> Router {
         .route("/forums/{id}/mark", post(mark))
         .merge(topic::router())
         .merge(posting::router())
+        .merge(memberlist::router())
         .merge(moderate::router())
         .merge(search::router())
         .merge(groups::router())

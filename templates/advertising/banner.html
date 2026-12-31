@@ -1,0 +1,16 @@
+{% import "advertising/parts.html" as p %}<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "Your Banner"|t }}: {{ b.name }}</b></span><br><br>{% call p::show(b) %}{% endcall %}
+<br><br><div class="text-center">{{ "Banner Information"|t }}: {{ b.name }}</div>
+<br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+<tr>
+{% call p::heads() %}{% endcall %}</tr>
+<tr>
+{% call p::cells(b) %}{% endcall %}</tr>
+<tr>
+<td class="px-1 text-center" colspan="7">{{ "Current Status:"|t }} {% if b.active %}{{ "Active"|t }}{% else %}{{ "Inactive"|t }}{% endif %}</td></tr>
+</table>
+</div>
+<br><br><form method="post" action="/advertising/banner/{{ b.id }}/report">[ <button class="link">{{ "Email Stats"|t }}</button> | <a href="/advertising/logout">{{ "Logout"|t }}</a> ]</form></div>
+</section>

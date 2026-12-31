@@ -5,8 +5,9 @@ The classic PHP-Nuke 7.9 portal, reimagined in today's Rust. One program, one da
 **Work in progress.** Working now: page layout and blocks, module access rules, membership (registration,
 profiles, points, groups, subscriptions, karma), news with topics, submissions, archive and comments,
 surveys, forums in the style of phpBB 2 with private messages and usergroups, downloads, web links, reviews,
-content pages, encyclopedias, FAQ and journals, and the administration of all that. Search, statistics and
-the other modules come next; see [PLAN.md](PLAN.md).
+content pages, encyclopedias, FAQ and journals, search, Top 10, members list, statistics, feedback,
+advertising with banners and client accounts, and the administration of all that. Newsletter, IP bans,
+referers and backup come next; see [PLAN.md](PLAN.md).
 
 ## Run it
 

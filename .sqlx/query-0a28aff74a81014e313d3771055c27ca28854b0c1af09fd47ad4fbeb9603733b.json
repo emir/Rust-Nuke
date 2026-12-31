@@ -1,0 +1,40 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT '/news/' || s.id AS \"url!: String\", title AS \"name!\", COUNT(*) AS \"n!: i64\" FROM stories s JOIN story_votes v ON v.story_id = s.id WHERE live GROUP BY s.id ORDER BY 3 DESC, s.id DESC LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "url!: String",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "0a28aff74a81014e313d3771055c27ca28854b0c1af09fd47ad4fbeb9603733b"
+}

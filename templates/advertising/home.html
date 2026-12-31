@@ -1,0 +1,16 @@
+{% import "advertising/parts.html" as p %}{% macro list(rows, empty) %}<br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+<tr>
+{% call p::heads() %}{% endcall %}<td class="px-1 bar2 text-center"><b>{{ "Functions"|t }}</b></td></tr>
+{% for b in rows %}<tr>
+{% call p::cells(b) %}{% endcall %}<td class="px-1 text-center"><form method="post" action="/advertising/banner/{{ b.id }}/report" class="inline"><button class="icon"><img src="/static/images/edit.gif" alt="{{ "Email Stats"|t }}" title="{{ "Email Stats"|t }}" class="inline align-middle"></button></form> <a href="/advertising/banner/{{ b.id }}"><img src="/static/images/view.gif" alt="{{ "View Banner"|t }}" title="{{ "View Banner"|t }}" class="inline align-middle"></a></td></tr>
+{% endfor %}{% if empty && rows.is_empty() %}<tr>
+<td class="px-1 text-center" colspan="8"><i>{{ "There is no content here at this time..."|t }}</i></td></tr>
+{% endif %}</table>
+</div>{% endmacro list %}<section class="table-box">
+<div class="text-center">{{ "Current Active Banners for"|t }} {{ name }}</div>
+{% call list(active, false) %}{% endcall %}
+<br><br><div class="text-center">{{ "Current Inactive Banners for"|t }} {{ name }}</div>
+{% call list(inactive, true) %}{% endcall %}
+<br><br><div class="text-center">[ <a href="/advertising/logout">{{ "Logout"|t }}</a> ]</div>
+</section>

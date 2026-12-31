@@ -1,0 +1,19 @@
+{% import "admin/advertising/parts.html" as p %}<section class="table-box">
+<form method="post">
+<div class="text-center">
+<span class="title"><b>{{ "Add a New Client"|t }}</b></span></div>
+<br><br><div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5">
+{% call p::row("Client Name:", "name", "", "w-[210px]", 60) %}{% endcall %}
+{% call p::row("Contact Name:", "contact", "", "w-[210px]", 60) %}{% endcall %}
+{% call p::row("Contact Email:", "email", "", "w-[210px]", 255) %}{% endcall %}
+{% call p::row("Client Login:", "login", "", "w-[84px]", 60) %}{% endcall %}
+{% call p::row("Client Password:", "passwd", password, "w-[84px]", 128) %}{% endcall %}
+<tr>
+<td class="px-1">{{ "Extra Info:"|t }}</td><td class="px-1"><textarea name="extrainfo" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Extra Info"|t }}"></textarea></td></tr>
+<tr>
+<td class="px-1">&nbsp;</td><td class="px-1"><button class="btn">{{ "Add Client"|t }}</button></td></tr>
+</table>
+</div>
+</form>
+</section>

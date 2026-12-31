@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE banners SET active = NOT active WHERE id = ? AND (active OR purchased = 0 OR made < purchased)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "73e72d69293a2254e52b37d9c1cc093c69f3fba6fe258903c9bfe4fb9f4f5bf3"
+}

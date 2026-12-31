@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE banners SET client_id = ?1, position = ?2, name = ?3, code = ?4, image_url = ?5, width = ?6, height = ?7, click_url = ?8, alt = ?9,\n             purchased = CASE WHEN ?10 THEN 0 WHEN ?11 = 0 THEN purchased WHEN purchased = 0 THEN made + ?11 ELSE purchased + ?11 END,\n             active = ?12 AND (?10 OR ?11 > 0 AND (purchased = 0 OR made < purchased + ?11) OR ?11 = 0 AND (purchased = 0 OR made < purchased))\n           WHERE id = ?13 RETURNING active",
+  "describe": {
+    "columns": [
+      {
+        "name": "active",
+        "ordinal": 0,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "banners",
+            "name": "active"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 13
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b27acee1c6d019f4df19b26ce8e429dde737ce7453d0443112ca4158699cdc56"
+}

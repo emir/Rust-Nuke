@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT MIN(hour) AS \"h: i64\" FROM hits",
+  "describe": {
+    "columns": [
+      {
+        "name": "h: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "8c481e4c8007e07a8ca06128735995ad2448e56a69605edd7defb17518ed8463"
+}

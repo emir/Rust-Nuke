@@ -1,0 +1,24 @@
+{% import "statistics/bar.html" as b %}{% call b::head(site) %}{% endcall %}
+<section class="table-box">
+<div class="table-box text-center">
+<p class="option">{{ site }} {{ "Access Statistics"|t }}</p>
+<p class="mt-4">{{ "We received"|t }} <b>{{ total }}</b> {{ "page views since"|t }} {{ since }}</p>
+<p class="mt-4">[ <a href="/statistics/detailed">{{ "View Detailed Statistics"|t }}</a>&nbsp;]</p>
+</div>
+{% for (title, shares) in charts %}<div class="table-box mx-auto w-fit max-w-full overflow-x-auto mt-6">
+<table>
+<caption class="font-bold mb-3">{{ title|t }}</caption>
+<tbody>
+{% for s in shares %}<tr><td class="p-px whitespace-nowrap"><img src="/static/modules/Statistics/images/{{ s.image }}" alt="" class="inline">&nbsp;{{ s.name|t }}: </td><td class="p-px whitespace-nowrap">{% call b::bar(s.width, s.alt) %}{% endcall %} {{ s.percent }} % ({{ s.hits }})</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+{% endfor %}<div class="table-box mx-auto w-fit max-w-full overflow-x-auto mt-6">
+<table>
+<caption class="font-bold mb-3">{{ "Miscelaneous Stats"|t }}</caption>
+<tbody>
+{% for (image, label, n) in misc %}<tr><td class="p-px whitespace-nowrap"><img src="/static/modules/Statistics/images/{{ image }}.gif" alt="" class="inline">&nbsp;{{ label|t }}</td><td class="p-px whitespace-nowrap"><b>{{ n }}</b></td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+</section>

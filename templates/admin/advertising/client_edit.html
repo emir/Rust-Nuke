@@ -1,0 +1,5 @@
+{% import "admin/advertising/parts.html" as p %}<section class="table-box">
+<div class="text-center">
+<span class="option"><b>{{ "Edit Advertising Client"|t }}</b></span></div>
+<br><br><form method="post">{{ "Client Name:"|t }} {% call p::input("name", c.name, "w-[210px]", 60, "Client Name") %}{% endcall %}<br><br>{{ "Contact Name:"|t }} {% call p::input("contact", c.contact, "w-[210px]", 60, "Contact Name") %}{% endcall %}<br><br>{{ "Contact Email:"|t }} {% call p::input("email", c.email, "w-[210px]", 255, "Contact Email") %}{% endcall %}<br><br>{{ "Client Login:"|t }} {% call p::input("login", c.login, "w-[84px]", 60, "Client Login") %}{% endcall %}<br><br>{{ "Client Password:"|t }} {% call p::input("passwd", "", "w-[84px]", 128, "Client Password") %}{% endcall %} <i>{{ "(leave empty to keep the present one)"|t }}</i><br><br>{{ "Extra Info"|t }}<br><textarea name="extrainfo" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Extra Info"|t }}">{{ c.info }}</textarea><br><br><button class="btn">{{ "Save Changes"|t }}</button></form>
+</section>

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM banners WHERE position = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "8836e6db79d92d46fa3107f241465e4d94e3ec84f56df50e4d89e98de97ae33f"
+}

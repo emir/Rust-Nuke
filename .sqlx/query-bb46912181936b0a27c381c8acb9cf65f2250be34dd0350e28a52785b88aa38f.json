@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE ad_terms SET body = ?, country = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "bb46912181936b0a27c381c8acb9cf65f2250be34dd0350e28a52785b88aa38f"
+}

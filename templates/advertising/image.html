@@ -1,0 +1,1 @@
+{% if !b.click_url.is_empty() %}<a href="/ads/{{ b.id }}" target="_blank" rel="noopener sponsored">{% endif %}<img src="{{ b.image_url }}" width="{{ b.width }}" height="{{ b.height }}" alt="{{ b.alt }}" title="{{ b.alt }}" class="inline align-middle max-w-full">{% if !b.click_url.is_empty() %}</a>{% endif %}

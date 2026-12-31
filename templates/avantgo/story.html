@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>{{ site }} - {{ s.title }}</title>
+<link rel="stylesheet" href="/static/theme.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<article class="w-fit max-w-full mx-auto p-2">
+<div class="max-w-[640px] bg-white border border-black p-5">
+<header class="text-center mb-6">
+<img src="/static/images/rust-nuke.svg" alt="{{ site }}" class="inline">
+<h1 class="font-bold mt-6">{{ s.title }}</h1>
+<p class="tiny"><b>{{ "Date:"|t }}</b> {{ s.when() }}<br><b>{{ "Topic:"|t }}</b> {{ s.topic }}</p>
+</header>
+{{ s.whole_text()|safe }}
+</div>
+<footer class="text-center mt-8">
+<p>{{ "This article comes from"|t }} {{ site }}<br><a href="/">{{ url }}</a></p>
+<p class="mt-3">{{ "The URL for this story is:"|t }}<br><a href="/news/{{ s.id }}" class="break-all">{{ url }}/news/{{ s.id }}</a></p>
+</footer>
+</article>
+</body></html>

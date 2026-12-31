@@ -1,0 +1,9 @@
+{% import "statistics/bar.html" as b %}<div class="overflow-x-auto">
+<p class="font-bold text-center mb-3">{{ title }}</p>
+<table class="mx-auto border-separate border-spacing-px bg-black{% if hours %} min-w-[320px]{% endif %}">
+<thead><tr><th class="bar2 p-[3px] font-normal text-left w-1/4">{{ column|t }}</th><th class="bar2 p-[3px] font-normal text-left{% if hours %} w-[70%]{% endif %}">{{ "Page Views"|t }}</th></tr></thead>
+<tbody>
+{% for r in rows %}<tr><td class="bg-white p-[3px] whitespace-nowrap">{% if let Some(url) = &r.link %}<a href="{{ url }}">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}</td><td class="bg-white p-[3px] whitespace-nowrap">{% call b::bar(r.width, "") %}{% endcall %} {% if let Some(p) = &r.percent %}{{ p }}% {% endif %}({{ r.hits }})</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>

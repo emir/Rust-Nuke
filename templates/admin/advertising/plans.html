@@ -1,0 +1,19 @@
+{% import "admin/advertising/parts.html" as x %}{% if !plans.is_empty() %}<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "Advertising Plans"|t }}</b></span></div>
+<br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+<tr>
+<td class="px-1 bar2"><b>&nbsp;{{ "Plan Name"|t }}</b></td>{% for h in ["Delivery Mode", "Status", "Price", "Functions"] %}<td class="px-1 bar2 text-center"><b>{{ h|t }}</b></td>{% endfor %}</tr>
+{% for p in plans %}<tr>
+<td class="px-1">&nbsp;{{ p.name }}</td><td class="px-1 text-center">{{ p.quantity }} {{ p.unit_name() }}</td><td class="px-1 text-center">{% if p.active %}{% call x::icon("active", "Active") %}{% endcall %}{% else %}{% call x::icon("inactive", "Inactive") %}{% endcall %}{% endif %}</td><td class="px-1 text-center">{{ p.price }}</td><td class="px-1 text-center">{% let url = format!("/admin/advertising/plans/{}", p.id) %}{% call x::functions(url, p.active) %}{% endcall %}</td></tr>
+{% endfor %}</table>
+</div>
+</section>
+{% endif %}<section class="table-box">
+<form method="post">
+<div class="text-center">
+<span class="title"><b>{{ "Add Advertising Plan"|t }}</b></span></div>
+<br><br>{% call x::plan(new, "Initial Status:", "Add New Plan") %}{% endcall %}
+</form>
+</section>

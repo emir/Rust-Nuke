@@ -1,0 +1,13 @@
+{% import "macros.html" as m %}{% macro field(class, label, key, value) %}<p class="{{ class }}"><label><b>{{ label|t }} </b> <input type="text" name="{{ key }}" class="field w-[145px]" value="{{ value }}" maxlength="255"></label></p>{% endmacro field %}<section class="table-box">
+<h1 class="title text-center">{{ "Recommend this Site to a Friend"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center font-bold mb-6">{{ "Recommend this Site to a Friend"|t }}</p>
+<form method="post">
+{% call field("mb-3", "Your Name:", "yname", name) %}{% endcall %}
+{% call field("mb-8", "Your E-mail:", "ymail", email) %}{% endcall %}
+{% call field("mb-3", "Your Friend's Name:", "fname", "") %}{% endcall %}
+{% call field("mb-3", "Your Friend's E-mail:", "fmail", "") %}{% endcall %}
+{% call m::trap() %}{% endcall %}<button class="btn">{{ "Send"|t }}</button>
+</form>
+</section>

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE ad_positions SET name = ? WHERE number = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "2d19d47c4b1db8a90850ee44daeee73e0ad536bb3def5ded0bafb45972f8dfe0"
+}

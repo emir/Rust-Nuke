@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE ad_plans SET name = ?, description = ?, quantity = ?, unit = ?, price = ?, buy_links = ?, active = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "9749c143ca991344dfd92826239c22705d22cd2cae3cc2c90fa0c377949d49b8"
+}

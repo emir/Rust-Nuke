@@ -1,0 +1,6 @@
+<section class="table-box">
+{% if !title.is_empty() %}<div class="text-center">
+<span class="title"><b>{{ title|t }}</b></span></div>
+<br><br>{% endif %}<div class="text-center">
+<b>{{ "Error:"|t }}</b> {% for x in *texts %}{% if !loop.first %}<br>{% endif %}{{ x|t }}{% endfor %}<br><br>[ <a href="{{ back }}">{{ "Go Back"|t }}</a> ]</div>
+</section>
