@@ -1,6 +1,6 @@
 {
   "db_name": "SQLite",
-  "query": "SELECT u.id, u.username, u.points, u.custom_box, u.custom_box_on, s.last_seen, s.admin_seen,\n                      a.is_super AS \"is_super?\", a.is_owner AS \"is_owner?\",\n                      EXISTS (SELECT 1 FROM subscriptions p WHERE p.user_id = u.id AND p.expires_at > ?) AS \"subscriber!: bool\"\n               FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN admins a ON a.user_id = u.id\n               WHERE s.token_hash = ? AND s.last_seen > ?",
+  "query": "SELECT u.id, u.username, u.points, u.custom_box, u.custom_box_on, u.karma, u.broadcast, s.last_seen, s.admin_seen,\n                      a.is_super AS \"is_super?\", a.is_owner AS \"is_owner?\",\n                      EXISTS (SELECT 1 FROM subscriptions p WHERE p.user_id = u.id AND p.expires_at > ?) AS \"subscriber!: bool\"\n               FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN admins a ON a.user_id = u.id\n               WHERE s.token_hash = ? AND s.last_seen > ?",
   "describe": {
     "columns": [
       {
@@ -59,8 +59,30 @@
         }
       },
       {
-        "name": "last_seen",
+        "name": "karma",
         "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "karma"
+          }
+        }
+      },
+      {
+        "name": "broadcast",
+        "ordinal": 6,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "broadcast"
+          }
+        }
+      },
+      {
+        "name": "last_seen",
+        "ordinal": 7,
         "type_info": "Integer",
         "origin": {
           "Table": {
@@ -71,7 +93,7 @@
       },
       {
         "name": "admin_seen",
-        "ordinal": 6,
+        "ordinal": 8,
         "type_info": "Integer",
         "origin": {
           "Table": {
@@ -82,7 +104,7 @@
       },
       {
         "name": "is_super?",
-        "ordinal": 7,
+        "ordinal": 9,
         "type_info": "Bool",
         "origin": {
           "Table": {
@@ -93,7 +115,7 @@
       },
       {
         "name": "is_owner?",
-        "ordinal": 8,
+        "ordinal": 10,
         "type_info": "Bool",
         "origin": {
           "Table": {
@@ -104,7 +126,7 @@
       },
       {
         "name": "subscriber!: bool",
-        "ordinal": 9,
+        "ordinal": 11,
         "type_info": "Integer",
         "origin": "Expression"
       }
@@ -119,11 +141,13 @@
       false,
       false,
       false,
+      false,
+      false,
       true,
       true,
       true,
       false
     ]
   },
-  "hash": "ce4eb7db1abe5dfe9dd20001a1414183e8483dd04bca4716898fc8add46fa625"
+  "hash": "e9483aba41715ba4dcc8755fa589ac60d6cc4d6a968af48219c6a808440f2179"
 }

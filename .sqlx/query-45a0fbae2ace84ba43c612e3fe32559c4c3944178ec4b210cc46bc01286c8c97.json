@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO pending_users (username, email, password_hash, token_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "45a0fbae2ace84ba43c612e3fe32559c4c3944178ec4b210cc46bc01286c8c97"
+}

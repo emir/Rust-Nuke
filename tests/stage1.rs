@@ -1,51 +1,8 @@
 //! Drives the whole site through its router, each test with its own empty database.
-use axum::{body::Body, http::{Request, StatusCode, header}};
-use http_body_util::BodyExt;
-use rust_nuke::{App, blocks, config::Config, db::now, web};
-use std::sync::atomic::{AtomicU32, Ordering};
-use tower::ServiceExt;
-
-struct Page { status: StatusCode, body: String, location: String, cookie: Option<String> }
-struct Site { app: App, dir: std::path::PathBuf }
-impl Drop for Site { fn drop(&mut self) { std::fs::remove_dir_all(&self.dir).ok(); } }
-
-const PASSWORD: &str = "correct horse";
-
-impl Site {
-    async fn new() -> Self {
-        static NEXT: AtomicU32 = AtomicU32::new(0);
-        let dir = std::env::temp_dir().join(format!("rustnuke-test-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
-        let config = Config { addr: "127.0.0.1:0".parse().unwrap(), data_dir: dir.clone(), trust_proxy: true };
-        Self { app: App::new(config).await.unwrap(), dir }
-    }
-    async fn send(&self, req: Request<Body>) -> Page {
-        let res = web::router(self.app.clone()).oneshot(req).await.unwrap();
-        let get = |n| res.headers().get(n).map(|v| v.to_str().unwrap().to_owned());
-        let (status, location) = (res.status(), get(header::LOCATION).unwrap_or_default());
-        let cookie = get(header::SET_COOKIE).map(|c| c.split(';').next().unwrap().to_owned());
-        let body = String::from_utf8_lossy(&res.into_body().collect().await.unwrap().to_bytes()).into_owned();
-        Page { status, body, location, cookie }
-    }
-    async fn get(&self, path: &str, cookie: &str) -> Page {
-        self.send(Request::get(path).header("cookie", cookie).body(Body::empty()).unwrap()).await
-    }
-    async fn post(&self, path: &str, cookie: &str, form: &str) -> Page {
-        self.send(Request::post(path).header("cookie", cookie).header("content-type", "application/x-www-form-urlencoded")
-            .header("sec-fetch-site", "same-origin").body(Body::from(form.to_owned())).unwrap()).await
-    }
-    /// Creates the Super User; returns the session cookie.
-    async fn owner(&self) -> String {
-        let p = self.post("/admin/first", "", &format!("name=Boss&email=boss@example.com&pwd={PASSWORD}")).await;
-        assert_eq!((p.status, p.location.as_str()), (StatusCode::SEE_OTHER, "/admin"));
-        p.cookie.unwrap()
-    }
-    async fn admin(&self, owner: &str, name: &str, extra: &str) -> String {
-        let p = self.post("/admin/authors", owner, &format!("nickname={name}&email={name}@example.com&pwd={PASSWORD}{extra}")).await;
-        assert_eq!(p.location, "/admin/authors", "{}", p.body);
-        self.post("/admin/login", "", &format!("aid={name}&pwd={PASSWORD}")).await.cookie.unwrap()
-    }
-    async fn number(&self, sql: &'static str) -> i64 { sqlx::query_scalar(sql).fetch_one(&self.app.db).await.unwrap() }
-}
+mod common;
+use axum::{body::Body, http::{Request, StatusCode}};
+use common::{PASSWORD, Site};
+use rust_nuke::{App, blocks, db::now};
 
 #[tokio::test]
 async fn first_super_user_only_once() {
@@ -288,14 +245,22 @@ async fn pages_are_sound() {
     let links = regex::Regex::new(r#"(?:href|src)="(/[^"]*)""#).unwrap();
     let classes = regex::Regex::new(r#"class="([^"]*)""#).unwrap();
     let mut seen = std::collections::HashSet::new();
-    for path in SUPER_PAGES.iter().chain(&["/", "/admin", "/faq"]) {
-        let body = s.get(path, &owner).await.body;
+    s.member(&owner, "Neo").await;
+    s.post("/admin/groups", &owner, "name=Elite&points=100").await;
+    let more = ["/", "/admin", "/faq", "/your-account", "/your-account/edit", "/your-account/edit/home", "/your-account/edit/comments", "/your-account/theme",
+        "/your-account/avatars", "/your-account/user/Neo", "/admin/your-account",
+        "/admin/your-account/2", "/admin/your-account/2/delete", "/admin/groups", "/admin/groups/1", "/admin/groups/1/delete", "/admin/moderation", "/admin/moderation/users"];
+    let guest = ["/", "/your-account", "/your-account/new", "/your-account/lost-password", "/your-account/activate/x"];
+    for (path, who) in SUPER_PAGES.iter().chain(&more).map(|p| (p, owner.as_str())).chain(guest.iter().map(|p| (p, ""))) {
+        let body = s.get(path, who).await.body;
         for c in classes.captures_iter(&body).flat_map(|c| c.get(1).unwrap().as_str().split_whitespace()) {
             assert!(css.contains(&format!(".{c}")), "{path}: no style for class {c}");
         }
-        for l in links.captures_iter(&body) { seen.insert(l[1].replace("&#38;", "&")); }
+        for l in links.captures_iter(&body) { seen.insert((l[1].replace("&#38;", "&"), who)); }
     }
-    for link in seen.iter().filter(|l| !l.ends_with("/logout")) {
-        assert_eq!(s.get(link, &owner).await.status, StatusCode::OK, "{link}");
+    for (link, who) in seen.iter().filter(|l| !l.0.ends_with("/logout") && !l.0.ends_with("/your-account/activate/x")) {
+        let status = s.get(link, who).await.status;
+        // Guests also see links to places that ask them to sign in.
+        assert!(status == StatusCode::OK || who.is_empty() && status == StatusCode::UNAUTHORIZED, "{link}: {status}");
     }
 }

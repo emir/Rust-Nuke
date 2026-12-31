@@ -1,0 +1,5 @@
+{% import "macros.html" as ui %}{% call ui::head("Users Group Administration") %}{% endcall %}
+<section class="table-box">
+<div class="text-center">
+<b>{{ "Delete Users Group"|t }}</b><br><br>{{ "Are you sure you want to remove/delete the group?:"|t }} <b>{{ g.name }}</b>{% if !modules.is_empty() %}<br><br>{{ "These modules will be open to all registered users afterwards:"|t }} {{ modules.join(", ") }}{% endif %}{% call ui::confirm("/admin/groups") %}{% endcall %}</div>
+</section>

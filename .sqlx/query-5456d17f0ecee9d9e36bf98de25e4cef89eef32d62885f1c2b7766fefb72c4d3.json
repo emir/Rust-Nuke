@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT points FROM activity_points WHERE activity = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "points",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "activity_points",
+            "name": "points"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5456d17f0ecee9d9e36bf98de25e4cef89eef32d62885f1c2b7766fefb72c4d3"
+}

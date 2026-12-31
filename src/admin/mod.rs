@@ -1,13 +1,16 @@
 //! Administration: entry, menu and rights. Each panel has its own file.
 mod authors;
 mod blocks;
+mod groups;
 mod messages;
+mod moderation;
 mod modules;
 mod preferences;
+mod users;
 
 use crate::{
     App, auth, blocks::{Online, new_members, online}, ctx::{AdminCtx, Ctx, Fields}, db, error::Result, i18n::{filters, t},
-    modules as registry, web::{self, Notice, SignIn},
+    members::{account_problem, clean_url}, modules as registry, web::{self, Notice, SignIn},
 };
 use askama::Template;
 use axum::{Router, extract::Path, http::StatusCode, response::{IntoResponse, Redirect, Response}, routing::get};
@@ -20,9 +23,12 @@ pub fn router() -> Router {
         .route("/first", axum::routing::post(create_first))
         .merge(authors::router())
         .merge(blocks::router())
+        .merge(groups::router())
         .merge(messages::router())
+        .merge(moderation::router())
         .merge(modules::router())
         .merge(preferences::router())
+        .merge(users::router())
         .route("/{panel}", get(later))
 }
 
@@ -137,19 +143,6 @@ async fn logout(ctx: Ctx) -> Result {
 <h1 class="title text-center">{{ "You are now logged out!"|t }}</h1>
 </section>"#, ext = "html")]
 struct LoggedOut;
-
-/// Checks the fields every new account needs.
-fn account_problem(ctx: &Ctx, name: &str, email: &str, password: &str) -> Option<String> {
-    if name.is_empty() || email.is_empty() || password.is_empty() { return Some(t("You must complete all compulsory fields")) }
-    if !auth::valid_username(name) { return Some(t("ERROR: Invalid Nickname")) }
-    if !valid_email(email) { return Some(t("ERROR: Invalid Email")) }
-    auth::password_problem(password, ctx.settings.min_pass)
-}
-fn valid_email(email: &str) -> bool {
-    !email.contains(char::is_whitespace) && email.split_once('@').is_some_and(|(a, b)| !a.is_empty() && b.contains('.') && !b.contains('@'))
-}
-/// A homepage: http(s) or nothing.
-fn clean_url(url: &str) -> &str { if crate::blocks::web_url(url) && url.len() > 8 { url } else { "" } }
 
 async fn create_first(ctx: Ctx, form: Fields) -> Result {
     let (name, email, url) = (form.get("name"), form.get("email"), clean_url(form.get("url")));

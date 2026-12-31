@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE users SET bio = ?, hide_online = ?, notify_reply = ?, notify_pm = ?, popup_pm = ?, attach_sig = ?, allow_bbcode = ?, allow_html = ?,\n         allow_smile = ?, timezone = ?, date_format = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 12
+    },
+    "nullable": []
+  },
+  "hash": "1906b12d4bd60f0152e46c90b5761078febb1ab8bf16022a9363cd2ba7bd137d"
+}

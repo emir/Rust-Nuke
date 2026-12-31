@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM password_codes WHERE user_id = ? AND code_hash = ? AND created_at > ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "93208396cee9eec7d7092e22fb06b2b078367fe033873fc62f0daa5f401169ac"
+}

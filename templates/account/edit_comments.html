@@ -1,0 +1,13 @@
+{% import "macros.html" as ui %}{% call ui::account_head("Comments Configuration") %}{% endcall %}
+<section class="table-box">
+<form method="post" action="/your-account/edit/comments" class="p-2 flex flex-col gap-4">
+<p><label for="umode"><b>{{ "Display Mode"|t }}</b></label> {% call ui::select("umode", MODES, m.comment_mode) %}{% endcall %}</p>
+<p><label for="uorder"><b>{{ "Sort Order"|t }}</b></label> {% call ui::select("uorder", ORDERS, m.comment_order) %}{% endcall %}</p>
+<div><label for="thold"><b>{{ "Threshold"|t }}</b></label> {{ "Comments scored less than this setting will be ignored."|t }}<br>
+{% call ui::select("thold", THRESHOLDS, m.threshold) %}{% endcall %}<br>
+<i>{{ "Anonymous posts start at 0, logged in posts start at 1. Moderators add and subtract points."|t }}</i></div>
+<p><label><input type="checkbox" name="noscore" value="1"{% if m.hide_scores %} checked{% endif %} class="align-middle"> <b>{{ "Do Not Display Scores"|t }}</b></label> {{ "(Hides score: They still apply, you just don't see them.)"|t }}</p>
+<div><label for="commentmax"><b>{{ "Max Comment Length"|t }}</b></label> {{ "(Truncates long comments, and adds a Read More link. Set really big to disable)"|t }}<br>{% call ui::text("commentmax", m.comment_max, "w-[84px]", "11") %}{% endcall %} {{ "bytes (1024 bytes = 1K)"|t }}</div>
+<div><button class="btn">{{ "Save Changes"|t }}</button></div>
+</form>
+</section>

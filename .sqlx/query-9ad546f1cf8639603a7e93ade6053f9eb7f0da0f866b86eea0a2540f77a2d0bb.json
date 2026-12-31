@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO avatars (user_id, mime, image) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET mime = excluded.mime, image = excluded.image",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "9ad546f1cf8639603a7e93ade6053f9eb7f0da0f866b86eea0a2540f77a2d0bb"
+}

@@ -1,0 +1,39 @@
+{% import "macros.html" as ui %}<section class="table-box">
+<div class="text-center mb-6"><p class="option">{{ m.username }}, {{ "Welcome to"|t }} {{ site }}!</p><p class="mt-6">{{ "This is your personal page"|t }}</p></div>
+{% call ui::account_nav() %}{% endcall %}
+<div class="mt-6">
+{{ info|safe }}
+</div>
+</section>
+{% if headlines %}<section class="table-box">
+<div class="text-center">
+<p><b>{{ "My Headlines"|t }}</b><br><br>{{ "Select the site from which you want to read the headlines:"|t }}</p>
+<form action="/your-account" class="my-3">
+<select name="hid" aria-label="{{ "Select a Web Site"|t }}" class="field max-w-full" onchange="this.form.requestSubmit()"><option value="0">{{ "Select a Web Site"|t }}</option>{% for (id, name) in sites %}<option value="{{ id }}"{% if *id == chosen %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+</form>
+<p>{{ "Or type the headlines RSS/XML url of your prefered site:"|t }}</p>
+<form action="/your-account" class="my-3 flex flex-wrap justify-center gap-2">
+<input type="text" name="url" aria-label="RSS/XML url" class="field w-[280px] max-w-full" maxlength="200" value="{{ url }}">
+<button class="btn">{{ "Go"|t }}</button>
+</form>
+</div>
+{% if let Some(f) = feed %}<div class="table-box mx-auto w-fit max-w-full mt-3">
+<p class="text-center font-bold mb-3">{{ "Headlines from"|t }} {% if let Some(site) = &f.site %}<a href="{{ site }}" target="_blank" rel="noopener">{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}</p>
+<ul>
+{% for (link, name) in &f.items %}<li><img src="/static/images/arrow.gif" alt="" class="inline mx-[5px]"><a href="{{ link }}" target="_blank" rel="noopener">{{ name }}</a></li>
+{% endfor %}</ul>
+</div>
+{% else if asked %}<div class="table-box mx-auto w-fit max-w-full mt-3">
+<p class="text-center">{{ "Currently there is a problem with headlines from this site"|t }}</p>
+</div>
+{% endif %}</section>
+{% endif %}{% if broadcast %}<section class="table-box">
+<div class="text-center">
+<p><b>{{ "Broadcast Public Message"|t }}</b><br><br>{{ "You can send a Public Message from here (255 characters max). This message will be displayed to all online users in the next 10 minutes. Any user online will see your message just once in a red bar under the site's logo. Any user can deactivate this feature from"|t }} <a href="/your-account/edit/home">{{ "here"|t }}</a>. {{ "Please don't abuse. HTML code isn't allowed here."|t }}</p>
+<form method="post" action="/your-account/broadcast" class="mt-3 flex flex-wrap justify-center gap-2">
+<input type="text" name="the_message" aria-label="{{ "Broadcast Public Message"|t }}" maxlength="255" class="field w-[420px] max-w-full">
+<button class="btn">{{ "Send"|t }}</button>
+</form>
+</div>
+</section>
+{% endif %}

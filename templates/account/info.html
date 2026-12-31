@@ -1,0 +1,39 @@
+{% import "macros.html" as ui %}<div class="text-center">
+<img src="{{ m.avatar_url() }}" alt="{{ "avatar"|t }}" class="mx-auto">
+{% if !m.url.is_empty() %}{{ "My HomePage:"|t }} <a href="{{ m.url }}" target="_blank" rel="nofollow noopener">{{ m.url }}</a><br>
+{% endif %}{% if !m.public_email().is_empty() %}{{ "My Email:"|t }} <a href="mailto:{{ m.public_email() }}">{{ m.public_email() }}</a><br>
+{% endif %}{% if !m.icq.is_empty() %}{{ "ICQ Number:"|t }} {{ m.icq }}<br>
+{% endif %}{% if !m.aim.is_empty() %}{{ "AIM Number:"|t }} {{ m.aim }}<br>
+{% endif %}{% if !m.yim.is_empty() %}{{ "YIM Number:"|t }} {{ m.yim }}<br>
+{% endif %}{% if !m.msnm.is_empty() %}{{ "MSNM Number:"|t }} {{ m.msnm }}<br>
+{% endif %}{% if !m.location.is_empty() %}{{ "Location:"|t }} {{ m.location }}<br>
+{% endif %}{% if !m.occupation.is_empty() %}{{ "Occupation:"|t }} {{ m.occupation }}<br>
+{% endif %}{% if !m.interests.is_empty() %}{{ "Interests:"|t }} {{ m.interests }}<br>
+{% endif %}{% if !m.signature.is_empty() %}<br><b>{{ "Signature:"|t }}</b><br>{{ m.signature_html()|safe }}<br>
+{% endif %}{% if !m.bio.is_empty() %}<br><b>{{ "Extra Info:"|t }}</b><br>{{ m.bio_html()|safe }}<br>
+{% endif %}{{ "Actual User Status:"|t }} <b>{% if online %}{{ "Online"|t }}{% else %}{{ "Offline"|t }}{% endif %}</b><br>
+{% if mine || admin %}<i>{% if m.newsletter %}{{ "You're subscribed to our Newsletter"|t }}{% else %}{{ "You're not subscribed to our Newsletter"|t }}{% endif %}</i><br>
+{{ "Points you have by participating on the site's content:"|t }} <b>{{ m.points }}</b><br><br>
+{% if let Some(left) = m.subscription_left() %}{% if admin %}<b>{{ "User IS Subscribed"|t }}</b><br>{% else %}{{ "You are subscriber of"|t }} {{ site }}<br>{% endif %}<b>{% if admin %}{{ "Subscription Expire in:"|t }}{% else %}{{ "Your subscription will expire in:"|t }}{% endif %}<br><span class="text-[#FF0000]">{{ left }}</span></b>
+{% else if admin %}<b>{{ "User NOT Subscribed"|t }}</b>
+{% else %}{{ "You are not subscriber of"|t }} {{ site }}.
+{% endif %}{% endif %}{% if admin %}<br><br><div class="table-box mx-auto w-fit text-left my-1">
+<div class="text-center">
+<span class="title">{{ "Administration Functions"|t }}</span><br><br>{% if !m.last_ip.is_empty() %}{{ "Last user IP:"|t }} <b>{{ m.last_ip }}</b><br><br>{% endif %}[ <a href="/admin/your-account/{{ m.id }}">{{ "Edit User"|t }}</a> ]<br><br>{% let k = karma[m.karma as usize] %}{{ "User Karma:"|t }} {% call ui::karma(m.karma, "") %}{% endcall %} ({{ k.0|t }})<br>({{ k.1|t }})</div>
+<br><br><div class="table-box mx-auto w-fit text-left my-1">
+<div class="text-center">
+<b>{{ "Change Karma for User"|t }} <i>{{ m.username }}</i></b><br><br><form method="post" action="/admin/your-account/{{ m.id }}/karma">{% for (name, _) in *karma %}{% if loop.index0 as i64 != m.karma %}<button class="icon" name="karma" value="{{ loop.index0 }}" title="{{ name|t }}" aria-label="{{ name|t }}">{% call ui::karma(loop.index0, "mx-1") %}{% endcall %}</button>{% endif %}{% endfor %}</form></div>
+</div> <br><div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-1 w-4/5 mx-auto">
+<tr>
+<td class="px-1">{% call ui::karma("0", "") %}{% endcall %}</td><td class="px-1">{{ "Default value. Users marked with <i>Good Karma</i> can post their comments without any restrictions."|t|safe }}</td></tr>
+<tr>
+<td class="px-1">{% call ui::karma("1", "") %}{% endcall %}</td><td class="px-1">{{ "Users marked with <i>Regular Karma</i> should be under observation. Consider this value a <i>flag</i> to have a eye on it."|t|safe }}</td></tr>
+<tr>
+<td class="px-1">{% call ui::karma("2", "") %}{% endcall %}</td><td class="px-1">{{ "Users marked with <i>Bad Karma</i> can post comments but the administrator should approve/moderate them from the admin panel."|t|safe }}</td></tr>
+<tr>
+<td class="px-1">{% call ui::karma("3", "") %}{% endcall %}</td><td class="px-1">{{ "Users marked with <i>Devil Karma</i> are very bad. This users are not allowed to post comments. All his content is just ignored and nothing will be published."|t|safe }}</td></tr>
+</table>
+</div>
+</div>
+{% endif %}</div>

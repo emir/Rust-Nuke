@@ -1,0 +1,8 @@
+{% import "macros.html" as ui %}{% call ui::account_head("Theme Selection") %}{% endcall %}
+<section class="table-box">
+<form action="/your-account" class="text-center">
+<label class="font-bold">{{ "Select One Theme"|t }}<br><select aria-label="{{ "Theme"|t }}" class="field max-w-full"><option>DeepBlue</option></select></label>
+<p class="mt-1">{{ "This option will change the look for the whole site."|t }}<br>{{ "The changes will be valid only to you."|t }}<br>{{ "Each user can view the site with different theme."|t }}</p>
+<button class="btn mt-3">{{ "Save Changes"|t }}</button>
+</form>
+</section>

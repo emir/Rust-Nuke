@@ -1,5 +1,5 @@
 //! Everything known about the request being answered: site, visitor, rights.
-use crate::{App, auth, blocks::{self, Shown}, db::now, error::{AppError, Result}, settings::Settings};
+use crate::{App, auth, blocks::{self, Shown}, db::now, error::{AppError, Result}, members::{self, Activity}, settings::Settings};
 use askama::Template;
 use axum::{
     extract::{ConnectInfo, FromRequest, FromRequestParts, Request, State},
@@ -15,6 +15,9 @@ pub struct User {
     pub username: String,
     pub points: i64,
     pub custom_box: Option<String>,
+    pub karma: i64,
+    /// Wants to see public messages.
+    pub broadcast: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -53,34 +56,55 @@ struct Layout<'a> {
     down: Vec<Shown>,
     body: &'a str,
     seconds: String,
+    broadcast: Option<Broadcast>,
 }
+struct Broadcast { from: String, text: String, member: bool }
 use crate::i18n::filters;
 
 impl Ctx {
     async fn render(&self, title: &str, body: &str, home: bool) -> Result {
+        members::award(self, Activity::PageView).await?;
         let mut b = blocks::for_page(self, home).await?;
         let mut take = |place: &str| b.extract_if(.., |b| b.position == place).collect::<Vec<_>>();
         let layout = Layout {
             site: &self.settings, title, body,
             left: take("left"), right: take("right"), up: take("up"), down: take("down"),
             seconds: format!("{:.3}", self.started.elapsed().as_secs_f64()),
+            broadcast: self.broadcast().await?,
         };
         Ok(Html(layout.render()?).into_response())
     }
+    /// The next public message of the last 10 minutes this visitor has not seen yet.
+    async fn broadcast(&self) -> Result<Option<Broadcast>> {
+        if !self.settings.broadcast_msg || self.user.as_ref().is_some_and(|u| !u.broadcast) { return Ok(None) }
+        let (visitor, since) = (self.visitor(), now() - 600);
+        let next = sqlx::query!(
+            "SELECT b.id, b.message, u.username FROM broadcasts b JOIN users u ON u.id = b.user_id
+             WHERE b.created_at > ? AND b.id > COALESCE((SELECT broadcast_seen FROM online WHERE visitor = ?), 0) ORDER BY b.id LIMIT 1", since, visitor
+        ).fetch_optional(&self.app.db).await?;
+        let Some(next) = next else { return Ok(None) };
+        sqlx::query!("UPDATE online SET broadcast_seen = ? WHERE visitor = ?", next.id, visitor).execute(&self.app.db).await?;
+        Ok(Some(Broadcast { from: next.username, text: next.message, member: self.user.is_some() }))
+    }
+    /// Key in the `online` table.
+    fn visitor(&self) -> String { self.user.as_ref().map_or_else(|| self.ip.clone(), |u| u.id.to_string()) }
+
     /// An ordinary page: left blocks only.
     pub async fn page(&self, title: &str, body: impl Template) -> Result { self.render(title, &body.render()?, false).await }
     /// The homepage and pages laid out like it: blocks on all sides.
     pub async fn home(&self, title: &str, body: &str) -> Result { self.render(title, body, true).await }
 
-    /// Redirect that also sets the session cookie; `None` clears it.
-    pub fn with_session(&self, to: &str, token: Option<&str>) -> Response {
+    /// The session cookie; `None` clears it.
+    pub fn cookie(&self, token: Option<&str>) -> HeaderValue {
         let life = if token.is_some() { auth::SESSION_LIFE } else { 0 };
         let cookie = format!(
             "{}={}; Path=/; Max-Age={life}; HttpOnly; SameSite=Lax{}",
             auth::COOKIE, token.unwrap_or(""), if self.secure { "; Secure" } else { "" }
         );
-        let value = HeaderValue::from_str(&cookie).expect("cookie is ASCII");
-        ([(header::SET_COOKIE, value)], Redirect::to(to)).into_response()
+        HeaderValue::from_str(&cookie).expect("cookie is ASCII")
+    }
+    pub fn with_session(&self, to: &str, token: Option<&str>) -> Response {
+        ([(header::SET_COOKIE, self.cookie(token))], Redirect::to(to)).into_response()
     }
 }
 
@@ -134,7 +158,7 @@ async fn load_visitor(ctx: &mut Ctx) -> Result<()> {
     if let Some(token) = &ctx.token {
         let (hash, oldest) = (auth::token_hash(token), now - auth::SESSION_LIFE);
         let row = sqlx::query!(
-            r#"SELECT u.id, u.username, u.points, u.custom_box, u.custom_box_on, s.last_seen, s.admin_seen,
+            r#"SELECT u.id, u.username, u.points, u.custom_box, u.custom_box_on, u.karma, u.broadcast, s.last_seen, s.admin_seen,
                       a.is_super AS "is_super?", a.is_owner AS "is_owner?",
                       EXISTS (SELECT 1 FROM subscriptions p WHERE p.user_id = u.id AND p.expires_at > ?) AS "subscriber!: bool"
                FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN admins a ON a.user_id = u.id
@@ -149,12 +173,13 @@ async fn load_visitor(ctx: &mut Ctx) -> Result<()> {
             if now - r.last_seen > 60 {
                 let admin_seen = ctx.admin.is_some().then_some(now);
                 sqlx::query!("UPDATE sessions SET last_seen = ?, admin_seen = ? WHERE token_hash = ?", now, admin_seen, hash).execute(db).await?;
+                sqlx::query!("UPDATE users SET last_ip = ? WHERE id = ?", ctx.ip, r.id).execute(db).await?;
             }
             ctx.subscriber = r.subscriber;
-            ctx.user = Some(User { id: r.id, username: r.username, points: r.points, custom_box: r.custom_box_on.then_some(r.custom_box) });
+            ctx.user = Some(User { id: r.id, username: r.username, points: r.points, custom_box: r.custom_box_on.then_some(r.custom_box), karma: r.karma, broadcast: r.broadcast });
         }
     }
-    let (visitor, user_id) = ctx.user.as_ref().map_or((ctx.ip.clone(), None), |u| (u.id.to_string(), Some(u.id)));
+    let (visitor, user_id) = (ctx.visitor(), ctx.user.as_ref().map(|u| u.id));
     let stale = now - 30; // no need to write on every click
     sqlx::query!(
         "INSERT INTO online (visitor, user_id, last_seen) VALUES (?, ?, ?)

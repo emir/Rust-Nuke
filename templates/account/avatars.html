@@ -1,0 +1,11 @@
+{% import "macros.html" as ui %}{% call ui::account_head("Avatar Gallery") %}{% endcall %}
+<section class="table-box">
+<p class="option text-center mb-4">{{ "Available Avatar's List"|t }}</p>
+<p class="text-center font-bold">{{ "To Select Your Avatar Click On It"|t }}</p>
+<form method="post" action="/your-account/avatars">
+<ul class="grid grid-cols-[repeat(auto-fill,52px)] sm:grid-cols-[repeat(10,52px)] justify-center">
+{% for f in files %}<li class="p-2.5"><button class="icon" name="avatar" value="{{ f }}"><img src="{{ GALLERY }}{{ f }}" alt="{{ f }}" title="{{ f }}" width="32" height="32"></button></li>
+{% endfor %}</ul>
+</form>
+<p class="text-center">[ <a href="/your-account/edit">{{ "Go Back"|t }}</a> ]</p>
+</section>

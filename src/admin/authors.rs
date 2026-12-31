@@ -1,6 +1,6 @@
 //! Administrators. They are members with extra rights: removing the rights keeps the account.
-use super::{account_problem, clean_url, go, valid_email};
-use crate::{auth, ctx::{Admin, AdminCtx, Ctx, Fields, SuperCtx}, db::{self, Tx}, error::Result, i18n::{filters, t}, modules::{self, Module}, web::{self, Notice}};
+use super::go;
+use crate::{auth, ctx::{Admin, AdminCtx, Ctx, Fields, SuperCtx}, db::{self, Tx}, error::Result, i18n::{filters, t}, members::{account_problem, clean_url, valid_email}, modules::{self, Module}, web::{self, Notice}};
 use askama::Template;
 use axum::{Router, extract::Path, routing::get};
 
@@ -62,6 +62,7 @@ async fn add(SuperCtx(ctx): SuperCtx, form: Fields) -> Result {
     let id = match member {
         Some(id) => id,
         None => {
+            if let Some(text) = crate::members::taken(&mut tx, nick, email).await? { drop(tx); return problem(&ctx, text, "/admin/authors").await }
             let now = db::now();
             sqlx::query!(
                 "INSERT INTO users (username, email, name, url, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)", nick, email, name, url, hash, now
@@ -107,12 +108,7 @@ async fn save(_: SuperCtx, AdminCtx(ctx, me): AdminCtx, Path(id): Path<i64>, for
     }
     let mut tx = db::write(&ctx.app.db).await?;
     sqlx::query!("UPDATE users SET username = ?, email = ?, name = ?, url = ? WHERE id = ?", nick, email, name, url, id).execute(&mut *tx).await?;
-    if let Some(hash) = hash {
-        sqlx::query!("UPDATE users SET password_hash = ? WHERE id = ?", hash, id).execute(&mut *tx).await?;
-        // A new password signs the account out everywhere else.
-        let current = ctx.token.as_deref().map(auth::token_hash);
-        sqlx::query!("DELETE FROM sessions WHERE user_id = ? AND token_hash IS NOT ?", id, current).execute(&mut *tx).await?;
-    }
+    if let Some(hash) = hash { auth::set_password(&mut tx, id, &hash, ctx.token.as_deref()).await? }
     if !a.is_owner {
         let is_super = form.yes("super");
         sqlx::query!("UPDATE admins SET is_super = ? WHERE user_id = ?", is_super, id).execute(&mut *tx).await?;

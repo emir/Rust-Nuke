@@ -1,0 +1,6 @@
+{% import "macros.html" as ui %}{% call ui::head("User's Administration") %}{% endcall %}
+<section class="table-box text-center">
+<h2 class="option text-center mb-3">{{ "Delete User"|t }}</h2>
+<p>{{ "Are you sure you want to delete user"|t }} {{ m.username }}?</p>
+{% call ui::confirm("/admin/your-account") %}{% endcall %}
+</section>

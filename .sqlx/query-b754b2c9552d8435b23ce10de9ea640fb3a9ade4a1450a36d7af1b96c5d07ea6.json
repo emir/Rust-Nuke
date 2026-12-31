@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE users SET karma = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "b754b2c9552d8435b23ce10de9ea640fb3a9ade4a1450a36d7af1b96c5d07ea6"
+}

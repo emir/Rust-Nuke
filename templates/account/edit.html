@@ -1,0 +1,79 @@
+{% import "macros.html" as ui %}{% call ui::account_head("Personal Information") %}{% endcall %}
+<section class="table-box">
+<form method="post" action="/your-account/edit">
+<div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5 w-full">
+<tr>
+<td class="px-1 bar2"><b>{{ "Nickname/Username:"|t }}</b></td><td class="px-1 bar3"><b>{{ m.username }}</b></td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Real Name:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("realname", m.name, "w-[350px]", "60") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Real Email:"|t }}</b><br>{{ "(required)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_email", m.email, "w-[350px]", "255") %}{% endcall %}<br>{{ "(This Email will not be public but is required, will be used to send your password if you lost it)"|t }}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Fake Email:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("femail", m.fake_email, "w-[350px]", "255") %}{% endcall %}<br>{{ "(This Email will be public. Just type what you want, Spam proof)"|t }}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Your Home Page:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_website", m.url, "w-[350px]", "255") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Your ICQ:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_icq", m.icq, "w-[210px]", "100") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Your AIM:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_aim", m.aim, "w-[210px]", "100") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Your YIM:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_yim", m.yim, "w-[210px]", "100") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Your MSNM:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_msnm", m.msnm, "w-[210px]", "100") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Your Location:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_from", m.location, "w-[210px]", "100") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Your Occupation:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_occ", m.occupation, "w-[210px]", "100") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Your Interests:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3">{% call ui::text("user_interests", m.interests, "w-[210px]", "255") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Receive Newsletter by Email?"|t }}</b></td><td class="px-1 bar3">{% call ui::option("newsletter", m.newsletter, "Receive Newsletter by Email") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Always show my Email Address:"|t }}</b></td><td class="px-1 bar3">{% call ui::option("user_viewemail", m.show_email, "Always show my Email Address") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Hide your online status:"|t }}</b></td><td class="px-1 bar3">{% call ui::option("user_hide_online", m.hide_online, "Hide your online status") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Always notify me of replies:"|t }}</b><br>{{ "Sends an email when someone replies to a topic you have posted in. This can be changed whenever you post"|t }}</td><td class="px-1 bar3">{% call ui::option("user_notify", m.notify_reply, "Always notify me of replies") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Notify on new Private Message by Email:"|t }}</b></td><td class="px-1 bar3">{% call ui::option("user_notify_pm", m.notify_pm, "Notify on new Private Message by Email") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Pop up window on new Private Message:"|t }}</b><br>{{ "Will open a new popup window to inform you when new private messages arrive"|t }}</td><td class="px-1 bar3">{% call ui::option("user_popup_pm", m.popup_pm, "Pop up window on new Private Message") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Always attach my signature:"|t }}</b></td><td class="px-1 bar3">{% call ui::option("user_attachsig", m.attach_sig, "Always attach my signature") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Always allow BBCode"|t }}</b></td><td class="px-1 bar3">{% call ui::option("user_allowbbcode", m.allow_bbcode, "Always allow BBCode") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Always allow HTML"|t }}</b></td><td class="px-1 bar3">{% call ui::option("user_allowhtml", m.allow_html, "Always allow HTML") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Always enable Smilies"|t }}</b></td><td class="px-1 bar3">{% call ui::option("user_allowsmile", m.allow_smile, "Always enable Smilies") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Forums Timezone"|t }}</b></td><td class="px-1 bar3">{% call ui::select("user_timezone", zones, m.timezone) %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Forums Date format:"|t }}</b><br>{{ "The syntax used is identical to the PHP date() function"|t }}</td><td class="px-1 bar3">{% call ui::text("user_dateformat", m.date_format, "w-[105px]", "14") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Signature:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3"><textarea name="user_sig" class="field h-[112px] w-[350px] max-w-full" maxlength="255" aria-label="{{ "Signature:"|t }}">{{ m.signature }}</textarea><br>{{ "(255 characters max. Type your signature with HTML coding)"|t }}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Extra Info:"|t }}</b><br>{{ "(optional)"|t }}</td><td class="px-1 bar3"><textarea name="bio" class="field h-[112px] w-[350px] max-w-full" maxlength="255" aria-label="{{ "Extra Info:"|t }}">{{ m.bio }}</textarea><br>{{ "(255 characters max. Type what others can know about yourself)"|t }}</td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Password:"|t }}</b></td><td class="px-1 bar3"><input type="password" name="user_password" class="field w-[154px] max-w-full" maxlength="128" autocomplete="new-password" aria-label="{{ "Password"|t }}">&nbsp;&nbsp;&nbsp;<input type="password" name="vpass" class="field w-[154px] max-w-full" maxlength="128" autocomplete="new-password" aria-label="{{ "Re-type Password:"|t }}"><br>{{ "(type a new password twice to change it)"|t }}</td></tr>
+<tr>
+<td class="px-1 bar3 text-center" colspan="2"><button class="btn">{{ "Save Changes"|t }}</button></td></tr>
+</table>
+</div>
+</form>
+</section>
+<section class="table-box">
+<div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5 w-full">
+<tr>
+<td class="px-1 bar3 text-center" colspan="2"><b>{{ "Avatar control panel"|t }}</b></td></tr>
+<tr>
+<td class="px-1 bar2">{{ "Displays a small graphic image below your details in forum posts and on your profile. Only one image can be displayed at a time, its width and height can be no greater than"|t }} {{ side }} {{ "pixels, and the file size no more than"|t }} {{ kb }} Kb.</td><td class="px-1 bar3 text-center">{{ "Current Avatar"|t }}<br><br><img src="{{ m.avatar_url() }}" alt="" class="inline align-middle"></td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Select Avatar from gallery:"|t }}</b></td><td class="px-1 bar3"><form action="/your-account/avatars"><button class="btn">{{ "Show Gallery"|t }}</button></form></td></tr>
+<tr>
+<td class="px-1 bar2"><b>{{ "Upload Avatar from your machine:"|t }}</b></td><td class="px-1 bar3"><form method="post" action="/your-account/avatar" enctype="multipart/form-data"><input type="file" name="avatar" accept="image/gif,image/png,image/jpeg" aria-label="{{ "Upload Avatar from your machine:"|t }}"> <button class="btn">{{ "Submit"|t }}</button></form></td></tr>
+</table>
+</div>
+</section>

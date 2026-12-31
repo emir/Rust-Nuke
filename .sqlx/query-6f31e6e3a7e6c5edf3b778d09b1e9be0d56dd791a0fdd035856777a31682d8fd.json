@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO activity_points (activity, points) VALUES (?, ?) ON CONFLICT (activity) DO UPDATE SET points = excluded.points",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "6f31e6e3a7e6c5edf3b778d09b1e9be0d56dd791a0fdd035856777a31682d8fd"
+}

@@ -1,0 +1,17 @@
+{% import "macros.html" as ui %}{% call ui::head("Users Group Administration") %}{% endcall %}
+<section class="table-box">
+<div class="text-center">
+<span class="option"><b>{{ "Edit Users Group"|t }}</b></span></div>
+<br><br><form method="post" action="/admin/groups/{{ g.id }}">
+<div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5 w-full">
+<tr>
+<td class="px-1">{{ "Group Name:"|t }}</td><td class="px-1">{% call ui::text("name", g.name, "w-[350px]", "255") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1">{{ "Description:"|t }}</td><td class="px-1"><textarea name="description" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Description"|t }}">{{ g.description }}</textarea></td></tr>
+<tr>
+<td class="px-1">{{ "Points Needed:"|t }}</td><td class="px-1">{% call ui::text("points", g.points, "w-[70px]", "10") %}{% endcall %}&nbsp;<i>{{ "(Use numeric values only)"|t }}</i></td></tr>
+</table>
+</div>
+<br><br><button class="btn">{{ "Save Group"|t }}</button></form>
+</section>

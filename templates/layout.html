@@ -33,6 +33,7 @@
     </a>
   </header>
   <nav class="grid grid-cols-3 sm:grid-cols-6 bg-black pt-px" aria-label="Main">{% call nav("/", "Home") %}{% endcall %}{% call nav("/your-account", "Your Account") %}{% endcall %}{% call nav("/downloads", "Downloads") %}{% endcall %}{% call nav("/submit-news", "Submit News") %}{% endcall %}{% call nav("/topics", "Topics") %}{% endcall %}{% call nav("/top", "Top 10") %}{% endcall %}</nav>
+{% if let Some(b) = broadcast %}<div class="pt-[23px] -mb-2.5"><div class="mx-auto w-[90%] bg-white border border-[#888] p-0.5"><div class="bg-[#f00] text-white p-1 text-[16px] leading-5 font-bold">{{ "Public Message from"|t }} <a href="/your-account/user/{{ b.from }}" class="text-white">{{ b.from }}</a>: "{{ b.text }}"{% if b.member %}<p class="text-right text-[13px] mt-4">[ <a href="/your-account/edit/home" class="text-white">{{ "Turn Off Public Messages"|t }}</a>&nbsp;]</p>{% endif %}</div></div></div>{% endif %}
   <div class="flex flex-col sm:flex-row gap-2.5 px-1.5 pt-[23px] pb-10 items-stretch sm:items-start">
 <aside class="order-2 sm:order-1 sm:w-[138px] shrink-0 flex flex-col gap-[13px]">
 {% for b in left %}{% call m::side(b) %}{% endcall %}{% endfor %}

@@ -2,3 +2,5 @@
 button.link { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
 button.icon { background: none; border: 0; padding: 0; cursor: pointer; vertical-align: middle; }
 form.inline { display: inline; }
+/* A field for programs only: people never see it. */
+.trap { position: absolute; left: -9999px; }

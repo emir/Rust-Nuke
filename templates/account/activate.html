@@ -1,0 +1,13 @@
+{% if let Some(name) = username %}<section class="table-box">
+<h1 class="title text-center">{{ "New User Activation"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center"><b>{{ name }}:</b> {{ "Your account has been activated. Please login from"|t }} <a href="/your-account">{{ "this link"|t }}</a> {{ "using your assigned Nickname and Password."|t }}</p>
+</section>
+{% else %}<section class="table-box">
+<h1 class="title text-center">{{ "New User Activation Error"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center">{{ "New user verification number is invalid."|t }}<br><br>{{ "Please be sure to click on the link you received by email or apply for a new account"|t }} <a href="/your-account/new">{{ "here"|t }}</a>.</p>
+</section>
+{% endif %}

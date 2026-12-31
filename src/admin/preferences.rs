@@ -35,7 +35,7 @@ fn allowed(key: &str, value: &str) -> bool {
         "home_module" => false, // changed in Modules
         "site_name" | "anonymous" => !value.is_empty(),
         "site_url" => crate::blocks::web_url(value),
-        "admin_email" | "notify_email" => super::valid_email(value),
+        "admin_email" | "notify_email" => crate::members::valid_email(value),
         "top" | "story_home" => one_of(COUNTS),
         "old_num" => one_of(OLD),
         "http_ref_max" => one_of(REFERERS),

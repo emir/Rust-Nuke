@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT username, karma FROM users WHERE karma > 0 ORDER BY username",
+  "describe": {
+    "columns": [
+      {
+        "name": "username",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "karma",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "karma"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "c66901e0e5e7a8febc3fcf15338bab38b932b25272fdeca53e2492df6cfa2822"
+}

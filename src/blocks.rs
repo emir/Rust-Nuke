@@ -1,6 +1,7 @@
 //! Side and center blocks: which ones a visitor sees, and what the built-in ones show.
-use crate::{ctx::Ctx, db::now, error::Result, i18n::{self, filters, t}, modules::{self, Audience}};
+use crate::{ctx::Ctx, db::now, error::Result, i18n::{self, filters, t}, members, modules::{self, Audience}};
 use askama::Template;
+use std::net::IpAddr;
 
 /// Built-in blocks an administrator can place.
 pub const FILES: &[(&str, &str)] =
@@ -123,7 +124,7 @@ pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
         (_, "admin") => { class = ""; html = Some(AdminBlock.render()?) }
         (_, "userbox") => if let Some(u) = &ctx.user {
             title = t("Menu for {name}").replace("{name}", &u.username);
-            html = u.custom_box.clone().filter(|c| !c.is_empty());
+            html = u.custom_box.as_deref().filter(|c| !c.is_empty()).map(members::clean_html);
         },
         (_, "online") => {
             class = "text-center p-1";
@@ -146,7 +147,7 @@ pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
             let overall = sqlx::query_scalar!(r#"SELECT COUNT(*) AS "n!: i64" FROM users"#).fetch_one(db).await?;
             let since = now() - 3600;
             let names = sqlx::query_scalar!(
-                "SELECT u.username FROM online o JOIN users u ON u.id = o.user_id WHERE o.last_seen > ? ORDER BY u.username LIMIT 50", since
+                "SELECT u.username FROM online o JOIN users u ON u.id = o.user_id WHERE o.last_seen > ? AND NOT u.hide_online ORDER BY u.username LIMIT 50", since
             ).fetch_all(db).await?;
             let block = UserInfoBlock { user, anonymous: &ctx.settings.anonymous, latest, today, yesterday, overall, online: online(ctx).await?, names };
             html = Some(block.render()?);
@@ -162,8 +163,10 @@ pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
 #[template(path = "blocks/rss.html")]
 struct RssBlock { items: Vec<(String, String)>, site: Option<String> }
 
-/// Fetches a feed and turns it into block HTML. Every text is escaped; only http(s) links are kept.
-pub async fn fetch_feed(http: &reqwest::Client, url: &str) -> std::result::Result<String, Box<dyn std::error::Error + Send + Sync>> {
+pub struct Feed { pub items: Vec<(String, String)>, pub title: String, pub site: Option<String> }
+
+/// Reads the first ten entries (link, title) of a feed. Only http(s) links are kept.
+pub async fn read_feed(http: &reqwest::Client, url: &str) -> std::result::Result<Feed, Box<dyn std::error::Error + Send + Sync>> {
     const MAX: usize = 2 << 20;
     if !web_url(url) { return Err("not an http(s) address".into()) }
     let mut answer = http.get(url).send().await?.error_for_status()?;
@@ -176,7 +179,54 @@ pub async fn fetch_feed(http: &reqwest::Client, url: &str) -> std::result::Resul
     let link = |links: &[feed_rs::model::Link]| links.iter().map(|l| l.href.clone()).find(|l| web_url(l));
     let items: Vec<_> = feed.entries.iter().filter_map(|e| Some((link(&e.links)?, e.title.as_ref()?.content.clone()))).take(10).collect();
     if items.is_empty() { return Err("the feed has no entries".into()) }
-    Ok(RssBlock { items, site: link(&feed.links) }.render()?)
+    Ok(Feed { items, title: feed.title.map(|t| t.content).unwrap_or_default(), site: link(&feed.links) })
+}
+
+/// A feed as block HTML. Every text is escaped.
+pub async fn fetch_feed(http: &reqwest::Client, url: &str) -> std::result::Result<String, Box<dyn std::error::Error + Send + Sync>> {
+    let feed = read_feed(http, url).await?;
+    Ok(RssBlock { items: feed.items, site: feed.site }.render()?)
+}
+
+/// Is this an address on the public internet, and not this machine or the network around it?
+fn public_ip(ip: IpAddr) -> bool {
+    match ip {
+        IpAddr::V4(ip) => {
+            let [a, b, ..] = ip.octets();
+            !(ip.is_private() || ip.is_loopback() || ip.is_link_local() || ip.is_documentation() || a == 0 || a >= 224
+                || (a == 100 && b & 0xc0 == 64) || (a == 192 && b == 0) || (a == 198 && b & 0xfe == 18))
+        }
+        // 2000::/3 is what is handed out; 2001:0::/32 and 2002::/16 can wrap a private IPv4 address.
+        IpAddr::V6(ip) => ip.segments()[0] & 0xe000 == 0x2000 && ip.segments()[0] != 0x2002 && ip.segments()[..2] != [0x2001, 0],
+    }
+}
+fn public_url(url: &reqwest::Url) -> bool {
+    let host = url.host_str().unwrap_or("").trim_matches(['[', ']']);
+    host.parse::<IpAddr>().map_or(!host.is_empty(), public_ip)
+}
+
+struct PublicDns;
+impl reqwest::dns::Resolve for PublicDns {
+    fn resolve(&self, name: reqwest::dns::Name) -> reqwest::dns::Resolving {
+        Box::pin(async move {
+            let found: Vec<_> = tokio::net::lookup_host((name.as_str(), 0)).await?.filter(|a| public_ip(a.ip())).collect();
+            if found.is_empty() { return Err("not a public address".into()) }
+            Ok(Box::new(found.into_iter()) as reqwest::dns::Addrs)
+        })
+    }
+}
+
+/// Reads feeds members asked for, without letting them reach into the server's own network.
+pub fn public_client() -> reqwest::Result<reqwest::Client> {
+    let redirects = reqwest::redirect::Policy::custom(|next| {
+        if next.previous().len() < 5 && public_url(next.url()) { next.follow() } else { next.stop() }
+    });
+    reqwest::Client::builder().user_agent("Rust-Nuke").timeout(std::time::Duration::from_secs(10))
+        .no_proxy().dns_resolver(PublicDns).redirect(redirects).build()
+}
+pub async fn read_public_feed(http: &reqwest::Client, url: &str) -> std::result::Result<Feed, Box<dyn std::error::Error + Send + Sync>> {
+    if !public_url(&url.parse()?) { return Err("not a public address".into()) }
+    read_feed(http, url).await
 }
 
 pub fn web_url(url: &str) -> bool { url.starts_with("http://") || url.starts_with("https://") }
@@ -190,6 +240,10 @@ pub async fn upkeep(app: &crate::App) -> std::result::Result<(), Box<dyn std::er
     let (hour, life) = (now - 3600, now - crate::auth::SESSION_LIFE);
     sqlx::query!("DELETE FROM online WHERE last_seen < ?", hour).execute(db).await?;
     sqlx::query!("DELETE FROM sessions WHERE last_seen < ?", life).execute(db).await?;
+    let (day, minutes) = (now - 86400, now - 600);
+    sqlx::query!("DELETE FROM pending_users WHERE created_at < ?", day).execute(db).await?;
+    sqlx::query!("DELETE FROM broadcasts WHERE created_at < ?", minutes).execute(db).await?;
+    members::end_subscriptions(app).await?;
     let due = sqlx::query!("SELECT id, url FROM blocks WHERE kind = 'rss' AND active AND fetched_at + refresh <= ?", now).fetch_all(db).await?;
     for b in due {
         // A failing feed keeps its last headlines and is tried again at the next refresh.
@@ -202,4 +256,20 @@ pub async fn upkeep(app: &crate::App) -> std::result::Result<(), Box<dyn std::er
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_public_addresses() {
+        for bad in ["127.0.0.1", "10.1.2.3", "172.16.0.1", "192.168.1.1", "169.254.169.254", "100.64.0.1", "0.0.0.0", "255.255.255.255", "::1", "::ffff:127.0.0.1", "fd00::1", "fe80::1", "2002:7f00:1::"] {
+            assert!(!public_ip(bad.parse().unwrap()), "{bad}");
+        }
+        for good in ["1.1.1.1", "93.184.216.34", "2606:4700::1111"] { assert!(public_ip(good.parse().unwrap()), "{good}") }
+        for bad in ["http://127.0.0.1/", "http://[::1]/", "http://2130706433/", "http://0x7f.1/"] {
+            assert!(!public_url(&bad.parse().unwrap()), "{bad}");
+        }
+    }
 }

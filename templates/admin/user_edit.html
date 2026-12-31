@@ -1,0 +1,33 @@
+{% import "macros.html" as ui %}{% call ui::head("User's Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Update User:"|t }} <i>{{ m.username }}</i></h2>
+<form method="post" action="/admin/your-account/{{ m.id }}">
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>{{ "User ID"|t }}</span><div><b>{{ m.id }}</b></div>
+<label for="username">{{ "Nickname"|t }}</label><div>{% call ui::text("username", m.username, "w-[210px]", "25") %}{% endcall %} <span class="tiny">{{ "(required)"|t }}</span></div>
+<label for="realname">{{ "Name"|t }}</label><div>{% call ui::text("realname", m.name, "w-[210px]", "60") %}{% endcall %}</div>
+<label for="user_website">{{ "URL"|t }}</label><div>{% call ui::text("user_website", m.url, "w-[210px]", "255") %}{% endcall %}</div>
+<label for="user_email">{{ "Email"|t }}</label><div>{% call ui::text("user_email", m.email, "w-[210px]", "255") %}{% endcall %} <span class="tiny">{{ "(required)"|t }}</span></div>
+<label for="femail">{{ "Fake Email"|t }}</label><div>{% call ui::text("femail", m.fake_email, "w-[210px]", "255") %}{% endcall %}</div>
+<label for="user_icq">{{ "ICQ Number"|t }}</label><div>{% call ui::text("user_icq", m.icq, "w-[140px]", "100") %}{% endcall %}</div>
+<label for="user_aim">{{ "AIM Number"|t }}</label><div>{% call ui::text("user_aim", m.aim, "w-[140px]", "100") %}{% endcall %}</div>
+<label for="user_yim">{{ "YIM Number"|t }}</label><div>{% call ui::text("user_yim", m.yim, "w-[140px]", "100") %}{% endcall %}</div>
+<label for="user_msnm">{{ "MSNM Number"|t }}</label><div>{% call ui::text("user_msnm", m.msnm, "w-[140px]", "100") %}{% endcall %}</div>
+<label for="user_from">{{ "Location"|t }}</label><div>{% call ui::text("user_from", m.location, "w-[175px]", "100") %}{% endcall %}</div>
+<label for="user_occ">{{ "Occupation"|t }}</label><div>{% call ui::text("user_occ", m.occupation, "w-[175px]", "100") %}{% endcall %}</div>
+<label for="user_interests">{{ "Interests"|t }}</label><div>{% call ui::text("user_interests", m.interests, "w-[175px]", "255") %}{% endcall %}</div>
+<span>{{ "Option"|t }}</span><div><label class="inline-flex items-center gap-1"><input type="checkbox" name="user_viewemail" value="1"{% if m.show_email %} checked{% endif %}> {{ "Allow other users to view my email address"|t }}</label></div>
+<span>{{ "Newsletter"|t }}</span><div>{% call ui::yesno("newsletter", m.newsletter, "Newsletter") %}{% endcall %}</div>
+{% if let Some(left) = m.subscription_left() %}<span>{{ "UN-Subscribe User?"|t }}</span><div>{% call ui::yesno("unsubscribe", false, "UN-Subscribe User?") %}{% endcall %}</div>
+<label for="subscription_expire">{{ "ADD Subscription Period:"|t }}</label><div>{% call ui::select("subscription_expire", years, 0) %}{% endcall %}</div>
+<span>{{ "Subscription Expire in:"|t }}</span><div><span class="text-[#FF0000]">{{ left }}</span></div>
+<label for="reason">{{ "Reason for UN-subscription:"|t }}</label><div><textarea name="reason" id="reason" rows="6" class="field !h-auto w-[315px] max-w-full"></textarea></div>
+{% else %}<span>{{ "Subscribe User?"|t }}</span><div>{% call ui::yesno("subscription", false, "Subscribe User?") %}{% endcall %}</div>
+<label for="subscription_expire">{{ "Subscription Period:"|t }}</label><div>{% call ui::select("subscription_expire", years, 0) %}{% endcall %}</div>
+{% endif %}<label for="user_sig">{{ "Signature"|t }}</label><div><textarea name="user_sig" id="user_sig" rows="6" class="field !h-auto w-[315px] max-w-full">{{ m.signature }}</textarea></div>
+<label for="user_password">{{ "Password"|t }}</label><div>{% call ui::password("user_password") %}{% endcall %}</div>
+<label for="vpass">{{ "Retype Password"|t }}</label><div>{% call ui::password("vpass") %}{% endcall %} <span class="tiny">{{ "(For Changes Only)"|t }}</span></div>
+</div>
+<p class="mt-2"><button class="btn">{{ "Save Changes"|t }}</button></p>
+</form>
+</section>

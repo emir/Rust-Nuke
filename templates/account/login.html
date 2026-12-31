@@ -1,0 +1,14 @@
+<section class="table-box">
+<h1 class="title text-center">{{ title }}</h1>
+</section>
+<section class="table-box">
+<form method="post" action="/login">
+<p class="font-bold mb-3">{{ "User Login"|t }}</p>
+<table class=""><tbody>
+<tr><td class="py-0.5 pr-2"><label for="username">{{ "Nickname:"|t }}</label></td><td class="py-0.5"><input id="username" name="username" type="text" class="field w-[110px] max-w-full" maxlength="25" autocomplete="username"></td></tr>
+<tr><td class="py-0.5 pr-2"><label for="user_password">{{ "Password:"|t }}</label></td><td class="py-0.5"><input id="user_password" name="user_password" type="password" class="field w-[110px] max-w-full" maxlength="128" autocomplete="current-password"></td></tr>
+</tbody></table>
+<button class="btn mt-1">{{ "Login"|t }}</button>
+</form>
+<p class="text-center mt-3">[ <a href="/your-account/lost-password">{{ "Lost your Password?"|t }}</a> | <a href="/your-account/new">{{ "New User Registration"|t }}</a>&nbsp;]</p>
+</section>

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE pending_users SET mailed = 1, token_hash = ?, password_hash = ?, created_at = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "66e9e5f0e43b0d496a1507fdb3c70975abbf524d9cee9f3d2600d6c3e832624d"
+}

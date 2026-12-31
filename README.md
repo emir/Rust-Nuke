@@ -2,9 +2,9 @@
 
 The classic PHP-Nuke 7.9 portal, reimagined in today's Rust. One program, one data file.
 
-**Work in progress.** Working now: page layout and blocks, module access rules, and the administration
-of preferences, modules, blocks, headlines, messages and administrators. The modules themselves (news,
-members, forum, downloads...) come next; see [PLAN.md](PLAN.md).
+**Work in progress.** Working now: page layout and blocks, module access rules, membership (registration,
+profiles, points, groups, subscriptions, karma), and the administration of all that. The modules
+themselves (news, forum, downloads...) come next; see [PLAN.md](PLAN.md).
 
 ## Run it
 
@@ -20,6 +20,13 @@ Without Docker, with a current Rust toolchain: `cargo run --release`.
 | `RUSTNUKE_ADDR` | `127.0.0.1:8080` | Address to listen on |
 | `RUSTNUKE_DATA` | `data` | Folder of `rustnuke.db`, the only file to back up |
 | `RUSTNUKE_TRUST_PROXY` | `0` | `1` behind a reverse proxy that sets `X-Forwarded-For` and `X-Forwarded-Proto` |
+| `RUSTNUKE_SMTP` | | Mail server, such as `smtp://user:password@mail.example.com:587?tls=required` or `smtps://...:465` |
+
+Registration needs e-mail. Set the site's address and the administrator's e-mail (the sender) in
+*Preferences*. Without a mail server nothing is sent: mails are written to the `mail` folder next to the
+data file, where you can read them:
+
+    docker compose exec rust-nuke sh -c 'cat /data/mail/*'
 
 For HTTPS, put any reverse proxy in front and let it pass the `Host` header on.
 

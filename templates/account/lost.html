@@ -1,0 +1,15 @@
+<section class="table-box">
+<h1 class="title text-center">{{ "User Registration/Login"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="font-bold mb-3">{{ "Lost your Password?"|t }}</p>
+<p class="mb-3">{{ "No problem. Just type your Nickname and click on send button. We will send an automatic Email to you with your Confirmation Code, then you need to re-type your Nickname and type your Confirmation Code and we will send to you a new password."|t }}</p>
+<form method="post" action="/your-account/lost-password">
+<table class=""><tbody>
+<tr><td class="py-0.5 pr-2"><label for="username">{{ "Nickname:"|t }}</label></td><td class="py-0.5"><input id="username" name="username" type="text" class="field w-[110px] max-w-full" maxlength="25" autocomplete="username"></td></tr>
+<tr><td class="py-0.5 pr-2"><label for="code">{{ "Confirmation Code:"|t }}</label></td><td class="py-0.5"><input id="code" name="code" type="text" class="field w-[80px] max-w-full" maxlength="10" autocomplete="one-time-code"></td></tr>
+</tbody></table>
+<button class="btn mt-3">{{ "Send Password"|t }}</button>
+</form>
+<p class="text-center mt-3">[ <a href="/your-account">{{ "User Login"|t }}</a> | <a href="/your-account/new">{{ "New User Registration"|t }}</a>&nbsp;]</p>
+</section>

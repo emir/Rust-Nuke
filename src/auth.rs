@@ -44,18 +44,32 @@ pub fn password_problem(password: &str, min: i64) -> Option<String> {
 }
 
 pub fn valid_username(name: &str) -> bool {
-    (2..=25).contains(&name.chars().count()) && name.chars().all(|c| c.is_alphanumeric() || "_-.".contains(c))
+    (2..=25).contains(&name.chars().count()) && name.starts_with(char::is_alphanumeric) && name.chars().all(|c| c.is_alphanumeric() || "_-.".contains(c))
 }
 
 pub fn token_hash(token: &str) -> String {
     Sha256::digest(token).iter().map(|b| format!("{b:02x}")).collect()
 }
 
+/// Letters and digits nobody can guess, without the ones that look alike (5 bits each).
+pub fn random_text(len: usize) -> Result<String> {
+    let mut bytes = vec![0u8; len];
+    getrandom::fill(&mut bytes).map_err(|e| std::io::Error::other(e.to_string()))?;
+    Ok(bytes.iter().map(|b| b"abcdefghijkmnpqrstuvwxyz23456789"[(b % 32) as usize] as char).collect())
+}
+
+/// Stores a new password and signs the account out everywhere except in the session `keep`.
+pub async fn set_password(tx: &mut crate::db::Tx, user_id: i64, hash: &str, keep: Option<&str>) -> Result<()> {
+    let keep = keep.map(token_hash);
+    sqlx::query!("UPDATE users SET password_hash = ? WHERE id = ?", hash, user_id).execute(&mut **tx).await?;
+    sqlx::query!("DELETE FROM sessions WHERE user_id = ? AND token_hash IS NOT ?", user_id, keep).execute(&mut **tx).await?;
+    sqlx::query!("DELETE FROM password_codes WHERE user_id = ?", user_id).execute(&mut **tx).await?;
+    Ok(())
+}
+
 /// Always a new token, so a cookie planted before sign-in is worthless afterwards.
 pub async fn start_session(db: &SqlitePool, user_id: i64, admin: bool, old: Option<&str>) -> Result<String> {
-    let mut bytes = [0u8; 32];
-    getrandom::fill(&mut bytes).map_err(|e| std::io::Error::other(e.to_string()))?;
-    let token: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
+    let token = random_text(43)?;
     let (hash, now) = (token_hash(&token), now());
     let admin_seen = admin.then_some(now);
     if let Some(old) = old { end_session(db, old).await? }
@@ -72,25 +86,22 @@ pub async fn end_session(db: &SqlitePool, token: &str) -> Result<()> {
     Ok(())
 }
 
-/// At most 10 failed sign-ins per address in 15 minutes.
-#[derive(Default)]
-pub struct Limiter(Mutex<HashMap<String, (u32, i64)>>);
+/// Counts events per address (or any other key) and says when there were too many.
+pub struct Limiter { max: u32, window: i64, seen: Mutex<HashMap<String, (u32, i64)>> }
 
 impl Limiter {
-    const MAX: u32 = 10;
-    const WINDOW: i64 = 15 * 60;
-
-    pub fn blocked(&self, ip: &str) -> bool {
-        let map = self.0.lock().unwrap_or_else(|e| e.into_inner());
-        map.get(ip).is_some_and(|(n, since)| *n >= Self::MAX && now() - since < Self::WINDOW)
+    pub fn new(max: u32, window: i64) -> Self { Self { max, window, seen: Default::default() } }
+    pub fn blocked(&self, key: &str) -> bool {
+        let map = self.seen.lock().unwrap_or_else(|e| e.into_inner());
+        map.get(key).is_some_and(|(n, since)| *n >= self.max && now() - since < self.window)
     }
-    pub fn failed(&self, ip: &str) {
-        let mut map = self.0.lock().unwrap_or_else(|e| e.into_inner());
+    pub fn hit(&self, key: &str) {
+        let mut map = self.seen.lock().unwrap_or_else(|e| e.into_inner());
         let now = now();
-        map.retain(|_, (_, since)| now - *since < Self::WINDOW);
-        map.entry(ip.to_owned()).or_insert((0, now)).0 += 1;
+        map.retain(|_, (_, since)| now - *since < self.window);
+        map.entry(key.to_owned()).or_insert((0, now)).0 += 1;
     }
-    pub fn passed(&self, ip: &str) {
-        self.0.lock().unwrap_or_else(|e| e.into_inner()).remove(ip);
+    pub fn clear(&self, key: &str) {
+        self.seen.lock().unwrap_or_else(|e| e.into_inner()).remove(key);
     }
 }

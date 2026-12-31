@@ -1,0 +1,45 @@
+{% import "macros.html" as ui %}{% call ui::head("Users Group Administration") %}{% endcall %}
+<section class="table-box">
+{% if groups.is_empty() %}<div class="text-center">
+<span class="title"><b>{{ "There aren't any Users Group created at this time"|t }}</b></span></div>
+{% else %}<div class="text-center">
+<span class="title"><b>{{ "Users Groups"|t }}</b></span></div>
+<br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+<tr>
+<td class="px-1 bar2 text-center"><b>{{ "Name"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Description"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Points"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Users Count"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Functions"|t }}</b></td></tr>
+{% for g in groups %}<tr>
+<td class="px-1 whitespace-nowrap">&nbsp;{{ g.name }}&nbsp;</td><td class="px-1">{{ g.description }}</td><td class="px-1 text-center">{{ g.points }}</td><td class="px-1 text-center">{{ g.members }}</td><td class="px-1 text-center whitespace-nowrap">&nbsp;[ <a href="/admin/groups/{{ g.id }}">{{ "Edit"|t }}</a> | <a href="/admin/groups/{{ g.id }}/delete">{{ "Delete"|t }}</a> ]&nbsp;</td></tr>
+{% endfor %}</table>
+</div>
+{% endif %}</section>
+<section class="table-box">
+<div class="text-center">
+<span class="option"><b>{{ "Add New Users Group"|t }}</b></span></div>
+<br><br><form method="post" action="/admin/groups">
+<div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5 w-full">
+<tr>
+<td class="px-1">{{ "Group Name:"|t }}</td><td class="px-1">{% call ui::text("name", "", "w-[350px]", "255") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1">{{ "Description:"|t }}</td><td class="px-1"><textarea name="description" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Description"|t }}"></textarea></td></tr>
+<tr>
+<td class="px-1">{{ "Points Needed:"|t }}</td><td class="px-1">{% call ui::text("points", 0, "w-[70px]", "10") %}{% endcall %}&nbsp;<i>{{ "(Use numeric values only)"|t }}</i></td></tr>
+</table>
+</div>
+<br><br><button class="btn">{{ "Create This Group"|t }}</button></form>
+</section>
+<section class="table-box">
+<form method="post" action="/admin/groups/points">
+<div class="text-center">
+<span class="option"><b>{{ "Points System"|t }}</b></span></div>
+<br><br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+<tr>
+<td class="px-1 bar2 text-center"><b>{{ "Name"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Description"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Points"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Functions"|t }}</b></td></tr>
+{% for a in activities %}<tr>
+<td class="px-1 whitespace-nowrap">&nbsp;{{ a.name|t }}&nbsp;</td><td class="px-1">{{ a.description|t }}</td><td class="px-1 text-center">&nbsp;<input type="text" name="{{ a.key }}" class="field w-[35px] max-w-full" maxlength="10" value="{{ a.points }}" aria-label="{{ a.name|t }}">&nbsp;</td><td class="px-1 text-center whitespace-nowrap">&nbsp;<button class="btn">{{ "Update"|t }}</button>&nbsp;</td></tr>
+{% endfor %}</table>
+</div>
+</form>
+</section>

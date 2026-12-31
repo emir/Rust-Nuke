@@ -1,6 +1,6 @@
 {
   "db_name": "SQLite",
-  "query": "SELECT u.username FROM online o JOIN users u ON u.id = o.user_id WHERE o.last_seen > ? ORDER BY u.username LIMIT 50",
+  "query": "SELECT u.username FROM online o JOIN users u ON u.id = o.user_id WHERE o.last_seen > ? AND NOT u.hide_online ORDER BY u.username LIMIT 50",
   "describe": {
     "columns": [
       {
@@ -22,5 +22,5 @@
       false
     ]
   },
-  "hash": "eef077b50277204ae001a2c0302344eb54a4b6894882dd202417ad9e794d715a"
+  "hash": "38dd3c7747f630aa439a78efe4788a5432dcb9166fcff4baebba5219ec74843c"
 }

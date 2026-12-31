@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT is_owner FROM admins WHERE user_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "is_owner",
+        "ordinal": 0,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "admins",
+            "name": "is_owner"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f4a1d0ab5d8645c892f3926974f9918d3c7c902e103bf20bee50046d79a38534"
+}

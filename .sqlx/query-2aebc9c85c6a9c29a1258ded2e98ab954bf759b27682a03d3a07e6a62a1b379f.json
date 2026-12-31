@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO broadcasts (user_id, message, created_at)\n         SELECT ?1, ?2, ?3 WHERE NOT EXISTS (SELECT 1 FROM broadcasts WHERE user_id = ?1 AND created_at > ?4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "2aebc9c85c6a9c29a1258ded2e98ab954bf759b27682a03d3a07e6a62a1b379f"
+}

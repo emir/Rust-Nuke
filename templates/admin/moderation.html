@@ -1,0 +1,20 @@
+{% import "macros.html" as ui %}{% call ui::head("Moderation - Users Karma System") %}{% endcall %}
+<section class="table-box">
+<div class="text-center">
+<b>{{ "Content Moderation - Karma System"|t }}</b><br>{{ "Please select an option from the following list:"|t }}<br><br>[ {{ "News Comments"|t }} (<b>0</b>) | {{ "Surveys Comments"|t }} (<b>0</b>) | {{ "Reviews Comments"|t }} (<b>0</b>) | <a href="/admin/moderation/users">{{ "All Marked Users"|t }}</a> (<b>{{ count }}</b>) ]</div>
+</section>
+{% if show %}<section class="table-box">
+{% for l in lists %}{% if !loop.first %}<br><br>{% endif %}<div class="text-center">
+<span class="title"><b>{{ l.label|t }} {{ "Users"|t }}</b></span></div>
+<br><div class="overflow-x-auto">
+<table class="text-left grid-table mx-auto">
+<tr>
+<td class="px-1 bar2">&nbsp;<b>{{ "Username"|t }}</b></td><td class="px-1 bar2 text-center whitespace-nowrap">&nbsp;<b>{{ "Current Karma"|t }}</b>&nbsp;</td></tr>
+{% for u in &l.users %}<tr>
+<td class="px-1">&nbsp;<a href="/your-account/user/{{ u }}">{{ u }}</a>&nbsp;</td><td class="px-1 text-center">&nbsp;{% call ui::karma(l.karma, "") %}{% endcall %}&nbsp;</td></tr>
+{% else %}<tr>
+<td class="px-1 text-center" colspan="2">&nbsp;<i>{{ "There is no content here at this time..."|t }}</i>&nbsp;</td></tr>
+{% endfor %}</table>
+</div>
+{% endfor %}</section>
+{% endif %}

@@ -1,3 +1,4 @@
+pub mod account;
 pub mod admin;
 pub mod auth;
 pub mod blocks;
@@ -6,6 +7,8 @@ pub mod ctx;
 pub mod db;
 pub mod error;
 pub mod i18n;
+pub mod mail;
+pub mod members;
 pub mod modules;
 pub mod settings;
 pub mod web;
@@ -20,7 +23,14 @@ pub struct Inner {
     pub db: sqlx::SqlitePool,
     pub config: Config,
     pub http: reqwest::Client,
+    /// For addresses a member typed in: only reaches the public internet.
+    pub public_http: reqwest::Client,
+    pub mailer: mail::Mailer,
+    /// Failed sign-ins and wrong codes.
     pub limiter: auth::Limiter,
+    /// Registrations and forgotten passwords: things that send mail.
+    pub mail_limiter: auth::Limiter,
+    pub feed_limiter: auth::Limiter,
     settings: RwLock<Arc<Settings>>,
     saving: tokio::sync::Mutex<()>,
 }
@@ -35,8 +45,10 @@ impl App {
         let db = db::open(&config.data_dir.join("rustnuke.db")).await?;
         let settings = Settings::load(&db).await?;
         let http = reqwest::Client::builder().user_agent("Rust-Nuke").timeout(Duration::from_secs(10)).build()?;
+        let mailer = mail::Mailer::new(&config)?;
         Ok(Self(Arc::new(Inner {
-            db, config, http, limiter: Default::default(),
+            db, config, http, public_http: blocks::public_client()?, mailer,
+            limiter: auth::Limiter::new(10, 15 * 60), mail_limiter: auth::Limiter::new(10, 3600), feed_limiter: auth::Limiter::new(30, 600),
             settings: RwLock::new(Arc::new(settings)), saving: Default::default(),
         })))
     }

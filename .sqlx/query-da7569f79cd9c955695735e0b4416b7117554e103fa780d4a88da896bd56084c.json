@@ -1,0 +1,506 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT u.id, username, name, email, fake_email, url, icq, aim, yim, msnm, location, occupation, interests, signature, bio, avatar,\n                 points, karma, last_ip, newsletter, show_email, hide_online, broadcast, news_num, custom_box, custom_box_on, notify_reply, notify_pm,\n                 popup_pm, attach_sig, allow_bbcode, allow_html, allow_smile, timezone, date_format, comment_mode, comment_order, threshold, hide_scores,\n                 comment_max, s.expires_at AS \"subscribed_until?\"\n               FROM users u LEFT JOIN subscriptions s ON s.user_id = u.id AND s.expires_at > ? WHERE u.id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "username",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "email",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "name": "fake_email",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "fake_email"
+          }
+        }
+      },
+      {
+        "name": "url",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "url"
+          }
+        }
+      },
+      {
+        "name": "icq",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "icq"
+          }
+        }
+      },
+      {
+        "name": "aim",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "aim"
+          }
+        }
+      },
+      {
+        "name": "yim",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "yim"
+          }
+        }
+      },
+      {
+        "name": "msnm",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "msnm"
+          }
+        }
+      },
+      {
+        "name": "location",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "location"
+          }
+        }
+      },
+      {
+        "name": "occupation",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "occupation"
+          }
+        }
+      },
+      {
+        "name": "interests",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "interests"
+          }
+        }
+      },
+      {
+        "name": "signature",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "signature"
+          }
+        }
+      },
+      {
+        "name": "bio",
+        "ordinal": 14,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "bio"
+          }
+        }
+      },
+      {
+        "name": "avatar",
+        "ordinal": 15,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "avatar"
+          }
+        }
+      },
+      {
+        "name": "points",
+        "ordinal": 16,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "points"
+          }
+        }
+      },
+      {
+        "name": "karma",
+        "ordinal": 17,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "karma"
+          }
+        }
+      },
+      {
+        "name": "last_ip",
+        "ordinal": 18,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "last_ip"
+          }
+        }
+      },
+      {
+        "name": "newsletter",
+        "ordinal": 19,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "newsletter"
+          }
+        }
+      },
+      {
+        "name": "show_email",
+        "ordinal": 20,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "show_email"
+          }
+        }
+      },
+      {
+        "name": "hide_online",
+        "ordinal": 21,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "hide_online"
+          }
+        }
+      },
+      {
+        "name": "broadcast",
+        "ordinal": 22,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "broadcast"
+          }
+        }
+      },
+      {
+        "name": "news_num",
+        "ordinal": 23,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "news_num"
+          }
+        }
+      },
+      {
+        "name": "custom_box",
+        "ordinal": 24,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "custom_box"
+          }
+        }
+      },
+      {
+        "name": "custom_box_on",
+        "ordinal": 25,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "custom_box_on"
+          }
+        }
+      },
+      {
+        "name": "notify_reply",
+        "ordinal": 26,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "notify_reply"
+          }
+        }
+      },
+      {
+        "name": "notify_pm",
+        "ordinal": 27,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "notify_pm"
+          }
+        }
+      },
+      {
+        "name": "popup_pm",
+        "ordinal": 28,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "popup_pm"
+          }
+        }
+      },
+      {
+        "name": "attach_sig",
+        "ordinal": 29,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "attach_sig"
+          }
+        }
+      },
+      {
+        "name": "allow_bbcode",
+        "ordinal": 30,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "allow_bbcode"
+          }
+        }
+      },
+      {
+        "name": "allow_html",
+        "ordinal": 31,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "allow_html"
+          }
+        }
+      },
+      {
+        "name": "allow_smile",
+        "ordinal": 32,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "allow_smile"
+          }
+        }
+      },
+      {
+        "name": "timezone",
+        "ordinal": 33,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "timezone"
+          }
+        }
+      },
+      {
+        "name": "date_format",
+        "ordinal": 34,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "date_format"
+          }
+        }
+      },
+      {
+        "name": "comment_mode",
+        "ordinal": 35,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "comment_mode"
+          }
+        }
+      },
+      {
+        "name": "comment_order",
+        "ordinal": 36,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "comment_order"
+          }
+        }
+      },
+      {
+        "name": "threshold",
+        "ordinal": 37,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "threshold"
+          }
+        }
+      },
+      {
+        "name": "hide_scores",
+        "ordinal": 38,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "hide_scores"
+          }
+        }
+      },
+      {
+        "name": "comment_max",
+        "ordinal": 39,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "comment_max"
+          }
+        }
+      },
+      {
+        "name": "subscribed_until?",
+        "ordinal": 40,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "expires_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "da7569f79cd9c955695735e0b4416b7117554e103fa780d4a88da896bd56084c"
+}

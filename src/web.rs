@@ -21,6 +21,7 @@ pub fn router(app: App) -> Router {
         .route("/", get(home))
         .route("/login", post(login))
         .route("/logout", get(logout))
+        .merge(crate::account::router())
         .route("/{module}", get(module))
         .nest("/admin", admin::router())
         .fallback(async |ctx: Ctx| not_found(&ctx).await)
@@ -34,7 +35,7 @@ pub fn router(app: App) -> Router {
 
 #[derive(RustEmbed)]
 #[folder = "static/"]
-struct Assets;
+pub struct Assets;
 
 async fn asset(Path(path): Path<String>, headers: HeaderMap) -> Response {
     let Some(file) = Assets::get(&path) else { return StatusCode::NOT_FOUND.into_response() };
@@ -131,15 +132,13 @@ async fn module(ctx: Ctx, Path(path): Path<String>) -> Result {
 }
 
 async fn login(ctx: Ctx, form: Fields) -> Result {
-    let refused = async |text: String| -> Result {
-        let page = ctx.page(&t("Login"), Notice { title: &t("User Registration/Login"), text, back: "/" }).await?;
-        Ok((StatusCode::UNAUTHORIZED, page).into_response())
+    let error = match sign_in(&ctx, form.get("username"), form.raw("user_password"), false).await? {
+        SignIn::Done(r) => return Ok(r),
+        SignIn::Wrong => t("Login Incorrect! Please Try Again..."),
+        SignIn::Blocked => t("Too many failed attempts. Please try again in 15 minutes."),
     };
-    match sign_in(&ctx, form.get("username"), form.raw("user_password"), false).await? {
-        SignIn::Done(r) => Ok(r),
-        SignIn::Wrong => refused(t("Login Incorrect! Please Try Again...")).await,
-        SignIn::Blocked => refused(t("Too many failed attempts. Please try again in 15 minutes.")).await,
-    }
+    let page = crate::account::login_page(&ctx, &error).await?;
+    Ok((StatusCode::UNAUTHORIZED, page).into_response())
 }
 
 pub enum SignIn { Done(Response), Wrong, Blocked }
@@ -153,16 +152,29 @@ pub async fn sign_in(ctx: &Ctx, username: &str, password: String, admin: bool) -
         id = sqlx::query_scalar!("SELECT user_id FROM admins WHERE user_id = ?", user).fetch_optional(&app.db).await?;
     }
     let Some(id) = id else {
-        app.limiter.failed(&ctx.ip);
+        app.limiter.hit(&ctx.ip);
         return Ok(SignIn::Wrong);
     };
-    app.limiter.passed(&ctx.ip);
+    app.limiter.clear(&ctx.ip);
+    sqlx::query!("UPDATE users SET last_ip = ? WHERE id = ?", ctx.ip, id).execute(&app.db).await?;
     let token = auth::start_session(&app.db, id, admin, ctx.token.as_deref()).await?;
-    Ok(SignIn::Done(ctx.with_session(if admin { "/admin" } else { "/" }, Some(&token))))
+    Ok(SignIn::Done(ctx.with_session(if admin { "/admin" } else { "/your-account" }, Some(&token))))
 }
 
-async fn logout(ctx: Ctx) -> Result {
-    let Some(token) = &ctx.token else { return Ok(Redirect::to("/").into_response()) };
-    auth::end_session(&ctx.app.db, token).await?;
-    Ok(ctx.with_session("/", None))
+async fn logout(mut ctx: Ctx) -> Result {
+    let Some(token) = ctx.token.take() else { return Ok(Redirect::to("/").into_response()) };
+    auth::end_session(&ctx.app.db, &token).await?;
+    (ctx.user, ctx.admin, ctx.subscriber) = (None, None, false);
+    let page = ctx.page(&t("Logout"), LoggedOut).await?;
+    Ok(([(header::SET_COOKIE, ctx.cookie(None))], page).into_response())
+}
+#[derive(Template)]
+#[template(source = r#"<section class="table-box">
+<p class="text-center"><span class="option">{{ "You are now logged out!"|t }}</span></p>
+</section>"#, ext = "html")]
+struct LoggedOut;
+
+/// A nickname as part of an address in a header, where only ASCII is allowed.
+pub fn path_part(text: &str) -> String {
+    text.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-_.".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect()
 }

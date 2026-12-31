@@ -1,0 +1,5 @@
+{% import "macros.html" as ui %}{% call ui::account_head("Avatar Selection Successful!") %}{% endcall %}
+<section class="table-box">
+<div class="text-center">{{ "Avatar for"|t }} {{ m.username }} {{ "Saved!"|t }}</div>
+<br><br><div class="text-center">{{ "Your New Avatar:"|t }}<br><br><img src="{{ m.avatar_url() }}" alt="" class="inline align-middle"><br><br>[ <a href="/your-account/edit">{{ "Back to Profile"|t }}</a> | <a href="/your-account">{{ "Done"|t }}</a> ]<br><br></div>
+</section>

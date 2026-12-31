@@ -36,3 +36,28 @@
 
 {# [ No | Yes ]: "Yes" changes something, so it is a form sent to the page's own address #}
 {% macro confirm(no) %}<form method="post" class="mt-3">[ <a href="{{ no }}">{{ "No"|t }}</a> | <button class="link">{{ "Yes"|t }}</button>&nbsp;]</form>{% endmacro confirm %}
+
+{# --- your account --- #}
+{% macro account_nav() %}<ul class="flex flex-wrap items-start gap-y-2">
+<li class="w-1/4 md:w-0 md:grow px-0.5 text-center"><a href="/your-account/edit"><img src="/static/modules/Your_Account/images/info.gif" alt="" width="49" height="50" class="mx-auto"><span class="block">{{ "Your Info"|t }}</span></a></li>
+<li class="w-1/4 md:w-0 md:grow px-0.5 text-center"><a href="/your-account/edit/home"><img src="/static/modules/Your_Account/images/home.gif" alt="" width="49" height="50" class="mx-auto"><span class="block">{{ "Your Home"|t }}</span></a></li>
+<li class="w-1/4 md:w-0 md:grow px-0.5 text-center"><a href="/your-account/edit/comments"><img src="/static/modules/Your_Account/images/comments.gif" alt="" width="49" height="50" class="mx-auto"><span class="block">{{ "Comments"|t }}</span></a></li>
+<li class="w-1/4 md:w-0 md:grow px-0.5 text-center"><a href="/private-messages"><img src="/static/modules/Your_Account/images/messages.gif" alt="" width="49" height="50" class="mx-auto"><span class="block">{{ "Messages"|t }}</span></a></li>
+<li class="w-1/4 md:w-0 md:grow px-0.5 text-center"><a href="/journal"><img src="/static/modules/Your_Account/images/journal.gif" alt="" width="49" height="50" class="mx-auto"><span class="block">{{ "Journal"|t }}</span></a></li>
+<li class="w-1/4 md:w-0 md:grow px-0.5 text-center"><a href="/your-account/theme"><img src="/static/modules/Your_Account/images/themes.gif" alt="" width="49" height="50" class="mx-auto"><span class="block">{{ "Themes"|t }}</span></a></li>
+<li class="w-1/4 md:w-0 md:grow px-0.5 text-center"><a href="/logout"><img src="/static/modules/Your_Account/images/exit.gif" alt="" width="49" height="50" class="mx-auto"><span class="block">{{ "Logout/Exit"|t }}</span></a></li>
+</ul>{% endmacro account_nav %}
+
+{% macro account_head(title) %}
+<section class="table-box">
+<h1 class="title text-center">{{ title|t }}</h1>
+</section>
+<section class="table-box">
+{% call account_nav() %}{% endcall %}
+<p class="text-center mt-3">[ <a href="/your-account">{{ "Return to Your Account Page"|t }}</a>&nbsp;]</p>
+</section>
+{% endmacro account_head %}
+
+{% macro option(name, on, label) %}<input type="radio" name="{{ name }}" value="1" class="radio inline-block align-middle" aria-label="{{ label|t }}: {{ "Yes"|t }}"{% if on %} checked{% endif %}>{{ "Yes"|t }} &nbsp;<input type="radio" name="{{ name }}" value="0" class="radio inline-block align-middle" aria-label="{{ label|t }}: {{ "No"|t }}"{% if !on %} checked{% endif %}>{{ "No"|t }}{% endmacro option %}
+
+{% macro karma(value, class) %}<img src="/static/images/karma/{{ value }}.gif" alt="" class="inline align-middle {{ class }}">{% endmacro karma %}

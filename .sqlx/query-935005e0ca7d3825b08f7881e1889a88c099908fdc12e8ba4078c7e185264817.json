@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE users SET comment_mode = ?, comment_order = ?, threshold = ?, hide_scores = ?, comment_max = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "935005e0ca7d3825b08f7881e1889a88c099908fdc12e8ba4078c7e185264817"
+}

@@ -1,0 +1,11 @@
+{% import "macros.html" as ui %}{% call ui::account_head("Home Configuration") %}{% endcall %}
+<section class="table-box">
+<form method="post" action="/your-account/edit/home">
+{% if news %}<p class="mb-3"><label><b>{{ "News Number in Home"|t }}</b> {{ "(max. 127):"|t }} <input type="text" name="storynum" class="field w-[34px]" maxlength="3" value="{{ m.news_num }}"></label></p>
+{% endif %}{% if broadcast %}<p class="mb-3"><b>{{ "Activate Broadcast Public Messages?"|t }}</b> {% call ui::yesno("broadcast", m.broadcast, "Activate Broadcast Public Messages?") %}{% endcall %}</p>
+{% endif %}<label><input type="checkbox" name="ublockon" value="1"{% if m.custom_box_on %} checked{% endif %} class="align-middle"> <b>{{ "Activate Personal Menu"|t }}</b></label>
+<p>{{ "(Check this option and the following text will appear in the Home)"|t }}<br>{{ "(You can use HTML code to put links, for example)"|t }}</p>
+<textarea name="ublock" aria-label="{{ "Activate Personal Menu"|t }}" class="field w-[385px] max-w-full h-[75px]">{{ m.custom_box }}</textarea>
+<div class="mt-3"><button class="btn">{{ "Save Changes"|t }}</button></div>
+</form>
+</section>

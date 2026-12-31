@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE users SET news_num = ?, broadcast = ?, custom_box_on = ?, custom_box = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "bcbb1969166b7bb7a17fabc2a91c2fcf6e2d71215b875b9f9c1ba4fdc96d6966"
+}

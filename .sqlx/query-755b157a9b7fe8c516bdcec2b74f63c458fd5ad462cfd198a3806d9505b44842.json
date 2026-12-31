@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO users (username, email, password_hash, created_at, last_ip)\n         SELECT username, email, password_hash, ?, ? FROM pending_users WHERE token_hash = ? AND mailed AND created_at > ? ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "755b157a9b7fe8c516bdcec2b74f63c458fd5ad462cfd198a3806d9505b44842"
+}

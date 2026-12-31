@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE online SET broadcast_seen = ? WHERE visitor = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "91898a848842527bce7427bea63cce8b6fb849fb6992023fa64ec310f10b18d2"
+}

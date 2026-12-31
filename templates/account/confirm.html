@@ -1,0 +1,14 @@
+<section class="table-box">
+<h1 class="title text-center">{{ site }}: {{ "User Registration/Login"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center"><b>{{ "New User Registration: Final Step"|t }}</b><br><br>{{ username }}, {{ "please check the following information. If all is correct you can proceed with the registration by clicking on \"Finish\" button, otherwise \"Go Back\" and change whatever information is needed."|t }}</p>
+<dl class="w-fit mx-auto my-6">
+<div><dt class="inline font-bold">{{ "Username:"|t }}</dt> <dd class="inline">{{ username }}</dd></div>
+<div><dt class="inline font-bold">{{ "Email:"|t }}</dt> <dd class="inline">{{ email }}</dd></div>
+</dl>
+<p class="text-center"><b>{{ "Note:"|t }}</b> {{ "You will receive a confirmation email with a link to a page you should visit to activate your account in the next 24 hours."|t }}</p>
+<form method="post" action="/your-account/finish" class="text-center mt-8">
+<input type="hidden" name="token" value="{{ token }}"><button class="btn">{{ "Finish"|t }}</button> &nbsp;&nbsp;[ <a href="/your-account/new">{{ "Go Back"|t }}</a>&nbsp;]
+</form>
+</section>

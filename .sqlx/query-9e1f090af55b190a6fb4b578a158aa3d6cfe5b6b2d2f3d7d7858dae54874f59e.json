@@ -1,0 +1,28 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT EXISTS (SELECT 1 FROM users WHERE username = ?1) OR EXISTS (SELECT 1 FROM pending_users WHERE mailed AND username = ?1) AS \"name!: bool\",\n                  EXISTS (SELECT 1 FROM users WHERE email = ?2) OR EXISTS (SELECT 1 FROM pending_users WHERE mailed AND email = ?2) AS \"email!: bool\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "name!: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "email!: bool",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "9e1f090af55b190a6fb4b578a158aa3d6cfe5b6b2d2f3d7d7858dae54874f59e"
+}

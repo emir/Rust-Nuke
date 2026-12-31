@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM broadcasts WHERE created_at < ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "1f117fe240bc05c8eea58ba60bbb3e17a55de9fc1380ca9be91891f68ec47e08"
+}
