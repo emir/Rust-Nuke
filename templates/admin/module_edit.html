@@ -1,0 +1,14 @@
+{% import "macros.html" as m %}{% call m::head("Modules Edit") %}{% endcall %}
+<section class="table-box">
+<p class="text-center mb-6"><b>{{ "Change Module Name"|t }}</b><br>({{ m.name }}{% if m.home %} - {{ "In Home"|t }}{% endif %})</p>
+<form method="post" action="/admin/modules/{{ m.name }}">
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="custom_title">{{ "Custom Module Name:"|t }}</label><div>{% call m::text("custom_title", m.title, "w-[350px]", "255") %}{% endcall %}</div>
+{% if !m.home %}<label for="view">{{ "Who can View This?"|t }}</label><div>{% call m::select("view", VIEWS, m.audience.as_str()) %}{% endcall %}</div>
+<label for="mod_group">{{ "Users Group"|t }}</label><div>{% call m::select("mod_group", groups, m.group_id.unwrap_or(0)) %}{% endcall %}&nbsp;<i>{{ "(Valid only if Registered Users are selected above)"|t }}</i></div>
+<span>{{ "Visible in Modules Block?"|t }}</span><div>{% call m::yesno("inmenu", m.in_menu, "Visible in Modules Block") %}{% endcall %}</div>
+{% endif %}</div>
+<p class="mt-6"><button class="btn">{{ "Save Changes"|t }}</button></p>
+</form>
+<p class="text-center mt-6">[ <a href="/admin/modules">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</section>

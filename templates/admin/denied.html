@@ -1,0 +1,9 @@
+{% import "macros.html" as m %}<section class="table-box">
+<div class="text-center">
+<span class="title">{{ "Modules Administration"|t }}</span></div>
+<p class="mt-2 text-center">[ <a href="/admin">{{ "Administration Menu"|t }}</a>&nbsp;]</p>
+</section>
+<section class="table-box">
+<div class="text-center">
+<b>{{ "ERROR:"|t }}</b><br><br>{% if let Some(name) = module %}{{ "You do not have administration permission for module"|t }} "{{ name }}"{% else %}{{ "Only a Super User can open this page"|t }}{% endif %}</div>
+</section>

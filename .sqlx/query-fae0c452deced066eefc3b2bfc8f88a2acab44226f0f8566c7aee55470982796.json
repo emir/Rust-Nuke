@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT weight FROM blocks WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "weight",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "blocks",
+            "name": "weight"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fae0c452deced066eefc3b2bfc8f88a2acab44226f0f8566c7aee55470982796"
+}

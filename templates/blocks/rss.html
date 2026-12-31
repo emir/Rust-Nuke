@@ -1,0 +1,1 @@
+{% for (url, title) in items %}<b class="text-[13px]">&middot;</b>&nbsp;<a href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a><br>{% endfor %}{% if let Some(url) = site %}<br><a href="{{ url }}" target="_blank" rel="noopener"><b>{{ "read more..."|t }}</b></a>{% endif %}

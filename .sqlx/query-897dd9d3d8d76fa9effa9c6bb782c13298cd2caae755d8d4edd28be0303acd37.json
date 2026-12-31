@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE blocks SET active = 0, expires_at = NULL WHERE expires_at <= ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "897dd9d3d8d76fa9effa9c6bb782c13298cd2caae755d8d4edd28be0303acd37"
+}

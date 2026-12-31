@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Web Site Configuration</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-navy pt-[13px] font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Web Site Configuration:</span><b class="bg-white text-black px-1">preferences</b></nav>
+<div class="mx-auto max-w-[840px] bg-mist">
+  <header class="relative h-[88px] overflow-hidden bg-white">
+    <!-- Banner: 473x88, same geometry as logo-graphic.gif -->
+    <svg class="absolute right-0 top-0" width="473" height="88" viewBox="0 0 473 88" font-family="Verdana,'DejaVu Sans',sans-serif" font-weight="bold" aria-hidden="true">
+      <defs>
+        <radialGradient id="bomb" cx=".35" cy=".3" r=".75"><stop stop-color="#b8d8ff"/><stop offset=".35" stop-color="#2f62ad"/><stop offset="1" stop-color="#051536"/></radialGradient>
+        <linearGradient id="banner"><stop stop-color="#fff"/><stop offset=".1" stop-color="#ecfbfc"/><stop offset=".25" stop-color="#c9f0f5"/><stop offset=".41" stop-color="#9fc5e8"/><stop offset=".56" stop-color="#749bd6"/><stop offset=".66" stop-color="#5b82c0"/><stop offset=".81" stop-color="#486cab"/><stop offset="1" stop-color="#3a5a9b"/></linearGradient>
+        <pattern id="scan" width="4" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h4v1H0z" fill="#fff" fill-opacity=".18"/></pattern>
+      </defs>
+      <path d="M0 0h473v88H0z" fill="url(#banner)"/><path d="M0 0h473v88H0z" fill="url(#scan)"/>
+      <g class="max-sm:hidden">
+        <text x="421" y="73" text-anchor="middle" font-size="88" textLength="86" lengthAdjust="spacingAndGlyphs" fill="#6f9a86" stroke="#6f9a86" stroke-width="3" opacity=".5">@</text>
+        <text x="11" y="84" font-size="20" textLength="267" lengthAdjust="spacingAndGlyphs" fill="#4f7fb5" fill-opacity=".55">the future of the web</text>
+        <g fill="#b3c6dd" fill-opacity=".65" font-size="20" lengthAdjust="spacingAndGlyphs"><text x="358" y="24" textLength="86">quality</text><text x="322" y="53" textLength="121">content &amp;</text><text x="367" y="79" textLength="101">features</text></g>
+      </g>
+    </svg>
+    <a href="index.html" class="absolute left-5 top-2.5" aria-label="PHP-Nuke home">
+      <svg width="221" height="66" viewBox="0 0 221 66">
+        <path d="M5 57Q1 54 1 47V9Q1 1 9 1H212Q220 1 220 9V47Q220 54 216 57" fill="#fff" stroke="#999"/>
+        <circle cx="27" cy="35" r="19" fill="url(#bomb)"/>
+        <rect x="33" y="13" width="11" height="9" rx="1" transform="rotate(38 38 17)" fill="#16305e"/>
+        <path d="M43 14q3-5 7-3" fill="none" stroke="#555" stroke-width="1.5"/>
+        <path d="M50 4v4M50 13v4M44 8l3 2M53 12l3 2M54 6l-2 3" stroke="#e08a1c"/>
+        <text x="54" y="48" font-family="'Times New Roman',Times,serif" font-size="44" textLength="159" lengthAdjust="spacingAndGlyphs" stroke="#000" stroke-width=".5">PHP-Nuke</text>
+        <text x="6" y="62" font-family="Verdana,sans-serif" font-size="8.5" fill="#174a8c" textLength="208" lengthAdjust="spacingAndGlyphs">advanced content management system</text>
+      </svg>
+    </a>
+  </header>
+  <nav class="grid grid-cols-3 sm:grid-cols-6 bg-black pt-px" aria-label="Main"><a href="index.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Home</a><a href="your-account.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Your Account</a><a href="downloads.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Downloads</a><a href="submit-news.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Submit News</a><a href="topics.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Topics</a><a href="top.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Top 10</a></nav>
+  <div class="flex flex-col sm:flex-row gap-2.5 px-1.5 pt-[23px] pb-10 items-stretch sm:items-start">
+<aside class="order-2 sm:order-1 sm:w-[138px] shrink-0 flex flex-col gap-[13px]">
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Modules</span>
+    </h2>
+    <div class="bg-white border border-black "><ul class="px-0.5 py-1"><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="index.html">Home</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="avantgo.html">AvantGo</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="downloads.html">Downloads</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="feedback.html">Feedback</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="journal.html">Journal</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="private-messages.html">Private Messages</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="recommend-us.html">Recommend Us</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="search.html">Search</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="statistics.html">Statistics</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="stories-archive.html">Stories Archive</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="submit-news.html">Submit News</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="surveys.html">Surveys</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="top.html">Top 10</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="topics.html">Topics</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="web-links.html">Web Links</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="webmail.html">WebMail</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="your-account.html">Your Account</a></li></ul><div class="text-center my-2"><b>Invisible Modules</b><br><span class="tiny">(Active but invisible link)</span></div><p class="px-2.5 my-3 italic">None</p><div class="text-center my-2"><b>Inactive Modules</b><br><span class="tiny">(for Admin tests)</span></div><ul class="px-0.5 py-1"><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="addon-sample.html">Addon Sample</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="content.html">Content</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="encyclopedia.html">Encyclopedia</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="faq.html">FAQ</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="forums.html">Forums</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="members-list.html">Members List</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="reviews.html">Reviews</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="sections.html">Sections</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="splatt-forums.html">Splatt Forums</a></li></ul></div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Administration</span>
+    </h2>
+    <div class="bg-white border border-black "><ul class="px-0.5 py-1"><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin.html">Administration</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin-stories-add.html">NEW Story</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin-polls.html">Change Survey</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin-content.html">Content</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin--logout.html">Logout</a></li></ul></div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Who's Online</span>
+    </h2>
+    <div class="bg-white border border-black text-center p-1">There are currently, 1 guest(s) and 1 member(s) that are online.<br><br>You are logged as <b>dinoportmeister</b>.<br>You have <a href="private-messages.html"><b>2</b></a> private message(s).</div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Languages</span>
+    </h2>
+    <div class="bg-white border border-black text-center p-1"><label>Select Interface Language:<br><select class="field my-2 w-24"><option>English</option><option>French</option><option>German</option><option>Turkish</option></select></label></div>
+</section>
+</aside>
+<main class="order-1 sm:order-2 grow min-w-0 flex flex-col gap-[13px]">
+<section class="table-box text-center">
+<h1 class="title">Web Site Configuration</h1>
+<p class="mt-2">[ <a href="admin.html">Administration Menu</a>&nbsp;]</p>
+</section>
+<form action="admin-settings.html" class="flex flex-col gap-[13px]">
+<section class="table-box">
+<h2 class="option text-center mb-3">General Site Info</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="xsitename">Site Name:</label><div><input type="text" name="xsitename" id="xsitename" class="field w-[280px] max-w-full" maxlength="255" value="PHP-Nuke Powered Site"></div>
+<label for="xnukeurl">Site URL:</label><div><input type="text" name="xnukeurl" id="xnukeurl" class="field w-[280px] max-w-full" maxlength="255" value="http://www.example.com"></div>
+<label for="xsite_logo">Site Logo:</label><div><input type="text" name="xsite_logo" id="xsite_logo" class="field w-[140px] max-w-full" maxlength="255" value="logo.gif"> <span class="tiny">[ must be in /images/ directory. Valid only for AvantGo module ]</span></div>
+<label for="xslogan">Site Slogan:</label><div><input type="text" name="xslogan" id="xslogan" class="field w-[280px] max-w-full" maxlength="255" value="Your slogan here"></div>
+<label for="xstartdate">Site Start Date:</label><div><input type="text" name="xstartdate" id="xstartdate" class="field w-[140px] max-w-full" maxlength="50" value="September 2003"></div>
+<label for="xadminmail">Administrator Email:</label><div><input type="text" name="xadminmail" id="xadminmail" class="field w-[210px] max-w-full" maxlength="255" value="webmaster@example.com"></div>
+<label for="xtop">Number of Items in Top Page:</label><div><select name="xtop" id="xtop" class="field max-w-full"><option selected>10</option><option>5</option><option>10 </option><option>15</option><option>20</option><option>25</option><option>30</option></select></div>
+<label for="xstoryhome">Stories Number in Home:</label><div><select name="xstoryhome" id="xstoryhome" class="field max-w-full"><option selected>10</option><option>5</option><option>10 </option><option>15</option><option>20</option><option>25</option><option>30</option></select></div>
+<label for="xoldnum">Stories in Old Articles Box:</label><div><select name="xoldnum" id="xoldnum" class="field max-w-full"><option selected>30</option><option>10</option><option>20</option><option>30 </option><option>40</option><option>50</option></select></div>
+<span>Activate Ultramode?</span><div><span role="radiogroup" aria-label="Activate Ultramode" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xultramode" class="radio">Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xultramode" class="radio" checked>No</label></span></div>
+<span>Allow Anonymous to Post?</span><div><span role="radiogroup" aria-label="Allow Anonymous to Post" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xanonpost" class="radio">Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xanonpost" class="radio" checked>No</label></span></div>
+<label for="xDefault_Theme">Default Theme for your site:</label><div><select name="xDefault_Theme" id="xDefault_Theme" class="field max-w-full"><option selected>DeepBlue</option></select></div>
+<label for="xlanguage">Select the Language for your Site:</label><div><select name="xlanguage" id="xlanguage" class="field max-w-full"><option selected>English</option><option>French</option><option>German</option><option>Spanish</option><option>Turkish</option></select></div>
+<label for="xlocale">Locale Time Format:</label><div><input type="text" name="xlocale" id="xlocale" class="field w-[140px] max-w-full" maxlength="40" value="en_US"></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Multilingual Options</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>Activate Multilingual features?</span><div><span role="radiogroup" aria-label="Activate Multilingual features" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xmultilingual" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xmultilingual" class="radio">No</label></span></div>
+<span>Display flags instead of a dropdown box?</span><div><span role="radiogroup" aria-label="Display flags instead of a dropdown box" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xuseflags" class="radio">Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xuseflags" class="radio" checked>No</label></span></div>
+</div>
+</section>
+<div id="banners"><section class="table-box">
+<h2 class="option text-center mb-3">Banners Options</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>Activate Banners in your site?</span><div><span role="radiogroup" aria-label="Activate Banners in your site" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xbanners" class="radio">Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xbanners" class="radio" checked>No</label></span></div>
+</div>
+</section></div>
+<section class="table-box">
+<h2 class="option text-center mb-3">Footer Messages</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="xfoot1">Footer Line 1:</label><div><textarea name="xfoot1" id="xfoot1" rows="5" class="field !h-auto w-[350px] max-w-full">All logos and trademarks in this site are property of their respective owner.</textarea></div>
+<label for="xfoot2">Footer Line 2:</label><div><textarea name="xfoot2" id="xfoot2" rows="5" class="field !h-auto w-[350px] max-w-full"></textarea></div>
+<label for="xfoot3">Footer Line 3:</label><div><textarea name="xfoot3" id="xfoot3" rows="5" class="field !h-auto w-[350px] max-w-full"></textarea></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Backend Configuration</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="xbackend_title">Backend Title:</label><div><input type="text" name="xbackend_title" id="xbackend_title" class="field w-[280px] max-w-full" maxlength="100" value="PHP-Nuke Powered Site"></div>
+<label for="xbackend_language">Backend Language:</label><div><input type="text" name="xbackend_language" id="xbackend_language" class="field w-[70px] max-w-full" maxlength="10" value="en-us"></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Mail New Stories to Admin</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>Notify new submissions by email?</span><div><span role="radiogroup" aria-label="Notify new submissions by email" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xnotify" class="radio">Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xnotify" class="radio" checked>No</label></span></div>
+<label for="xnotify_email">Email to send the message:</label><div><input type="text" name="xnotify_email" id="xnotify_email" class="field w-[210px] max-w-full" maxlength="100" value="webmaster@example.com"></div>
+<label for="xnotify_subject">Email Subject:</label><div><input type="text" name="xnotify_subject" id="xnotify_subject" class="field w-[280px] max-w-full" maxlength="100" value="NEWS for my site"></div>
+<label for="xnotify_message">Email Message:</label><div><textarea name="xnotify_message" id="xnotify_message" rows="8" class="field !h-auto w-[280px] max-w-full">Hey! You got a new submission for your site.</textarea></div>
+<label for="xnotify_from">Email Account (From):</label><div><input type="text" name="xnotify_from" id="xnotify_from" class="field w-[105px] max-w-full" maxlength="25" value="webmaster"></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Comments Moderation</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="xmoderate">Type of Moderation:</label><div><select name="xmoderate" id="xmoderate" class="field max-w-full"><option selected>Moderation by Admin</option><option>Moderation by Users</option><option>No Moderation</option></select></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Comments Option</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="xcommentlimit">Comments Limit in Bytes:</label><div><input type="text" name="xcommentlimit" id="xcommentlimit" class="field w-[77px] max-w-full" maxlength="10" value="4096"></div>
+<label for="xanonymous">Anonymous Default Name:</label><div><input type="text" name="xanonymous" id="xanonymous" class="field w-[140px] max-w-full" value="Anonymous"></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Graphics Options</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>Graphics in Administration Menu?</span><div><span role="radiogroup" aria-label="Graphics in Administration Menu" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xadmingraphic" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xadmingraphic" class="radio">No</label></span></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Miscelaneous Options</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>Activate HTTP Referers?</span><div><span role="radiogroup" aria-label="Activate HTTP Referers" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xhttpref" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xhttpref" class="radio">No</label></span></div>
+<label for="xhttprefmax">How Many Referers you want as Maximum?</label><div><select name="xhttprefmax" id="xhttprefmax" class="field max-w-full"><option selected>1000</option><option>100</option><option>250</option><option>500</option><option>1000 </option><option>2000</option></select></div>
+<span>Activate Comments in Polls?</span><div><span role="radiogroup" aria-label="Activate Comments in Polls" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xpollcomm" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xpollcomm" class="radio">No</label></span></div>
+<span>Activate Comments in Articles?</span><div><span role="radiogroup" aria-label="Activate Comments in Articles" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xarticlecomm" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xarticlecomm" class="radio">No</label></span></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Users Options</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="xminpass">Minimum users password length:</label><div><select name="xminpass" id="xminpass" class="field max-w-full"><option selected>5</option><option>3</option><option>5 </option><option>8</option><option>10</option></select></div>
+<span>Activate Broadcast Messages?</span><div><span role="radiogroup" aria-label="Activate Broadcast Messages" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xbroadcast_msg" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xbroadcast_msg" class="radio">No</label></span></div>
+<span>Activate Headlines Reader?</span><div><span role="radiogroup" aria-label="Activate Headlines Reader" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xmy_headlines" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xmy_headlines" class="radio">No</label></span></div>
+<span>Let users change News number in Home?</span><div><span role="radiogroup" aria-label="Let users change News number in Home" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xuser_news" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xuser_news" class="radio">No</label></span></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">Censure Options</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="xCensorMode">Censor Mode</label><div><select name="xCensorMode" id="xCensorMode" class="field max-w-full"><option>No filtering</option><option selected>Exact match</option><option>Match word at the beginning</option><option>Match anywhere in the text</option></select></div>
+<label for="xCensorReplace">Replace Censored Words with:</label><div><input type="text" name="xCensorReplace" id="xCensorReplace" class="field w-[70px] max-w-full" maxlength="10" value="*****"></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">WebMail Service Options</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="xfootermsgtxt">Footer Message in all sent e-mails:</label><div><textarea name="xfootermsgtxt" id="xfootermsgtxt" rows="3" class="field !h-auto w-[350px] max-w-full">This message was sent from the WebMail service of PHP-Nuke Powered Site.</textarea></div>
+<span>Let your users send e-mail?</span><div><span role="radiogroup" aria-label="Let your users send e-mail" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xemail_send" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xemail_send" class="radio">No</label></span></div>
+<span>Let users send attachments?</span><div><span role="radiogroup" aria-label="Let users send attachments" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xattachments" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xattachments" class="radio">No</label></span></div>
+<label for="xattachmentdir">Attachments temporal directory:</label><div><input type="text" name="xattachmentdir" id="xattachmentdir" class="field w-[280px] max-w-full" maxlength="255" value="/var/www/html/modules/WebMail/tmp/"> <span class="tiny">[ Must be world-writable ]</span></div>
+<span>Let users view/read attachments?</span><div><span role="radiogroup" aria-label="Let users view/read attachments" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xattachments_view" class="radio">Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xattachments_view" class="radio" checked>No</label></span></div>
+<label for="xdownload_dir">Received attachments temporal directory:</label><div><input type="text" name="xdownload_dir" id="xdownload_dir" class="field w-[280px] max-w-full" maxlength="255" value="modules/WebMail/attachments/"> <span class="tiny">[ Must be world-writable ]</span></div>
+<label for="xnumaccounts">Max. number of accounts:</label><div><input type="text" name="xnumaccounts" id="xnumaccounts" class="field w-[21px] max-w-full" maxlength="2" value="-1"> <span class="tiny">[ write -1 for no limit ]</span></div>
+<span>Is this service based in a single account?</span><div><span role="radiogroup" aria-label="Is this service based in a single account" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xsingleaccount" class="radio">Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xsingleaccount" class="radio" checked>No</label></span></div>
+<label for="xsingleaccountname">Default Single Account Name:</label><div><input type="text" name="xsingleaccountname" id="xsingleaccountname" class="field w-[350px] max-w-full" maxlength="255" value="webmail"></div>
+<label for="xdefaultpopserver">Default POP3 Mail Server:</label><div><input type="text" name="xdefaultpopserver" id="xdefaultpopserver" class="field w-[350px] max-w-full" maxlength="255" value="pop.example.com"></div>
+<label for="ximgpath">Default mailbox images path:</label><div><input type="text" name="ximgpath" id="ximgpath" class="field w-[350px] max-w-full" maxlength="255" value="modules/WebMail/images"></div>
+<span>Filter header when forward?</span><div><span role="radiogroup" aria-label="Filter header when forward" class="inline-flex gap-3 align-middle"><label class="inline-flex items-center gap-1"><input type="radio" name="xfilter_forward" class="radio" checked>Yes</label><label class="inline-flex items-center gap-1"><input type="radio" name="xfilter_forward" class="radio">No</label></span></div>
+</div>
+<p class="text-center mt-6"><button class="btn">Save Changes</button></p>
+</section>
+</form>
+</main>
+
+  </div>
+</div>
+<footer class="px-6 py-[13px] text-center text-[8px] leading-[11px] text-[#ccc]">
+  All logos and trademarks in this site are property of their respective owner. The comments are property of their posters.<br>
+  Web site engine's code is Copyright &copy; 2002 by <a href="index.html">PHP-Nuke</a>. All Rights Reserved. PHP-Nuke is Free Software released under the <a href="https://www.gnu.org">GNU/GPL license</a>.<br>
+  Page Generation: 0.05 Seconds
+</footer>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

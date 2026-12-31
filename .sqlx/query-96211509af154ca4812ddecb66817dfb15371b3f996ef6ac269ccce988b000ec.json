@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE messages SET active = 0 WHERE active AND lifetime > 0 AND created_at + lifetime <= ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "96211509af154ca4812ddecb66817dfb15371b3f996ef6ac269ccce988b000ec"
+}

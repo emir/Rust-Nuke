@@ -1,0 +1,14 @@
+services:
+  rust-nuke:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Set to 1 only behind a proxy that sends X-Forwarded-For and X-Forwarded-Proto.
+      # Then also change the port above to "127.0.0.1:8080:8080".
+      RUSTNUKE_TRUST_PROXY: "0"
+    volumes:
+      - data:/data
+volumes:
+  data:

@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT name, title, active, audience, in_menu, group_id FROM modules ORDER BY name COLLATE NOCASE",
+  "describe": {
+    "columns": [
+      {
+        "name": "name",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "modules",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "modules",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "active",
+        "ordinal": 2,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "modules",
+            "name": "active"
+          }
+        }
+      },
+      {
+        "name": "audience",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "modules",
+            "name": "audience"
+          }
+        }
+      },
+      {
+        "name": "in_menu",
+        "ordinal": 4,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "modules",
+            "name": "in_menu"
+          }
+        }
+      },
+      {
+        "name": "group_id",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "modules",
+            "name": "group_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "2ce12a17b8ab3f1e58e2ef659c875ddc7b407a7edb716cf23621481c788cb113"
+}

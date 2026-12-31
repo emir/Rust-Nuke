@@ -1,0 +1,5 @@
+{% import "macros.html" as m %}{% call m::head("Headlines Administration") %}{% endcall %}
+<section class="table-box text-center">
+<p class="option my-3"><b>{{ "WARNING: Are you sure you want to delete this Headline?"|t }}</b><br>{{ h.name }}</p>
+{% call m::confirm("/admin/headlines") %}{% endcall %}
+</section>

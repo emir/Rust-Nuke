@@ -1,0 +1,16 @@
+{% import "macros.html" as m %}{% call m::head("Author's Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-6">{{ "Modify Info"|t }}</h2>
+<form method="post" action="/admin/authors/{{ a.id }}">
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="name">{{ "Name:"|t }}</label><div>{% call m::text("name", a.name, "w-[210px]", "50") %}{% endcall %}</div>
+<label for="nickname">{{ "Nickname:"|t }}</label><div>{% call m::text("nickname", a.username, "w-[140px]", "25") %}{% endcall %} <span class="tiny">{{ "(required)"|t }}</span></div>
+<label for="email">{{ "Email:"|t }}</label><div>{% call m::text("email", a.email, "w-[210px]", "255") %}{% endcall %} <span class="tiny">{{ "(required)"|t }}</span></div>
+<label for="url">{{ "URL:"|t }}</label><div>{% call m::text("url", a.url, "w-[210px]", "255") %}{% endcall %}</div>
+{% if !a.is_owner %}<span>{{ "Permissions:"|t }}</span><div><fieldset class="grid grid-cols-3 gap-x-4 gap-y-1 w-fit"><legend class="sr-only">{{ "Permissions"|t }}</legend>{% for x in modules %}<label class="inline-flex items-center gap-1"><input type="checkbox" name="right" value="{{ x.name }}"{% if granted.contains(x.name) %} checked{% endif %}> {{ x.title|t }}</label>{% endfor %}<label class="inline-flex items-center gap-1"><input type="checkbox" name="super" value="1"{% if a.is_super %} checked{% endif %}> <b>{{ "Super User"|t }}</b></label></fieldset><p class="tiny mt-1"><i>{{ "WARNING: If Super User is checked, the user will get full access!"|t }}</i></p></div>
+{% endif %}<label for="pwd">{{ "Password:"|t }}</label><div>{% call m::password("pwd") %}{% endcall %}</div>
+<label for="pwd2">{{ "Retype Password:"|t }}</label><div>{% call m::password("pwd2") %}{% endcall %} <span class="tiny">{{ "(For Changes Only)"|t }}</span></div>
+</div>
+<p class="mt-2"><button class="btn">{{ "Save"|t }}</button> [ <a href="/admin/authors">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</form>
+</section>

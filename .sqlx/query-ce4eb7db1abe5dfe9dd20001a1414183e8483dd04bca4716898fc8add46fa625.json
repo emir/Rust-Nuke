@@ -1,0 +1,129 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT u.id, u.username, u.points, u.custom_box, u.custom_box_on, s.last_seen, s.admin_seen,\n                      a.is_super AS \"is_super?\", a.is_owner AS \"is_owner?\",\n                      EXISTS (SELECT 1 FROM subscriptions p WHERE p.user_id = u.id AND p.expires_at > ?) AS \"subscriber!: bool\"\n               FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN admins a ON a.user_id = u.id\n               WHERE s.token_hash = ? AND s.last_seen > ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "username",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "points",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "points"
+          }
+        }
+      },
+      {
+        "name": "custom_box",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "custom_box"
+          }
+        }
+      },
+      {
+        "name": "custom_box_on",
+        "ordinal": 4,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "custom_box_on"
+          }
+        }
+      },
+      {
+        "name": "last_seen",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sessions",
+            "name": "last_seen"
+          }
+        }
+      },
+      {
+        "name": "admin_seen",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "sessions",
+            "name": "admin_seen"
+          }
+        }
+      },
+      {
+        "name": "is_super?",
+        "ordinal": 7,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "admins",
+            "name": "is_super"
+          }
+        }
+      },
+      {
+        "name": "is_owner?",
+        "ordinal": 8,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "admins",
+            "name": "is_owner"
+          }
+        }
+      },
+      {
+        "name": "subscriber!: bool",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "ce4eb7db1abe5dfe9dd20001a1414183e8483dd04bca4716898fc8add46fa625"
+}

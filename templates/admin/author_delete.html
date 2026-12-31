@@ -1,0 +1,6 @@
+{% import "macros.html" as m %}{% call m::head("Author's Administration") %}{% endcall %}
+<section class="table-box text-center">
+<h2 class="option mb-3">{{ "Delete Author"|t }}</h2>
+<p>{{ "Are you sure you want to remove the administration rights of"|t }} <i>{{ a.username }}</i>?<br>{{ "The member account is kept."|t }}</p>
+{% call m::confirm("/admin/authors") %}{% endcall %}
+</section>

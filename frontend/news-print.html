@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Printer Friendly Page</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Printer Friendly Page:</span><b class="bg-white text-black px-1">print view</b></nav>
+<div class="mx-auto w-[640px] max-w-full mt-2">
+  <div class="border border-black p-5">
+    <div class="text-center">
+      <img src="images/logo.gif" width="222" height="79" alt="PHP-Nuke" class="mx-auto"><br>
+      <p><b>Writing your first add-on module</b></p>
+      <p class="tiny mb-4"><b>Date:</b> Tuesday, May 20 @ 09:41:37 UTC<br><b>Topic:</b> PHP-Nuke</p>
+    </div>
+    <div>I spent the weekend putting together a tiny module that lists upcoming club meetings. It turned out that all you need is a folder under modules/ and an index.php file. The long version explains each step.<br><br>First create a folder called <b>Meetings</b> inside the modules directory. Inside it add index.php, and start the file by checking that it was called through modules.php. Then include header.php, draw your content between OpenTable() and CloseTable(), and finish with footer.php.<br><br>The new module shows up in Administration &gt; Modules, where you can activate it and decide who is allowed to see it.<br><br>Tested with PHP-Nuke 6.5.1.</div>
+  </div>
+  <div class="text-center mt-8 mb-6">This article comes from PHP-Nuke Powered Site<br><a href="index.html">http://www.example.com</a><br><br>The URL for this story is:<br><a href="news-article.html">http://www.example.com/modules.php?name=News&amp;file=article&amp;sid=2</a></div>
+</div>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

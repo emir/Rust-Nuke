@@ -1,0 +1,106 @@
+//! Site preferences: one typed struct, stored as key/value rows. Missing rows use the default.
+use sqlx::SqlitePool;
+
+pub trait Value: Sized {
+    fn parse(s: &str) -> Option<Self>;
+    fn text(&self) -> String;
+}
+impl Value for String {
+    fn parse(s: &str) -> Option<Self> { Some(s.to_owned()) }
+    fn text(&self) -> String { self.clone() }
+}
+impl Value for i64 {
+    fn parse(s: &str) -> Option<Self> { s.trim().parse().ok() }
+    fn text(&self) -> String { self.to_string() }
+}
+impl Value for bool {
+    fn parse(s: &str) -> Option<Self> { match s { "1" => Some(true), "0" => Some(false), _ => None } }
+    fn text(&self) -> String { if *self { "1" } else { "0" }.into() }
+}
+
+macro_rules! settings {
+    ($($name:ident: $ty:ty = $default:expr;)*) => {
+        #[derive(Clone, Debug)]
+        pub struct Settings { $(pub $name: $ty),* }
+        impl Default for Settings {
+            fn default() -> Self { Self { $($name: $default.into()),* } }
+        }
+        impl Settings {
+            /// Unknown keys and values that do not parse are ignored.
+            pub fn set(&mut self, key: &str, value: &str) {
+                match key {
+                    $(stringify!($name) => if let Some(v) = <$ty as Value>::parse(value) { self.$name = v },)*
+                    _ => {}
+                }
+            }
+            pub fn pairs(&self) -> Vec<(&'static str, String)> {
+                vec![$((stringify!($name), self.$name.text())),*]
+            }
+        }
+    };
+}
+
+settings! {
+    home_module: String = "News";
+    site_name: String = "Rust-Nuke Powered Site";
+    site_url: String = "http://localhost:8080";
+    slogan: String = "Your slogan here";
+    start_date: String = chrono::Utc::now().format("%B %Y").to_string();
+    admin_email: String = "webmaster@example.com";
+    top: i64 = 10;
+    story_home: i64 = 10;
+    old_num: i64 = 30;
+    ultramode: bool = false;
+    anon_post: bool = false;
+    theme: String = "DeepBlue";
+    language: String = "english";
+    multilingual: bool = true;
+    use_flags: bool = false;
+    foot1: String = "All logos and trademarks in this site are property of their respective owner. The comments are property of their posters.";
+    foot2: String = "";
+    foot3: String = "";
+    backend_title: String = "Rust-Nuke Powered Site";
+    backend_language: String = "en-us";
+    notify: bool = false;
+    notify_email: String = "webmaster@example.com";
+    notify_subject: String = "NEWS for my site";
+    notify_message: String = "Hey! You got a new submission for your site.";
+    notify_from: String = "webmaster";
+    moderate: i64 = 1;
+    comment_limit: i64 = 4096;
+    anonymous: String = "Anonymous";
+    admin_graphic: bool = true;
+    http_ref: bool = true;
+    http_ref_max: i64 = 1000;
+    poll_comm: bool = true;
+    article_comm: bool = true;
+    min_pass: i64 = 8;
+    broadcast_msg: bool = true;
+    my_headlines: bool = true;
+    user_news: bool = true;
+    censor_mode: i64 = 1;
+    censor_replace: String = "*****";
+}
+
+impl Settings {
+    pub async fn load(db: &SqlitePool) -> sqlx::Result<Self> {
+        let mut s = Self::default();
+        for row in sqlx::query!("SELECT key, value FROM settings").fetch_all(db).await? {
+            s.set(&row.key, &row.value);
+        }
+        Ok(s)
+    }
+
+    pub async fn save(&self, db: &SqlitePool) -> sqlx::Result<()> {
+        let mut tx = crate::db::write(db).await?;
+        for (key, value) in self.pairs() {
+            sqlx::query!(
+                "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
+                key, value
+            )
+            .execute(&mut *tx)
+            .await?;
+        }
+        tx.commit().await
+    }
+}

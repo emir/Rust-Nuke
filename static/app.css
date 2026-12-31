@@ -1,0 +1,4 @@
+/* Additions to the design's theme.css: buttons that look like the links they replace. */
+button.link { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
+button.icon { background: none; border: 0; padding: 0; cursor: pointer; vertical-align: middle; }
+form.inline { display: inline; }

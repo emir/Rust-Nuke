@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE headlines SET name = ?, url = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "0ac51803f9187543ab867e61d5c4b53d251d809d7eb93800d5c964a4fb9910ab"
+}

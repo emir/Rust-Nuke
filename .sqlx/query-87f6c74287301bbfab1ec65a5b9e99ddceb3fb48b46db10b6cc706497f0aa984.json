@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE admins SET is_super = ? WHERE user_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "87f6c74287301bbfab1ec65a5b9e99ddceb3fb48b46db10b6cc706497f0aa984"
+}

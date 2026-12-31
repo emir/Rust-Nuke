@@ -1,0 +1,23 @@
+{% import "macros.html" as m %}{% call m::head("Author's Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Edit Admins"|t }}</h2>
+<div class="overflow-x-auto"><table class="grid-table mx-auto">
+{% for a in authors %}<tr><td class="text-center">{{ a.username }}</td><td class="text-center">{% if a.is_super %}{{ "Super User"|t }}{% else %}&nbsp;{% endif %}</td><td class="text-center">{% if a.is_owner && !me_owner %}&nbsp;{% else %}<a href="/admin/authors/{{ a.id }}">{{ "Modify Info"|t }}</a>{% endif %}</td><td class="text-center">{% if a.is_owner %}{{ "God Admin*"|t }}{% else %}<a href="/admin/authors/{{ a.id }}/delete">{{ "Delete Author"|t }}</a>{% endif %}</td></tr>
+{% endfor %}</table></div>
+<p class="tiny text-center mt-3">{{ "*(GOD account can't be deleted)"|t }}</p>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Add a New Administrator"|t }}</h2>
+<p class="tiny text-center mb-3">{{ "For somebody who is a member already, the Nickname and Permissions are enough."|t }}</p>
+<form method="post" action="/admin/authors">
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="name">{{ "Name:"|t }}</label><div>{% call m::text("name", "", "w-[210px]", "50") %}{% endcall %}</div>
+<label for="nickname">{{ "Nickname:"|t }}</label><div>{% call m::text("nickname", "", "w-[210px]", "25") %}{% endcall %} <span class="tiny">{{ "(required)"|t }}</span></div>
+<label for="email">{{ "Email:"|t }}</label><div>{% call m::text("email", "", "w-[210px]", "255") %}{% endcall %} <span class="tiny">{{ "(required)"|t }}</span></div>
+<label for="url">{{ "URL:"|t }}</label><div>{% call m::text("url", "", "w-[210px]", "255") %}{% endcall %}</div>
+<span>{{ "Permissions:"|t }}</span><div><fieldset class="grid grid-cols-3 gap-x-4 gap-y-1 w-fit"><legend class="sr-only">{{ "Permissions"|t }}</legend>{% for x in modules %}<label class="inline-flex items-center gap-1"><input type="checkbox" name="right" value="{{ x.name }}"> {{ x.title|t }}</label>{% endfor %}<label class="inline-flex items-center gap-1"><input type="checkbox" name="super" value="1"> <b>{{ "Super User"|t }}</b></label></fieldset><p class="tiny mt-1"><i>{{ "WARNING: If Super User is checked, the user will get full access!"|t }}</i></p></div>
+<label for="pwd">{{ "Password"|t }}</label><div>{% call m::password("pwd") %}{% endcall %} <span class="tiny">{{ "(required)"|t }}</span></div>
+</div>
+<p class="mt-2"><button class="btn">{{ "Add Author"|t }}</button></p>
+</form>
+</section>

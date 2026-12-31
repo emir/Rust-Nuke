@@ -1,0 +1,96 @@
+//! Passwords, sessions and the sign-in limiter.
+use crate::{db::now, error::Result};
+use argon2::{Argon2, PasswordHasher, PasswordVerifier, password_hash::phc::PasswordHash};
+use sha2::{Digest, Sha256};
+use sqlx::SqlitePool;
+use std::{collections::HashMap, sync::{LazyLock, Mutex}};
+
+pub const COOKIE: &str = "rustnuke";
+pub const SESSION_LIFE: i64 = 30 * 86400;
+/// The administration closes after this many idle seconds; the member stays signed in.
+pub const ADMIN_IDLE: i64 = 2 * 3600;
+const MAX_PASSWORD: usize = 128;
+
+pub async fn hash_password(password: String) -> Result<String> {
+    tokio::task::spawn_blocking(move || Argon2::default().hash_password(password.as_bytes()).map(|h| h.to_string()))
+        .await?
+        .map_err(|e| std::io::Error::other(e.to_string()).into())
+}
+
+/// Checks a name and password; unknown names take as long as wrong passwords.
+pub async fn check_password(db: &SqlitePool, username: &str, password: String) -> Result<Option<i64>> {
+    static NOBODY: LazyLock<String> =
+        LazyLock::new(|| Argon2::default().hash_password(b"nobody").expect("default parameters").to_string());
+    let row = sqlx::query!("SELECT id, password_hash FROM users WHERE username = ?", username).fetch_optional(db).await?;
+    if password.len() > MAX_PASSWORD { return Ok(None) }
+    let (id, hash) = row.map_or((None, None), |r| (Some(r.id), Some(r.password_hash)));
+    let ok = tokio::task::spawn_blocking(move || {
+        PasswordHash::new(hash.as_deref().unwrap_or(&NOBODY))
+            .is_ok_and(|h| Argon2::default().verify_password(password.as_bytes(), &h).is_ok())
+    })
+    .await?;
+    Ok(id.filter(|_| ok))
+}
+
+/// What is wrong with a new password, if anything.
+pub fn password_problem(password: &str, min: i64) -> Option<String> {
+    if (password.chars().count() as i64) < min {
+        Some(crate::i18n::t("Your password must be at least {n} characters long").replace("{n}", &min.to_string()))
+    } else if password.len() > MAX_PASSWORD {
+        Some(crate::i18n::t("This password is too long"))
+    } else {
+        None
+    }
+}
+
+pub fn valid_username(name: &str) -> bool {
+    (2..=25).contains(&name.chars().count()) && name.chars().all(|c| c.is_alphanumeric() || "_-.".contains(c))
+}
+
+pub fn token_hash(token: &str) -> String {
+    Sha256::digest(token).iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Always a new token, so a cookie planted before sign-in is worthless afterwards.
+pub async fn start_session(db: &SqlitePool, user_id: i64, admin: bool, old: Option<&str>) -> Result<String> {
+    let mut bytes = [0u8; 32];
+    getrandom::fill(&mut bytes).map_err(|e| std::io::Error::other(e.to_string()))?;
+    let token: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
+    let (hash, now) = (token_hash(&token), now());
+    let admin_seen = admin.then_some(now);
+    if let Some(old) = old { end_session(db, old).await? }
+    sqlx::query!(
+        "INSERT INTO sessions (token_hash, user_id, created_at, last_seen, admin_seen) VALUES (?, ?, ?, ?, ?)",
+        hash, user_id, now, now, admin_seen
+    ).execute(db).await?;
+    Ok(token)
+}
+
+pub async fn end_session(db: &SqlitePool, token: &str) -> Result<()> {
+    let hash = token_hash(token);
+    sqlx::query!("DELETE FROM sessions WHERE token_hash = ?", hash).execute(db).await?;
+    Ok(())
+}
+
+/// At most 10 failed sign-ins per address in 15 minutes.
+#[derive(Default)]
+pub struct Limiter(Mutex<HashMap<String, (u32, i64)>>);
+
+impl Limiter {
+    const MAX: u32 = 10;
+    const WINDOW: i64 = 15 * 60;
+
+    pub fn blocked(&self, ip: &str) -> bool {
+        let map = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        map.get(ip).is_some_and(|(n, since)| *n >= Self::MAX && now() - since < Self::WINDOW)
+    }
+    pub fn failed(&self, ip: &str) {
+        let mut map = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        let now = now();
+        map.retain(|_, (_, since)| now - *since < Self::WINDOW);
+        map.entry(ip.to_owned()).or_insert((0, now)).0 += 1;
+    }
+    pub fn passed(&self, ip: &str) {
+        self.0.lock().unwrap_or_else(|e| e.into_inner()).remove(ip);
+    }
+}

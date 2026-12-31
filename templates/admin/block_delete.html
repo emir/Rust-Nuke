@@ -1,0 +1,5 @@
+{% import "macros.html" as m %}{% call m::head("Blocks Administration") %}{% endcall %}
+<section class="table-box text-center">
+<p>{{ "Are you sure you want to remove Block"|t }} <i>{{ b.title }}</i>?</p>
+{% call m::confirm("/admin/blocks") %}{% endcall %}
+</section>

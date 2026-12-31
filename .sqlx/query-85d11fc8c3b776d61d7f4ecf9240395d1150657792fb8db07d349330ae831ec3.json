@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM blocks WHERE id = ? AND kind <> 'system'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "85d11fc8c3b776d61d7f4ecf9240395d1150657792fb8db07d349330ae831ec3"
+}

@@ -1,0 +1,97 @@
+{% import "macros.html" as m %}{% call m::head("Web Site Configuration") %}{% endcall %}
+<form method="post" action="/admin/preferences" class="flex flex-col gap-[13px]">
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "General Site Info"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="site_name">{{ "Site Name:"|t }}</label><div>{% call m::text("site_name", s.site_name, "w-[280px]", "255") %}{% endcall %}</div>
+<label for="site_url">{{ "Site URL:"|t }}</label><div>{% call m::text("site_url", s.site_url, "w-[280px]", "255") %}{% endcall %}</div>
+<label for="slogan">{{ "Site Slogan:"|t }}</label><div>{% call m::text("slogan", s.slogan, "w-[280px]", "255") %}{% endcall %}</div>
+<label for="start_date">{{ "Site Start Date:"|t }}</label><div>{% call m::text("start_date", s.start_date, "w-[140px]", "50") %}{% endcall %}</div>
+<label for="admin_email">{{ "Administrator Email:"|t }}</label><div>{% call m::text("admin_email", s.admin_email, "w-[210px]", "255") %}{% endcall %}</div>
+<label for="top">{{ "Number of Items in Top Page:"|t }}</label><div>{% call m::select("top", COUNTS, s.top) %}{% endcall %}</div>
+<label for="story_home">{{ "Stories Number in Home:"|t }}</label><div>{% call m::select("story_home", COUNTS, s.story_home) %}{% endcall %}</div>
+<label for="old_num">{{ "Stories in Old Articles Box:"|t }}</label><div>{% call m::select("old_num", OLD, s.old_num) %}{% endcall %}</div>
+<span>{{ "Activate Ultramode?"|t }}</span><div>{% call m::yesno("ultramode", s.ultramode, "Activate Ultramode") %}{% endcall %}</div>
+<span>{{ "Allow Anonymous to Post?"|t }}</span><div>{% call m::yesno("anon_post", s.anon_post, "Allow Anonymous to Post") %}{% endcall %}</div>
+<label for="theme">{{ "Default Theme for your site:"|t }}</label><div>{% call m::select("theme", [("DeepBlue", "DeepBlue")], s.theme) %}{% endcall %}</div>
+<label for="language">{{ "Select the Language for your Site:"|t }}</label><div>{% call m::select("language", languages, s.language) %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Multilingual Options"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>{{ "Activate Multilingual features?"|t }}</span><div>{% call m::yesno("multilingual", s.multilingual, "Activate Multilingual features") %}{% endcall %}</div>
+<span>{{ "Display flags instead of a dropdown box?"|t }}</span><div>{% call m::yesno("use_flags", s.use_flags, "Display flags instead of a dropdown box") %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Footer Messages"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="foot1">{{ "Footer Line 1:"|t }}</label><div><textarea name="foot1" id="foot1" rows="5" class="field !h-auto w-[350px] max-w-full">{{ s.foot1 }}</textarea></div>
+<label for="foot2">{{ "Footer Line 2:"|t }}</label><div><textarea name="foot2" id="foot2" rows="5" class="field !h-auto w-[350px] max-w-full">{{ s.foot2 }}</textarea></div>
+<label for="foot3">{{ "Footer Line 3:"|t }}</label><div><textarea name="foot3" id="foot3" rows="5" class="field !h-auto w-[350px] max-w-full">{{ s.foot3 }}</textarea></div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Backend Configuration"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="backend_title">{{ "Backend Title:"|t }}</label><div>{% call m::text("backend_title", s.backend_title, "w-[280px]", "100") %}{% endcall %}</div>
+<label for="backend_language">{{ "Backend Language:"|t }}</label><div>{% call m::text("backend_language", s.backend_language, "w-[70px]", "10") %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Mail New Stories to Admin"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>{{ "Notify new submissions by email?"|t }}</span><div>{% call m::yesno("notify", s.notify, "Notify new submissions by email") %}{% endcall %}</div>
+<label for="notify_email">{{ "Email to send the message:"|t }}</label><div>{% call m::text("notify_email", s.notify_email, "w-[210px]", "100") %}{% endcall %}</div>
+<label for="notify_subject">{{ "Email Subject:"|t }}</label><div>{% call m::text("notify_subject", s.notify_subject, "w-[280px]", "100") %}{% endcall %}</div>
+<label for="notify_message">{{ "Email Message:"|t }}</label><div><textarea name="notify_message" id="notify_message" rows="8" class="field !h-auto w-[280px] max-w-full">{{ s.notify_message }}</textarea></div>
+<label for="notify_from">{{ "Email Account (From):"|t }}</label><div>{% call m::text("notify_from", s.notify_from, "w-[105px]", "25") %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Comments Moderation"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="moderate">{{ "Type of Moderation:"|t }}</label><div>{% call m::select("moderate", MODERATE, s.moderate) %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Comments Option"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="comment_limit">{{ "Comments Limit in Bytes:"|t }}</label><div>{% call m::text("comment_limit", s.comment_limit, "w-[77px]", "10") %}{% endcall %}</div>
+<label for="anonymous">{{ "Anonymous Default Name:"|t }}</label><div>{% call m::text("anonymous", s.anonymous, "w-[140px]", "25") %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Graphics Options"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>{{ "Graphics in Administration Menu?"|t }}</span><div>{% call m::yesno("admin_graphic", s.admin_graphic, "Graphics in Administration Menu") %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Miscelaneous Options"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<span>{{ "Activate HTTP Referers?"|t }}</span><div>{% call m::yesno("http_ref", s.http_ref, "Activate HTTP Referers") %}{% endcall %}</div>
+<label for="http_ref_max">{{ "How Many Referers you want as Maximum?"|t }}</label><div>{% call m::select("http_ref_max", REFERERS, s.http_ref_max) %}{% endcall %}</div>
+<span>{{ "Activate Comments in Polls?"|t }}</span><div>{% call m::yesno("poll_comm", s.poll_comm, "Activate Comments in Polls") %}{% endcall %}</div>
+<span>{{ "Activate Comments in Articles?"|t }}</span><div>{% call m::yesno("article_comm", s.article_comm, "Activate Comments in Articles") %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Users Options"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="min_pass">{{ "Minimum users password length:"|t }}</label><div>{% call m::select("min_pass", PASSWORD, s.min_pass) %}{% endcall %}</div>
+<span>{{ "Activate Broadcast Messages?"|t }}</span><div>{% call m::yesno("broadcast_msg", s.broadcast_msg, "Activate Broadcast Messages") %}{% endcall %}</div>
+<span>{{ "Activate Headlines Reader?"|t }}</span><div>{% call m::yesno("my_headlines", s.my_headlines, "Activate Headlines Reader") %}{% endcall %}</div>
+<span>{{ "Let users change News number in Home?"|t }}</span><div>{% call m::yesno("user_news", s.user_news, "Let users change News number in Home") %}{% endcall %}</div>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Censure Options"|t }}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="censor_mode">{{ "Censor Mode"|t }}</label><div>{% call m::select("censor_mode", CENSOR, s.censor_mode) %}{% endcall %}</div>
+<label for="censor_replace">{{ "Replace Censored Words with:"|t }}</label><div>{% call m::text("censor_replace", s.censor_replace, "w-[70px]", "10") %}{% endcall %}</div>
+</div>
+<p class="text-center mt-6"><button class="btn">{{ "Save Changes"|t }}</button></p>
+</section>
+</form>

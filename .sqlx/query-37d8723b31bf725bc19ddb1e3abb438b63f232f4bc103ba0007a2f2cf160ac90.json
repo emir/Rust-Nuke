@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE sessions SET last_seen = ?, admin_seen = ? WHERE token_hash = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "37d8723b31bf725bc19ddb1e3abb438b63f232f4bc103ba0007a2f2cf160ac90"
+}

@@ -1,0 +1,43 @@
+[package]
+name = "rust-nuke"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+description = "PHP-Nuke 7.9, reimagined in Rust"
+publish = false
+
+[dependencies]
+argon2 = "0.6"
+askama = "0.16"
+axum = "0.8"
+chrono = "0.4"
+feed-rs = "3"
+getrandom = "0.3"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }
+rust-embed = { version = "8", features = ["include-exclude"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "macros", "migrate"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "sync"] }
+tower-http = { version = "0.7", features = ["compression-gzip", "set-header"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+regex = "1"
+tower = { version = "0.5", features = ["util"] }
+
+[lints.clippy]
+cmp_owned = "allow" # the select macro compares texts and numbers alike
+
+# Password hashing is slow by design, and far too slow without optimization.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+strip = true

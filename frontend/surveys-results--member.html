@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Survey Results</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-navy pt-[13px] font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Survey Results:</span><a href="surveys-results.html" class="px-1">guest, threaded comments</a> <a href="surveys-results--admin.html" class="px-1">admin</a> <a href="surveys-results--attached.html" class="px-1">article's poll</a> <a href="surveys-results--flat.html" class="px-1">flat</a> <b class="bg-white text-black px-1">member</b> <a href="surveys-results--moderation.html" class="px-1">moderation</a> <a href="surveys-results--nested.html" class="px-1">nested</a> <a href="surveys-results--no-anonymous.html" class="px-1">anonymous comments off</a> <a href="surveys-results--nocomments.html" class="px-1">mode: No Comments</a> <a href="surveys-results--past.html" class="px-1">older survey, no comments yet</a> <a href="surveys-results--zero.html" class="px-1">no votes yet</a></nav>
+<div class="mx-auto max-w-[840px] bg-mist">
+  <header class="relative h-[88px] overflow-hidden bg-white">
+    <!-- Banner: 473x88, same geometry as logo-graphic.gif -->
+    <svg class="absolute right-0 top-0" width="473" height="88" viewBox="0 0 473 88" font-family="Verdana,'DejaVu Sans',sans-serif" font-weight="bold" aria-hidden="true">
+      <defs>
+        <radialGradient id="bomb" cx=".35" cy=".3" r=".75"><stop stop-color="#b8d8ff"/><stop offset=".35" stop-color="#2f62ad"/><stop offset="1" stop-color="#051536"/></radialGradient>
+        <linearGradient id="banner"><stop stop-color="#fff"/><stop offset=".1" stop-color="#ecfbfc"/><stop offset=".25" stop-color="#c9f0f5"/><stop offset=".41" stop-color="#9fc5e8"/><stop offset=".56" stop-color="#749bd6"/><stop offset=".66" stop-color="#5b82c0"/><stop offset=".81" stop-color="#486cab"/><stop offset="1" stop-color="#3a5a9b"/></linearGradient>
+        <pattern id="scan" width="4" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h4v1H0z" fill="#fff" fill-opacity=".18"/></pattern>
+      </defs>
+      <path d="M0 0h473v88H0z" fill="url(#banner)"/><path d="M0 0h473v88H0z" fill="url(#scan)"/>
+      <g class="max-sm:hidden">
+        <text x="421" y="73" text-anchor="middle" font-size="88" textLength="86" lengthAdjust="spacingAndGlyphs" fill="#6f9a86" stroke="#6f9a86" stroke-width="3" opacity=".5">@</text>
+        <text x="11" y="84" font-size="20" textLength="267" lengthAdjust="spacingAndGlyphs" fill="#4f7fb5" fill-opacity=".55">the future of the web</text>
+        <g fill="#b3c6dd" fill-opacity=".65" font-size="20" lengthAdjust="spacingAndGlyphs"><text x="358" y="24" textLength="86">quality</text><text x="322" y="53" textLength="121">content &amp;</text><text x="367" y="79" textLength="101">features</text></g>
+      </g>
+    </svg>
+    <a href="index.html" class="absolute left-5 top-2.5" aria-label="PHP-Nuke home">
+      <svg width="221" height="66" viewBox="0 0 221 66">
+        <path d="M5 57Q1 54 1 47V9Q1 1 9 1H212Q220 1 220 9V47Q220 54 216 57" fill="#fff" stroke="#999"/>
+        <circle cx="27" cy="35" r="19" fill="url(#bomb)"/>
+        <rect x="33" y="13" width="11" height="9" rx="1" transform="rotate(38 38 17)" fill="#16305e"/>
+        <path d="M43 14q3-5 7-3" fill="none" stroke="#555" stroke-width="1.5"/>
+        <path d="M50 4v4M50 13v4M44 8l3 2M53 12l3 2M54 6l-2 3" stroke="#e08a1c"/>
+        <text x="54" y="48" font-family="'Times New Roman',Times,serif" font-size="44" textLength="159" lengthAdjust="spacingAndGlyphs" stroke="#000" stroke-width=".5">PHP-Nuke</text>
+        <text x="6" y="62" font-family="Verdana,sans-serif" font-size="8.5" fill="#174a8c" textLength="208" lengthAdjust="spacingAndGlyphs">advanced content management system</text>
+      </svg>
+    </a>
+  </header>
+  <nav class="grid grid-cols-3 sm:grid-cols-6 bg-black pt-px" aria-label="Main"><a href="index.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Home</a><a href="your-account.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Your Account</a><a href="downloads.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Downloads</a><a href="submit-news.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Submit News</a><a href="topics.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Topics</a><a href="top.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Top 10</a></nav>
+  <div class="flex flex-col sm:flex-row gap-2.5 px-1.5 pt-[23px] pb-10 items-stretch sm:items-start">
+<aside class="order-2 sm:order-1 sm:w-[138px] shrink-0 flex flex-col gap-[13px]">
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Modules</span>
+    </h2>
+    <div class="bg-white border border-black "><ul class="px-0.5 py-1"><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="index.html">Home</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="avantgo.html">AvantGo</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="downloads.html">Downloads</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="feedback.html">Feedback</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="journal.html">Journal</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="private-messages.html">Private Messages</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="recommend-us.html">Recommend Us</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="search.html">Search</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="statistics.html">Statistics</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="stories-archive.html">Stories Archive</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="submit-news.html">Submit News</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="surveys.html">Surveys</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="top.html">Top 10</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="topics.html">Topics</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="web-links.html">Web Links</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="webmail.html">WebMail</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="your-account.html">Your Account</a></li></ul></div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Who's Online</span>
+    </h2>
+    <div class="bg-white border border-black text-center p-1">There are currently, 1 guest(s) and 1 member(s) that are online.<br><br>You are logged as <b>dinoportmeister</b>.<br>You have <a href="private-messages.html"><b>2</b></a> private message(s).</div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Languages</span>
+    </h2>
+    <div class="bg-white border border-black text-center p-1"><label>Select Interface Language:<br><select class="field my-2 w-24"><option>English</option><option>French</option><option>German</option><option>Turkish</option></select></label></div>
+</section>
+</aside>
+<main class="order-1 sm:order-2 grow min-w-0 flex flex-col gap-[13px]">
+<section class="table-box">
+  <h1 class="title text-center">Current Poll Results</h1>
+</section>
+<div class="flex flex-col sm:flex-row gap-2 items-start">
+<div class="grow min-w-0 w-full">
+<section class="table-box">
+  <p class="mb-3"><b>What do you think about this site?</b></p>
+  <div class="overflow-x-auto"><table><tr><td class="pr-2 py-px">Ummmm, not bad</td><td class="whitespace-nowrap"><span class="inline-flex align-middle shrink-0" title="18.75 %"><img src="themes/DeepBlue/images/leftbar.gif" width="7" height="15" alt=""><img src="themes/DeepBlue/images/mainbar.gif" width="36" height="15" alt="" class="h-[15px]" style="width:36px"><img src="themes/DeepBlue/images/rightbar.gif" width="7" height="15" alt=""></span> 18.75% (6)</td></tr><tr><td class="pr-2 py-px">Cool</td><td class="whitespace-nowrap"><span class="inline-flex align-middle shrink-0" title="28.12 %"><img src="themes/DeepBlue/images/leftbar.gif" width="7" height="15" alt=""><img src="themes/DeepBlue/images/mainbar.gif" width="56" height="15" alt="" class="h-[15px]" style="width:56px"><img src="themes/DeepBlue/images/rightbar.gif" width="7" height="15" alt=""></span> 28.12% (9)</td></tr><tr><td class="pr-2 py-px">Terrific</td><td class="whitespace-nowrap"><span class="inline-flex align-middle shrink-0" title="12.50 %"><img src="themes/DeepBlue/images/leftbar.gif" width="7" height="15" alt=""><img src="themes/DeepBlue/images/mainbar.gif" width="24" height="15" alt="" class="h-[15px]" style="width:24px"><img src="themes/DeepBlue/images/rightbar.gif" width="7" height="15" alt=""></span> 12.50% (4)</td></tr><tr><td class="pr-2 py-px">The best one!</td><td class="whitespace-nowrap"><span class="inline-flex align-middle shrink-0" title="34.38 %"><img src="themes/DeepBlue/images/leftbar.gif" width="7" height="15" alt=""><img src="themes/DeepBlue/images/mainbar.gif" width="68" height="15" alt="" class="h-[15px]" style="width:68px"><img src="themes/DeepBlue/images/rightbar.gif" width="7" height="15" alt=""></span> 34.38% (11)</td></tr><tr><td class="pr-2 py-px">what the hell is this?</td><td class="whitespace-nowrap"><span class="inline-flex align-middle shrink-0" title="6.25 %"><img src="themes/DeepBlue/images/leftbar.gif" width="7" height="15" alt=""><img src="themes/DeepBlue/images/mainbar.gif" width="12" height="15" alt="" class="h-[15px]" style="width:12px"><img src="themes/DeepBlue/images/rightbar.gif" width="7" height="15" alt=""></span> 6.25% (2)</td></tr></table></div>
+  <div class="text-center mt-3"><b>Total Votes: 32</b><br><br><br>[ <a href="surveys-vote.html">Voting Booth</a> | <a href="surveys.html">Other Polls</a>&nbsp;]</div>
+  
+</section>
+</div>
+<div class="w-full sm:w-[30%] shrink-0">
+<section class="table-box">
+  <p class="mb-3"><b>Last 5 Surveys at PHP-Nuke Powered Site</b></p>
+  <p class="mb-3"><img src="images/arrow.gif" width="9" height="9" alt="" class="inline-block">&nbsp;<a href="surveys-results--past.html">Which theme do you prefer?</a> (24 votes)</p><p class="mb-3"><img src="images/arrow.gif" width="9" height="9" alt="" class="inline-block">&nbsp;<a href="surveys-results--past.html">How did you find us?</a> (17 votes)</p><p class="mb-3"><img src="images/arrow.gif" width="9" height="9" alt="" class="inline-block">&nbsp;<a href="surveys-results--zero.html">Do you write your own modules?</a> (0 votes)</p>
+  <p><a href="surveys.html"><b>...more polls</b></a></p>
+</section>
+</div>
+</div>
+<div class="flex flex-col gap-[13px] mt-[13px]">
+<section class="table-box">
+  <div class="bar2 text-center px-1 py-0.5">"What do you think about this site?" | <a href="your-account.html">Configure</a> | <b>5</b> comments</div>
+  <div class="flex flex-wrap justify-center items-start gap-x-4 gap-y-1 py-1.5">
+    <form action="surveys-results.html" class="flex flex-wrap items-center justify-center gap-1">
+        <label>Threshold <select name="thold" class="field max-w-full" aria-label="Threshold"><option value="-1">-1</option><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+        <select name="mode" class="field max-w-full" aria-label="Display mode"><option value="nocomments">No Comments</option><option value="nested">Nested</option><option value="flat">Flat</option><option value="thread" selected>Thread</option></select>
+        <select name="order" class="field max-w-full" aria-label="Order"><option value="0" selected>Oldest First</option><option value="1">Newest First</option><option value="2">Highest Scores First</option></select>
+        <button class="btn">Refresh</button></form>
+    <form action="surveys-comments-reply.html"><button class="btn">Post Comment</button></form>
+  </div>
+  <div class="bar2 text-center tiny py-0.5">The comments are owned by the poster. We aren't responsible for their content.</div>
+</section>
+<section class="table-box">
+<div id="c1"><p><b>Re: What do you think about this site?</b> (Score: 2, Interesting)<br>by <a href="mailto:nukefan@example.com">nukefan</a> <b>(nukefan@example.com)</b> on Monday, May 19 @ 10:20:11 UTC<br>(<a href="your-account.html">User Info</a> | <a href="private-messages.html">Send a Message</a> | <a href="journal.html">Journal</a>)</p><div class="mt-1">The layout is clean and it loads fast. I voted "Terrific".</div></div>
+<p class="my-3">[ <a href="surveys-comments-reply--comment.html">Reply</a>&nbsp;]</p><ul class="list-disc pl-8"><li><a href="surveys-comments--replies.html">Re: What do you think about this site?</a> by dinoportmeister on Monday, May 19 @ 15:02:40 UTC<br><ul class="list-disc pl-8"><li><a href="surveys-comments--replies.html">More polls please</a> by nukefan on Monday, May 19 @ 19:33:05 UTC<br></li></ul>
+</li></ul>
+
+</section>
+<section class="table-box">
+<div id="c4"><p><b>Needs more content</b> (Score: 1)<br>by webmistress on Wednesday, May 21 @ 07:55:00 UTC<br>(<a href="your-account.html">User Info</a> | <a href="private-messages.html">Send a Message</a> | <a href="journal.html">Journal</a>)</p><div class="mt-1">I like the colours and the menu on the left, but the front page still looks empty. A few more stories every week would help, and so would a short welcome text for new visitors. The survey is a good idea, please keep changing the question. I would also like to see the newest downloads listed next to the stories...<br><br><b><a href="surveys-comments.html">Read the rest of this comment...</a></b></div></div>
+<p class="my-3">[ <a href="surveys-comments-reply--comment.html">Reply</a>&nbsp;]</p>
+</section>
+<section class="table-box">
+<div id="c5"><p><b>[No Subject]</b> (Score: 0)<br>by Anonymous on Wednesday, May 21 @ 23:11:19 UTC</p><div class="mt-1">what the hell is this?</div></div>
+<p class="my-3">[ <a href="surveys-comments-reply--comment.html">Reply</a>&nbsp;]</p>
+</section>
+</div>
+</main>
+
+  </div>
+</div>
+<footer class="px-6 py-[13px] text-center text-[8px] leading-[11px] text-[#ccc]">
+  All logos and trademarks in this site are property of their respective owner. The comments are property of their posters.<br>
+  Web site engine's code is Copyright &copy; 2002 by <a href="index.html">PHP-Nuke</a>. All Rights Reserved. PHP-Nuke is Free Software released under the <a href="https://www.gnu.org">GNU/GPL license</a>.<br>
+  Page Generation: 0.05 Seconds
+</footer>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

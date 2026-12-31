@@ -1,0 +1,168 @@
+//! Public pages and the router.
+use crate::{
+    App, admin, auth, ctx::{self, Ctx, Fields}, db::now, error::Result, i18n::{filters, t},
+    modules::{self, Access, Audience},
+};
+use askama::Template;
+use axum::{
+    Router,
+    extract::Path,
+    http::{HeaderMap, HeaderName, HeaderValue, StatusCode, header},
+    middleware,
+    response::{IntoResponse, Redirect, Response},
+    routing::{get, post},
+};
+use rust_embed::RustEmbed;
+use tower_http::{compression::CompressionLayer, set_header::SetResponseHeaderLayer};
+
+pub fn router(app: App) -> Router {
+    let fixed = |name: &'static str, value| SetResponseHeaderLayer::if_not_present(HeaderName::from_static(name), HeaderValue::from_static(value));
+    Router::new()
+        .route("/", get(home))
+        .route("/login", post(login))
+        .route("/logout", get(logout))
+        .route("/{module}", get(module))
+        .nest("/admin", admin::router())
+        .fallback(async |ctx: Ctx| not_found(&ctx).await)
+        .layer(middleware::from_fn_with_state(app, ctx::middleware))
+        .route("/static/{*path}", get(asset))
+        .layer(CompressionLayer::new())
+        .layer(fixed("x-content-type-options", "nosniff"))
+        .layer(fixed("x-frame-options", "SAMEORIGIN"))
+        .layer(fixed("referrer-policy", "strict-origin-when-cross-origin"))
+}
+
+#[derive(RustEmbed)]
+#[folder = "static/"]
+struct Assets;
+
+async fn asset(Path(path): Path<String>, headers: HeaderMap) -> Response {
+    let Some(file) = Assets::get(&path) else { return StatusCode::NOT_FOUND.into_response() };
+    let tag: String = file.metadata.sha256_hash()[..12].iter().map(|b| format!("{b:02x}")).collect();
+    let tag = format!("\"{tag}\"");
+    let cache = [(header::ETAG, tag.clone()), (header::CACHE_CONTROL, "public, max-age=3600".into())];
+    if headers.get(header::IF_NONE_MATCH).is_some_and(|v| v.as_bytes() == tag.as_bytes()) {
+        return (StatusCode::NOT_MODIFIED, cache).into_response();
+    }
+    let kind = match path.rsplit('.').next().unwrap_or("") {
+        "css" => "text/css; charset=utf-8", "js" => "text/javascript; charset=utf-8", "gif" => "image/gif",
+        "png" => "image/png", "jpg" => "image/jpeg", "svg" => "image/svg+xml", _ => "application/octet-stream",
+    };
+    (cache, [(header::CONTENT_TYPE, kind)], file.data).into_response()
+}
+
+/// A page with nothing but a text in the middle.
+#[derive(Template)]
+#[template(path = "notice.html")]
+pub struct Notice<'a> { pub title: &'a str, pub text: String, pub back: &'a str }
+
+pub async fn not_found(ctx: &Ctx) -> Result {
+    let page = ctx.page(&t("Error"), Notice { title: "", text: t("Sorry, this page doesn't exist..."), back: "/" }).await?;
+    Ok((StatusCode::NOT_FOUND, page).into_response())
+}
+
+#[derive(Template)]
+#[template(path = "messages.html")]
+struct Messages { messages: Vec<Message>, admin: bool }
+struct Message { id: i64, title: String, content: String, audience: &'static str, left: String }
+
+async fn messages(ctx: &Ctx) -> Result<String> {
+    let now = now();
+    let rows = sqlx::query!(
+        "SELECT id, title, content, audience, created_at, lifetime FROM messages
+         WHERE active AND (lifetime = 0 OR created_at + lifetime > ?) ORDER BY id", now
+    ).fetch_all(&ctx.app.db).await?;
+    let messages = rows.into_iter().filter_map(|m| {
+        let audience = Audience::parse(&m.audience);
+        audience.allows(ctx).then(|| Message {
+            id: m.id, title: m.title, content: m.content, audience: audience.label(),
+            left: if m.lifetime == 0 { t("Unlimited") } else { time_left(m.created_at + m.lifetime - now) },
+        })
+    }).collect();
+    Ok(Messages { messages, admin: ctx.admin.as_ref().is_some_and(|a| a.is_super) }.render()?)
+}
+
+/// "Expires in" text, as hours below two days.
+pub fn time_left(seconds: i64) -> String {
+    let hours = (seconds.max(0) + 3599) / 3600;
+    if hours < 48 { t("Expires in {n} hours").replace("{n}", &hours.to_string()) }
+    else { t("Expires in {n} days").replace("{n}", &((hours + 23) / 24).to_string()) }
+}
+
+#[derive(Template)]
+#[template(path = "home_missing.html")]
+struct HomeMissing { admin: bool }
+
+async fn home(ctx: Ctx) -> Result {
+    let mut body = messages(&ctx).await?;
+    let name = &ctx.settings.home_module;
+    if modules::by_name(name).is_none() || modules::access(&ctx, name).await? != Access::Granted {
+        body += &HomeMissing { admin: ctx.admin.is_some() }.render()?;
+    }
+    // The home module's own content is added here as modules are built.
+    ctx.home(&t("Home"), &body).await
+}
+
+#[derive(Template)]
+#[template(path = "access_denied.html")]
+struct AccessDenied<'a> { site: &'a str, audience: Audience, group: Option<String> }
+
+/// Opens a module, or explains why this visitor may not. Every module page starts here.
+pub async fn enter(ctx: &Ctx, name: &str) -> Result<()> {
+    match modules::access(ctx, name).await? {
+        Access::Granted => Ok(()),
+        Access::Inactive => {
+            let page = ctx.page(&t("Error"), Notice { title: "", text: t("Sorry, this Module isn't active!"), back: "/" }).await?;
+            Err((StatusCode::NOT_FOUND, page).into_response().into())
+        }
+        Access::Denied { audience, group } => {
+            let page = ctx.page(&t("Access Denied"), AccessDenied { site: &ctx.settings.site_name, audience, group }).await?;
+            Err((StatusCode::FORBIDDEN, page).into_response().into())
+        }
+    }
+}
+
+/// Modules of later stages: the access rules already apply, the content is still to come.
+async fn module(ctx: Ctx, Path(path): Path<String>) -> Result {
+    let Some(m) = modules::by_path(&path) else { return not_found(&ctx).await };
+    enter(&ctx, m.name).await?;
+    let title = sqlx::query_scalar!("SELECT title FROM modules WHERE name = ?", m.name).fetch_one(&ctx.app.db).await?;
+    ctx.page(&title, Notice { title: &title, text: t("This module has not been built yet."), back: "/" }).await
+}
+
+async fn login(ctx: Ctx, form: Fields) -> Result {
+    let refused = async |text: String| -> Result {
+        let page = ctx.page(&t("Login"), Notice { title: &t("User Registration/Login"), text, back: "/" }).await?;
+        Ok((StatusCode::UNAUTHORIZED, page).into_response())
+    };
+    match sign_in(&ctx, form.get("username"), form.raw("user_password"), false).await? {
+        SignIn::Done(r) => Ok(r),
+        SignIn::Wrong => refused(t("Login Incorrect! Please Try Again...")).await,
+        SignIn::Blocked => refused(t("Too many failed attempts. Please try again in 15 minutes.")).await,
+    }
+}
+
+pub enum SignIn { Done(Response), Wrong, Blocked }
+
+/// One account for everything. `admin` also unlocks the administration, if the account has the right.
+pub async fn sign_in(ctx: &Ctx, username: &str, password: String, admin: bool) -> Result<SignIn> {
+    let app = &ctx.app;
+    if app.limiter.blocked(&ctx.ip) { return Ok(SignIn::Blocked) }
+    let mut id = auth::check_password(&app.db, username, password).await?;
+    if let (Some(user), true) = (id, admin) {
+        id = sqlx::query_scalar!("SELECT user_id FROM admins WHERE user_id = ?", user).fetch_optional(&app.db).await?;
+    }
+    let Some(id) = id else {
+        app.limiter.failed(&ctx.ip);
+        return Ok(SignIn::Wrong);
+    };
+    app.limiter.passed(&ctx.ip);
+    let token = auth::start_session(&app.db, id, admin, ctx.token.as_deref()).await?;
+    Ok(SignIn::Done(ctx.with_session(if admin { "/admin" } else { "/" }, Some(&token))))
+}
+
+async fn logout(ctx: Ctx) -> Result {
+    let Some(token) = &ctx.token else { return Ok(Redirect::to("/").into_response()) };
+    auth::end_session(&ctx.app.db, token).await?;
+    Ok(ctx.with_session("/", None))
+}

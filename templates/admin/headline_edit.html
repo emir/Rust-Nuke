@@ -1,0 +1,11 @@
+{% import "macros.html" as m %}{% call m::head("Headlines Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Edit Headlines"|t }}</h2>
+<form method="post" action="/admin/headlines/{{ h.id }}">
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="name">{{ "Site Name:"|t }}</label><div>{% call m::text("name", h.name, "w-[217px]", "30") %}{% endcall %}</div>
+<label for="url">{{ "RSS/RDF file URL:"|t }}</label><div>{% call m::text("url", h.url, "w-[350px]", "200") %}{% endcall %}</div>
+</div>
+<p class="mt-2"><button class="btn">{{ "Save Changes"|t }}</button></p>
+</form>
+</section>

@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT u.username FROM online o JOIN users u ON u.id = o.user_id WHERE o.last_seen > ? ORDER BY u.username LIMIT 50",
+  "describe": {
+    "columns": [
+      {
+        "name": "username",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "eef077b50277204ae001a2c0302344eb54a4b6894882dd202417ad9e794d715a"
+}

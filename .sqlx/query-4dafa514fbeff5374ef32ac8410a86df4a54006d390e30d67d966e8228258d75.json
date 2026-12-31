@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE blocks SET weight = n.w FROM (SELECT id, ROW_NUMBER() OVER (ORDER BY weight, id) AS w FROM blocks WHERE position = ?) n\n         WHERE blocks.id = n.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "4dafa514fbeff5374ef32ac8410a86df4a54006d390e30d67d966e8228258d75"
+}

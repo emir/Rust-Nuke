@@ -1,0 +1,1 @@
+{{ "Select Interface Language:"|t }}<br>{% for l in languages %}{% if flags %}<img src="/static/images/language/flag-{{ l }}.png" alt="{{ l }}" title="{{ l }}" class="inline m-[3px]"> {% else if l.as_str() == current.as_str() %}<b>{{ l|capitalize }}</b><br>{% else %}{{ l|capitalize }}<br>{% endif %}{% endfor %}

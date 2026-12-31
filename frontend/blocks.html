@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Blocks</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-navy pt-[13px] font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Blocks:</span><b class="bg-white text-black px-1">guest view</b> <a href="blocks--admin.html" class="px-1">admin differences</a> <a href="blocks--empty.html" class="px-1">empty / problem</a> <a href="blocks--member.html" class="px-1">member differences</a></nav>
+<div class="mx-auto max-w-[840px] bg-mist">
+  <header class="relative h-[88px] overflow-hidden bg-white">
+    <!-- Banner: 473x88, same geometry as logo-graphic.gif -->
+    <svg class="absolute right-0 top-0" width="473" height="88" viewBox="0 0 473 88" font-family="Verdana,'DejaVu Sans',sans-serif" font-weight="bold" aria-hidden="true">
+      <defs>
+        <radialGradient id="bomb" cx=".35" cy=".3" r=".75"><stop stop-color="#b8d8ff"/><stop offset=".35" stop-color="#2f62ad"/><stop offset="1" stop-color="#051536"/></radialGradient>
+        <linearGradient id="banner"><stop stop-color="#fff"/><stop offset=".1" stop-color="#ecfbfc"/><stop offset=".25" stop-color="#c9f0f5"/><stop offset=".41" stop-color="#9fc5e8"/><stop offset=".56" stop-color="#749bd6"/><stop offset=".66" stop-color="#5b82c0"/><stop offset=".81" stop-color="#486cab"/><stop offset="1" stop-color="#3a5a9b"/></linearGradient>
+        <pattern id="scan" width="4" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h4v1H0z" fill="#fff" fill-opacity=".18"/></pattern>
+      </defs>
+      <path d="M0 0h473v88H0z" fill="url(#banner)"/><path d="M0 0h473v88H0z" fill="url(#scan)"/>
+      <g class="max-sm:hidden">
+        <text x="421" y="73" text-anchor="middle" font-size="88" textLength="86" lengthAdjust="spacingAndGlyphs" fill="#6f9a86" stroke="#6f9a86" stroke-width="3" opacity=".5">@</text>
+        <text x="11" y="84" font-size="20" textLength="267" lengthAdjust="spacingAndGlyphs" fill="#4f7fb5" fill-opacity=".55">the future of the web</text>
+        <g fill="#b3c6dd" fill-opacity=".65" font-size="20" lengthAdjust="spacingAndGlyphs"><text x="358" y="24" textLength="86">quality</text><text x="322" y="53" textLength="121">content &amp;</text><text x="367" y="79" textLength="101">features</text></g>
+      </g>
+    </svg>
+    <a href="index.html" class="absolute left-5 top-2.5" aria-label="PHP-Nuke home">
+      <svg width="221" height="66" viewBox="0 0 221 66">
+        <path d="M5 57Q1 54 1 47V9Q1 1 9 1H212Q220 1 220 9V47Q220 54 216 57" fill="#fff" stroke="#999"/>
+        <circle cx="27" cy="35" r="19" fill="url(#bomb)"/>
+        <rect x="33" y="13" width="11" height="9" rx="1" transform="rotate(38 38 17)" fill="#16305e"/>
+        <path d="M43 14q3-5 7-3" fill="none" stroke="#555" stroke-width="1.5"/>
+        <path d="M50 4v4M50 13v4M44 8l3 2M53 12l3 2M54 6l-2 3" stroke="#e08a1c"/>
+        <text x="54" y="48" font-family="'Times New Roman',Times,serif" font-size="44" textLength="159" lengthAdjust="spacingAndGlyphs" stroke="#000" stroke-width=".5">PHP-Nuke</text>
+        <text x="6" y="62" font-family="Verdana,sans-serif" font-size="8.5" fill="#174a8c" textLength="208" lengthAdjust="spacingAndGlyphs">advanced content management system</text>
+      </svg>
+    </a>
+  </header>
+  <nav class="grid grid-cols-3 sm:grid-cols-6 bg-black pt-px" aria-label="Main"><a href="index.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Home</a><a href="your-account.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Your Account</a><a href="downloads.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Downloads</a><a href="submit-news.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Submit News</a><a href="topics.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Topics</a><a href="top.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Top 10</a></nav>
+  <div class="flex flex-col sm:flex-row gap-2.5 px-1.5 pt-[23px] pb-10 items-stretch sm:items-start">
+<aside class="order-2 sm:order-1 sm:w-[138px] shrink-0 flex flex-col gap-[13px]">
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Modules</span>
+    </h2>
+    <div class="bg-white border border-black "><ul class="px-0.5 py-1"><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="index.html">Home</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="avantgo.html">AvantGo</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="downloads.html">Downloads</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="feedback.html">Feedback</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="journal.html">Journal</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="private-messages.html">Private Messages</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="recommend-us.html">Recommend Us</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="search.html">Search</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="statistics.html">Statistics</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="stories-archive.html">Stories Archive</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="submit-news.html">Submit News</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="surveys.html">Surveys</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="top.html">Top 10</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="topics.html">Topics</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="web-links.html">Web Links</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="webmail.html">WebMail</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="your-account.html">Your Account</a></li></ul></div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Who's Online</span>
+    </h2>
+    <div class="bg-white border border-black text-center p-1">There are currently, 1 guest(s) and 0 member(s) that are online.<br><br>You are Anonymous user. You can register for free by clicking <a href="your-account-new-user.html">here</a></div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Languages</span>
+    </h2>
+    <div class="bg-white border border-black text-center p-1"><label>Select Interface Language:<br><select class="field my-2 w-24"><option>English</option><option>French</option><option>German</option><option>Turkish</option></select></label></div>
+</section>
+</aside>
+<main class="order-1 sm:order-2 grow min-w-0 flex flex-col gap-[13px]">
+<div class="flex flex-wrap items-start gap-[13px]">
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Advertising</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><div class="text-center"><a href="index.html" target="_blank"><img src="images/logo.gif" alt="Sample banner" title="Sample banner" class="inline w-[120px] border border-black my-3"></a></div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Amazon</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><div class="text-center"><a href="https://www.amazon.com/" target="_blank"><img src="images/amazon/0072127317.jpg" alt="Product of the month" class="inline max-w-full my-3"></a></div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Today's Big Story</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words">Today's most read Story is:<br><br><a href="news-article.html">PHP-Nuke 6.5.1 installed on our server</a></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Categories Menu</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b class="text-[13px]">&middot;</b>&nbsp;<b>All Categories</b><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="stories-archive.html">Articles</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="stories-archive.html">Announcements</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="stories-archive.html">Tutorials</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Content</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b class="text-[13px]">&middot;</b>&nbsp;<a href="content.html">About this site</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="content.html">Site rules</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="content.html">How to contribute</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Encyclopedia</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b class="text-[13px]">&middot;</b>&nbsp;<a href="encyclopedia.html">Computer terms</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="encyclopedia.html">Internet history</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Ephemerids</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b>One Day like Today...</b><br><b>1989</b><br>A proposal for what would become the World Wide Web is first circulated.</div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Forums</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><br><img src="images/arrow.gif" alt="" width="9" height="9" class="inline">&nbsp;<a href="forums.html">Which theme do you use?</a><br><img src="images/arrow.gif" alt="" width="9" height="9" class="inline">&nbsp;<a href="forums.html">Block not showing</a><br><img src="images/arrow.gif" alt="" width="9" height="9" class="inline">&nbsp;<a href="forums.html">Say hello here</a><br><img src="images/arrow.gif" alt="" width="9" height="9" class="inline">&nbsp;<a href="forums.html">Upgrading from 6.0</a><br><img src="images/arrow.gif" alt="" width="9" height="9" class="inline">&nbsp;<a href="forums.html">Best hosting for Nuke?</a><br><br><div class="text-center"><a href="forums.html"><b>PHP-Nuke Powered Site Forums</b></a><br><br></div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Languages</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><div class="text-center">Select Interface Language:<br><br><form action="index.html"><select name="newlanguage" aria-label="Select Interface Language:" class="field w-24"><option>English</option><option>French</option><option>German</option><option>Spanish</option><option>Turkish</option><option>Italian</option><option>Portuguese</option><option>Dutch</option></select></form></div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Languages</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><div class="text-center">Select Interface Language:<br><br><a href="index.html"><img src="images/language/flag-english.png" alt="English" title="English" class="inline m-[3px]"></a> <a href="index.html"><img src="images/language/flag-french.png" alt="French" title="French" class="inline m-[3px]"></a> <a href="index.html"><img src="images/language/flag-german.png" alt="German" title="German" class="inline m-[3px]"></a> <a href="index.html"><img src="images/language/flag-spanish.png" alt="Spanish" title="Spanish" class="inline m-[3px]"></a> <a href="index.html"><img src="images/language/flag-turkish.png" alt="Turkish" title="Turkish" class="inline m-[3px]"></a> <a href="index.html"><img src="images/language/flag-italian.png" alt="Italian" title="Italian" class="inline m-[3px]"></a> <a href="index.html"><img src="images/language/flag-portuguese.png" alt="Portuguese" title="Portuguese" class="inline m-[3px]"></a> <a href="index.html"><img src="images/language/flag-dutch.png" alt="Dutch" title="Dutch" class="inline m-[3px]"></a></div></div>
+</section>
+<section class="w-[289px] max-w-full">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Last 5 Articles</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><table class="w-full"><tbody><tr><td class="align-middle pr-1"><b class="text-[13px]">&middot;</b>&nbsp;<a href="news-article.html">New theme contest</a></td><td class="text-right align-middle">[ 42 comments - 640 reads ]</td></tr><tr><td class="align-middle pr-1"><b class="text-[13px]">&middot;</b>&nbsp;<a href="news-article.html">6.5.1 installed</a></td><td class="text-right align-middle">[ 27 comments - 812 reads ]</td></tr><tr><td class="align-middle pr-1"><b class="text-[13px]">&middot;</b>&nbsp;<a href="news-article.html">Maintenance notice</a></td><td class="text-right align-middle">[ 8 comments - 164 reads ]</td></tr><tr><td class="align-middle pr-1"><b class="text-[13px]">&middot;</b>&nbsp;<a href="news-article.html">Block system</a></td><td class="text-right align-middle">[ 2 comments - 533 reads ]</td></tr><tr><td class="align-middle pr-1"><b class="text-[13px]">&middot;</b>&nbsp;<a href="news-article.html">Translate your site</a></td><td class="text-right align-middle">[ 0 comments - 471 reads ]</td></tr></tbody></table><br><div class="text-center">[ <a href="index.html">More in News Section</a>&nbsp;]</div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">HTTP Referers</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words">1:&nbsp;<a href="http://www.example.com/links.html" target="_blank">http://www.example.c..</a><br>2:&nbsp;<a href="http://search.example.org/?q=nuke" target="_blank">http://search.exampl..</a><br>3:&nbsp;<a href="http://blog.example.net/" target="_blank">http://blog.example...</a><br>4:&nbsp;<a href="http://portal.example.com/sites" target="_blank">http://portal.exampl..</a><br>5:&nbsp;<a href="http://example.org/" target="_blank">http://example.org/..</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Login</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><form action="your-account-home.html" class="text-center">Nickname<br><input type="text" name="username" aria-label="username" class="field w-[74px] max-w-full"><br>Password<br><input type="password" name="user_password" aria-label="user_password" class="field w-[74px] max-w-full"><br><button class="btn mt-1">Login</button></form><div class="text-center">Don't have an account yet? You can <a href="your-account-new-user.html">create one</a>. As a registered user you have some advantages like theme manager, comments configuration and post comments with your name.</div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Modules</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b class="text-[13px]">&middot;</b>&nbsp;<a href="index.html">Home</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="avantgo.html">AvantGo</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="downloads.html">Downloads</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="feedback.html">Feedback</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="journal.html">Journal</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="private-messages.html">Private Messages</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="recommend-us.html">Recommend Us</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="search.html">Search</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="statistics.html">Statistics</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="stories-archive.html">Stories Archive</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="submit-news.html">Submit News</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="surveys.html">Surveys</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="top.html">Top 10</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="topics.html">Topics</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="web-links.html">Web Links</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="webmail.html">WebMail</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="your-account.html">Your Account</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Past Articles</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><table class="w-full"><tbody><tr><td colspan="2"><b>Tuesday, March 04</b></td></tr><tr><td class="align-top pr-1"><b class="text-[13px]">&middot;</b></td><td><a href="news-article.html">How to translate your site</a> (0)</td></tr><tr><td colspan="2"><b>Saturday, March 01</b></td></tr><tr><td class="align-top pr-1"><b class="text-[13px]">&middot;</b></td><td><a href="news-article.html">New block system explained</a> (2)</td></tr><tr><td colspan="2"><b>Monday, February 24</b></td></tr><tr><td class="align-top pr-1"><b class="text-[13px]">&middot;</b></td><td><a href="news-article.html">Journal module now open to members</a> (5)</td></tr><tr><td class="align-top pr-1"><b class="text-[13px]">&middot;</b></td><td><a href="news-article.html">Ten tips for moderators</a> (1)</td></tr><tr><td colspan="2"><b>Tuesday, February 18</b></td></tr><tr><td class="align-top pr-1"><b class="text-[13px]">&middot;</b></td><td><a href="news-article.html">Downloads section reorganised</a> (3)</td></tr></tbody></table><br><a href="stories-archive.html"><b>Older Articles</b></a></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Random Headlines</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><div class="text-center"><br><a href="topics.html"><img src="images/topics/phpnuke.gif" alt="PHP-Nuke" title="PHP-Nuke" class="inline max-w-full"></a><br>[ <a href="search.html">PHP-Nuke</a>&nbsp;]</div><br><table class="w-full"><tbody><tr><td class="align-top pr-1"><b class="text-[13px]">&middot;</b></td><td><a href="news-article.html">PHP-Nuke 6.5.1 installed on our server</a></td></tr><tr><td class="align-top pr-1"><b class="text-[13px]">&middot;</b></td><td><a href="news-article.html">New block system explained</a></td></tr><tr><td class="align-top pr-1"><b class="text-[13px]">&middot;</b></td><td><a href="news-article.html">How to translate your site</a></td></tr></tbody></table></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Reviews</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b class="text-[13px]">&middot;</b>&nbsp;<a href="reviews.html">A handy FTP client</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="reviews.html">Open source image editor</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="reviews.html">Lightweight text editor</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Sample Block</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words">Here goes the content you want in your new block</div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Search</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><form action="search.html" class="text-center"><br><input type="text" name="query" aria-label="query" class="field w-[108px] max-w-full"><br><button class="btn mt-1">Search</button></form></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Sections Articles</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b class="text-[13px]">&middot;</b>&nbsp;<a href="sections.html">Installing on a shared host</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="sections.html">Writing your first block</a><br><b class="text-[13px]">&middot;</b>&nbsp;<a href="sections.html">Backup basics</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Forums</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><form action="splatt-forums.html" class="text-center"><b>Search in the forums</b><br><input type="text" name="term" aria-label="Search in the forums" class="field w-[108px]"><br>[ <a href="splatt-forums.html"><i>Index</i></a>&nbsp;]</form><div class="text-center"><i>Last messages </i></div><br><table class="w-full"><tbody><tr><td class="w-[25px]"><img src="images/forum/subject/icon1.gif" alt="Which theme do you use?"></td><td><a href="splatt-forums.html">Which theme do you...</a></td></tr></tbody></table><table class="w-full"><tbody><tr><td class="w-[25px]"><img src="images/forum/subject/icon3.gif" alt="Block not showing up"></td><td><a href="splatt-forums.html">Block not showing ...</a></td></tr></tbody></table><table class="w-full"><tbody><tr><td class="w-[25px]"><img src="images/forum/subject/icon5.gif" alt="Upgrading from version 6.0"></td><td><a href="splatt-forums.html">Upgrading from ver...</a></td></tr></tbody></table><br><div class="text-center"><hr class="w-1/2 mx-auto my-1"><a href="http://www.splatt.it" target="_blank">Powered by:<br>Splatt Forum v3.2!</a></div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Survey</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><form action="surveys-results.html"><b>What do you think about this site?</b><br><br><div class="flex flex-col gap-1"><label class="flex gap-1.5"><input type="radio" name="voteID" class="radio"><span>Ummmm, not bad</span></label><label class="flex gap-1.5"><input type="radio" name="voteID" class="radio"><span>Cool</span></label><label class="flex gap-1.5"><input type="radio" name="voteID" class="radio"><span>Terrific</span></label><label class="flex gap-1.5"><input type="radio" name="voteID" class="radio"><span>The best one!</span></label><label class="flex gap-1.5"><input type="radio" name="voteID" class="radio"><span>what the hell is this?</span></label></div><div class="text-center mt-2"><button class="btn">Vote</button><br><br><a href="surveys-results.html"><b>Results</b></a><br><a href="surveys.html"><b>Polls</b></a><br><br>Votes: <b>57</b><br>Comments: <b>4</b></div></form></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Top 10 Downloads</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b class="text-[13px]">&middot;</b>&nbsp;1: <a href="downloads.html">DeepBlue theme pack</a><br><b class="text-[13px]">&middot;</b>&nbsp;2: <a href="downloads.html">Turkish language files</a><br><b class="text-[13px]">&middot;</b>&nbsp;3: <a href="downloads.html">Weather block</a><br><b class="text-[13px]">&middot;</b>&nbsp;4: <a href="downloads.html">Banner rotation addon</a><br><b class="text-[13px]">&middot;</b>&nbsp;5: <a href="downloads.html">Smilies pack</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Top 10 Links</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><b class="text-[13px]">&middot;</b>&nbsp;1: <a href="web-links.html">PHP home page</a><br><b class="text-[13px]">&middot;</b>&nbsp;2: <a href="web-links.html">MySQL manual</a><br><b class="text-[13px]">&middot;</b>&nbsp;3: <a href="web-links.html">Free icons archive</a><br><b class="text-[13px]">&middot;</b>&nbsp;4: <a href="web-links.html">Web standards guide</a><br></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Total Hits</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><div class="tiny text-center">We received<br><b><a href="statistics.html">48213</a></b><br>page views since October 2002</div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">User Info</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><form action="your-account-home.html"><img src="images/blocks/group-4.gif" width="17" height="14" alt="" class="inline"> Welcome, <b>Anonymous</b><hr class="my-1 border-[#999]">Nickname <input type="text" name="username" aria-label="username" class="field w-[74px] max-w-full"><br>Password <input type="password" name="user_password" aria-label="user_password" class="field w-[74px] max-w-full"><br><button class="btn mt-1">Login</button> (<a href="your-account-new-user.html">Register</a>)<hr class="my-1 border-[#999]"><img src="images/blocks/group-2.gif" width="17" height="14" alt="" class="inline"> <b><u>Membership:</u></b><br><img src="images/blocks/ur-moderator.gif" width="17" height="14" alt="" class="inline"> Latest: <a href="your-account-userinfo.html"><b>latebird</b></a><br><img src="images/blocks/ur-author.gif" width="17" height="14" alt="" class="inline"> New Today: <b>1</b><br><img src="images/blocks/ur-admin.gif" width="17" height="14" alt="" class="inline"> New Yesterday: <b>2</b><br><img src="images/blocks/ur-guest.gif" width="17" height="14" alt="" class="inline"> Overall: <b>128</b><br><hr class="my-1 border-[#999]"><img src="images/blocks/group-3.gif" width="17" height="14" alt="" class="inline"> <b><u>People Online:</u></b><br><img src="images/blocks/ur-anony.gif" width="17" height="14" alt="" class="inline"> Visitors: <b>3</b><br><img src="images/blocks/ur-member.gif" width="17" height="14" alt="" class="inline"> Members: <b>2</b><br><img src="images/blocks/ur-registered.gif" width="17" height="14" alt="" class="inline"> Total: <b>5</b><br><hr class="my-1 border-[#999]"><img src="images/blocks/group-1.gif" width="17" height="14" alt="" class="inline"> <b><u>Online Now:</u></b><br>01:&nbsp;<a href="your-account-userinfo.html">dinoportmeister</a><br>  02:&nbsp;<a href="your-account-userinfo.html">pixelpilot</a><br></form></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Who's Online</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><div class="text-center">There are currently, 1 guest(s) and 0 member(s) that are online.<br><br>You are Anonymous user. You can register for free by clicking <a href="your-account-new-user.html">here</a></div></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative"><span class="text-[9px] tracking-tighter">Menu for dinoportmeister</span></span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><a href="web-links.html">My favourite site</a><br><a href="journal.html">My journal</a></div>
+</section>
+<section class="w-[138px]">
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">PHP-Nuke</span>
+    </h2>
+    <div class="bg-white border border-black p-0.5 break-words"><img src="images/arrow.gif" alt="" class="inline">&nbsp;<a href="news-article.html">PHP-Nuke 6.5 released</a><br><img src="images/arrow.gif" alt="" class="inline">&nbsp;<a href="news-article.html">Theme contest</a><br><img src="images/arrow.gif" alt="" class="inline">&nbsp;<a href="news-article.html">Security fix</a><br><br><a href="index.html"><b>read more...</b></a></div>
+</section>
+</div>
+</main>
+
+  </div>
+</div>
+<footer class="px-6 py-[13px] text-center text-[8px] leading-[11px] text-[#ccc]">
+  All logos and trademarks in this site are property of their respective owner. The comments are property of their posters.<br>
+  Web site engine's code is Copyright &copy; 2002 by <a href="index.html">PHP-Nuke</a>. All Rights Reserved. PHP-Nuke is Free Software released under the <a href="https://www.gnu.org">GNU/GPL license</a>.<br>
+  Page Generation: 0.05 Seconds
+</footer>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

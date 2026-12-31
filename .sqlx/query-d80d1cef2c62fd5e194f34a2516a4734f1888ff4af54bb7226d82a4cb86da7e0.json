@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO modules (name, title, active, audience) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "d80d1cef2c62fd5e194f34a2516a4734f1888ff4af54bb7226d82a4cb86da7e0"
+}

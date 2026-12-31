@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM blocks WHERE expires_at <= ? AND expire_delete",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "a12d8cfa6983a33c634dbbe87594f11aac988059ab4cc9ad55e76850c3b35f23"
+}

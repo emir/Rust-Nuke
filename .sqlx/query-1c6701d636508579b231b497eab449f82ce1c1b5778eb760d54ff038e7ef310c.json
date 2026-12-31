@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE modules SET active = 1, audience = 'all', group_id = NULL WHERE name = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "1c6701d636508579b231b497eab449f82ce1c1b5778eb760d54ff038e7ef310c"
+}

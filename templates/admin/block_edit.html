@@ -1,0 +1,34 @@
+{% import "macros.html" as m %}{% call m::head("Edit Block") %}{% endcall %}
+<section class="table-box">
+<div class="text-center">
+<span class="option"><b>{{ "Block:"|t }} {{ b.title }} {% if b.kind == "rss" %}({{ "RSS/RDF Content"|t }}){% else if b.kind == "file" %}({{ "File Block"|t }}){% else if b.kind == "system" %}({{ "System Block"|t }})
+{%- endif %}</b></span></div>
+<br><br><form method="post" action="/admin/blocks/{{ b.id }}">
+<div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5 w-full">
+<tr>
+<td class="px-1">{{ "Title:"|t }}</td><td class="px-1">{% call m::text("title", b.title, "w-[210px]", "60") %}{% endcall %}</td></tr>
+{% if b.kind == "html" %}<tr>
+<td class="px-1">{{ "Content:"|t }}</td><td class="px-1"><textarea name="content" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Content"|t }}">{{ b.content }}</textarea></td></tr>
+{% else if b.kind == "file" %}<tr>
+<td class="px-1">{{ "Filename:"|t }}</td><td class="px-1">{% call m::select("blockfile", files, b.file) %}{% endcall %}</td></tr>
+{% else if b.kind == "rss" %}<tr>
+<td class="px-1">{{ "RSS/RDF file URL:"|t }}</td><td class="px-1">{% call m::text("url", b.url, "w-[210px]", "200") %}{% endcall %}&nbsp; <span class="tiny">{{ "(Only for Headlines)"|t }}</span></td></tr>
+<tr>
+<td class="px-1">{{ "Refresh Time:"|t }}</td><td class="px-1">{% call m::select("refresh", REFRESH, b.refresh) %}{% endcall %}&nbsp;<span class="tiny">{{ "(Only for Headlines)"|t }}</span></td></tr>
+{% endif %}<tr>
+<td class="px-1">{{ "Position:"|t }}</td><td class="px-1">{% call m::select("bposition", POSITIONS, b.position) %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1">{{ "Activate?"|t }}</td><td class="px-1">{% call m::yesno("active", b.active, "Activate") %}{% endcall %}</td></tr>
+{% if b.kind != "system" %}<tr>
+<td class="px-1">{{ "Expiration:"|t }}</td><td class="px-1">{% if let Some((hours, days)) = left %}<b>{{ hours }} {{ "Hours"|t }} ({{ days }} {{ "days"|t }})</b> {% endif %}<input type="text" name="moretime" class="field w-[28px] max-w-full" maxlength="3" aria-label="{{ "more days"|t }}"> {{ "more days"|t }}</td></tr>
+<tr>
+<td class="px-1">{{ "After Expiration:"|t }}</td><td class="px-1">{% call m::select("action", EXPIRE, b.expire_delete as u8) %}{% endcall %}</td></tr>
+{% endif %}{% if b.file != "admin" %}<tr>
+<td class="px-1">{{ "Who can View This?"|t }}</td><td class="px-1">{% call m::select("view", VIEWS, b.audience) %}{% endcall %}</td></tr>
+{% endif %}<tr>
+<td class="px-1 whitespace-nowrap">{{ "Visible to Subscribers?"|t }}</td><td class="px-1">{% call m::yesno("subscription", b.subscribers, "Visible to Subscribers") %}{% endcall %}</td></tr>
+</table>
+</div>
+<br><br><button class="btn">{{ "Save Block"|t }}</button></form>
+</section>

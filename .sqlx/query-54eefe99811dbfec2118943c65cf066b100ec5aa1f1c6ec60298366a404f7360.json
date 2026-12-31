@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM admins WHERE user_id = ? AND NOT is_owner",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "54eefe99811dbfec2118943c65cf066b100ec5aa1f1c6ec60298366a404f7360"
+}

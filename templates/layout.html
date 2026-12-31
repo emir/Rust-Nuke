@@ -1,0 +1,59 @@
+{% import "macros.html" as m %}{% macro nav(url, text) %}<a href="{{ url }}" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">{{ text|t }}</a>{% endmacro nav %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.site_name }} - {{ title }}</title>
+<link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/app.css"></head>
+<body class="bg-navy pt-[13px] font-nuke text-[11px] leading-[13px] text-black">
+<div class="mx-auto max-w-[840px] bg-mist">
+  <header class="relative h-[88px] overflow-hidden bg-white">
+    <!-- Banner: 473x88, same geometry as logo-graphic.gif -->
+    <svg class="absolute right-0 top-0" width="473" height="88" viewBox="0 0 473 88" font-family="Verdana,'DejaVu Sans',sans-serif" font-weight="bold" aria-hidden="true">
+      <defs>
+        <radialGradient id="bomb" cx=".35" cy=".3" r=".75"><stop stop-color="#b8d8ff"/><stop offset=".35" stop-color="#2f62ad"/><stop offset="1" stop-color="#051536"/></radialGradient>
+        <linearGradient id="banner"><stop stop-color="#fff"/><stop offset=".1" stop-color="#ecfbfc"/><stop offset=".25" stop-color="#c9f0f5"/><stop offset=".41" stop-color="#9fc5e8"/><stop offset=".56" stop-color="#749bd6"/><stop offset=".66" stop-color="#5b82c0"/><stop offset=".81" stop-color="#486cab"/><stop offset="1" stop-color="#3a5a9b"/></linearGradient>
+        <pattern id="scan" width="4" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h4v1H0z" fill="#fff" fill-opacity=".18"/></pattern>
+      </defs>
+      <path d="M0 0h473v88H0z" fill="url(#banner)"/><path d="M0 0h473v88H0z" fill="url(#scan)"/>
+      <g class="max-sm:hidden">
+        <text x="421" y="73" text-anchor="middle" font-size="88" textLength="86" lengthAdjust="spacingAndGlyphs" fill="#6f9a86" stroke="#6f9a86" stroke-width="3" opacity=".5">@</text>
+        <text x="11" y="84" font-size="20" textLength="267" lengthAdjust="spacingAndGlyphs" fill="#4f7fb5" fill-opacity=".55">the future of the web</text>
+        <g fill="#b3c6dd" fill-opacity=".65" font-size="20" lengthAdjust="spacingAndGlyphs"><text x="358" y="24" textLength="86">quality</text><text x="322" y="53" textLength="121">content &amp;</text><text x="367" y="79" textLength="101">features</text></g>
+      </g>
+    </svg>
+    <a href="/" class="absolute left-5 top-2.5" aria-label="{{ site.site_name }}">
+      <svg width="221" height="66" viewBox="0 0 221 66">
+        <path d="M5 57Q1 54 1 47V9Q1 1 9 1H212Q220 1 220 9V47Q220 54 216 57" fill="#fff" stroke="#999"/>
+        <circle cx="27" cy="35" r="19" fill="url(#bomb)"/>
+        <rect x="33" y="13" width="11" height="9" rx="1" transform="rotate(38 38 17)" fill="#16305e"/>
+        <path d="M43 14q3-5 7-3" fill="none" stroke="#555" stroke-width="1.5"/>
+        <path d="M50 4v4M50 13v4M44 8l3 2M53 12l3 2M54 6l-2 3" stroke="#e08a1c"/>
+        <text x="54" y="48" font-family="'Times New Roman',Times,serif" font-size="44" textLength="159" lengthAdjust="spacingAndGlyphs" stroke="#000" stroke-width=".5">Rust-Nuke</text>
+        <text x="6" y="62" font-family="Verdana,sans-serif" font-size="8.5" fill="#174a8c" textLength="208" lengthAdjust="spacingAndGlyphs">advanced content management system</text>
+      </svg>
+    </a>
+  </header>
+  <nav class="grid grid-cols-3 sm:grid-cols-6 bg-black pt-px" aria-label="Main">{% call nav("/", "Home") %}{% endcall %}{% call nav("/your-account", "Your Account") %}{% endcall %}{% call nav("/downloads", "Downloads") %}{% endcall %}{% call nav("/submit-news", "Submit News") %}{% endcall %}{% call nav("/topics", "Topics") %}{% endcall %}{% call nav("/top", "Top 10") %}{% endcall %}</nav>
+  <div class="flex flex-col sm:flex-row gap-2.5 px-1.5 pt-[23px] pb-10 items-stretch sm:items-start">
+<aside class="order-2 sm:order-1 sm:w-[138px] shrink-0 flex flex-col gap-[13px]">
+{% for b in left %}{% call m::side(b) %}{% endcall %}{% endfor %}
+</aside>
+<main class="order-1 sm:order-2 grow min-w-0 flex flex-col gap-[13px]">
+{% for b in up %}{% call m::center(b) %}{% endcall %}{% endfor %}
+{{ body|safe }}
+{% for b in down %}{% call m::center(b) %}{% endcall %}{% endfor %}
+</main>
+{% if !right.is_empty() %}
+<aside class="order-3 sm:w-[138px] shrink-0 flex flex-col gap-[13px]">
+{% for b in right %}{% call m::side(b) %}{% endcall %}{% endfor %}
+</aside>
+{% endif %}
+  </div>
+</div>
+<footer class="px-6 py-[13px] text-center text-[8px] leading-[11px] text-[#ccc]">
+  {% if !site.foot1.is_empty() %}{{ site.foot1|safe }}<br>{% endif %}
+  {% if !site.foot2.is_empty() %}{{ site.foot2|safe }}<br>{% endif %}
+  {% if !site.foot3.is_empty() %}{{ site.foot3|safe }}<br>{% endif %}
+  {{ "Powered by"|t }} Rust-Nuke.<br>
+  {{ "Page Generation:"|t }} {{ seconds }} {{ "Seconds"|t }}
+</footer>
+</body></html>

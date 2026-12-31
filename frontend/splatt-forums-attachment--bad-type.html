@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Attachments</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-[#0e3259] p-2 font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Attachments:</span><a href="splatt-forums-attachment.html" class="px-1">empty</a> <b class="bg-white text-black px-1">error: file type</b> <a href="splatt-forums-attachment--cookies.html" class="px-1">error: cookies disabled</a> <a href="splatt-forums-attachment--files.html" class="px-1">files attached</a> <a href="splatt-forums-attachment--too-large.html" class="px-1">error: too large</a></nav>
+<form action="splatt-forums-attachment--files.html" class="bg-white p-4 max-w-[610px] mx-auto">
+  <p>To attach a file to your message, follow the two steps mentioned, repating them if necessary to include more than a file.<br>At the end, click on<b>OK</b> to go back to your massage.</p>
+  <hr class="border-[#00008b] my-2">
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div><p class="mb-3">1. Click on<b>Browse</b> to select the file<br> or type the path in the following field.</p>
+      <label>Find file:<br><input type="file" class="max-w-full"></label><p class="font-bold mt-1">ERROR : this file cannot be attached</p></div>
+    <div><p class="mb-3">2. Move the file in the field<b></b> clicking on <b>Attach</b>. File transfer times may vary (from a few seconds to a few minutes).</p>
+      <div class="flex gap-3 items-start">
+        <div class="flex flex-col gap-3"><button class="btn text-black whitespace-nowrap" name="xattach">Attach</button><button class="btn" data-to="splatt-forums-attachment.html">Delete</button></div>
+        <label>Attachments:<br><select class="field !h-[80px] w-[150px]" size="5"><option>-- No Attachment --</option></select></label>
+      </div>
+      <p class="text-right mt-1">Total Size = <b>0 K</b><br>(300 K maximum)</p></div>
+  </div>
+  <hr class="border-[#00008b] my-2">
+  <div class="text-right"><button type="button" class="btn" onclick="window.close()"> OK </button>&nbsp;<button class="btn" data-to="splatt-forums-viewtopic.html">Cancel</button></div>
+</form>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

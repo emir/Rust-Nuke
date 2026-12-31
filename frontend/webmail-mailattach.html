@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Attach Files</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Attach Files:</span><b class="bg-white text-black px-1">popup</b></nav>
+<form action="webmail-compose--attached.html" class="text-center text-[#63627f] p-2">
+  <p class="font-bold mb-4">Attach Files</p>
+  <label>File: <input type="file" class="max-w-full"></label>&nbsp;&nbsp;<button class="btn">Attach File</button>
+</form>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

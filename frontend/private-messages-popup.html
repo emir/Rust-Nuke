@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Private Messaging</title>
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="forums.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Private Messaging:</span><b class="bg-white text-black px-1">new message</b> <a href="private-messages-popup--guest.html" class="px-1">guest</a> <a href="private-messages-popup--many.html" class="px-1">several new messages</a> <a href="private-messages-popup--none.html" class="px-1">nothing new</a></nav>
+<div class="forums popup">
+<table class="forumline" style="width:100%">
+<tr><td class="row1 top" style="text-align:center"><br><span class="gen">A new private message is waiting for you in your Inbox<br><br>Click <a href="private-messages.html">Here</a> to visit your Inbox</span><br><br><span class="genmed"><a href="javascript:window.close()" class="genmed">Close Window</a></span><br><br></td></tr>
+</table>
+</div>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

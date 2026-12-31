@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT m.active, m.audience, g.name AS \"group?\", g.points AS \"points?\"\n           FROM modules m LEFT JOIN groups g ON g.id = m.group_id WHERE m.name = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "active",
+        "ordinal": 0,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "modules",
+            "name": "active"
+          }
+        }
+      },
+      {
+        "name": "audience",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "modules",
+            "name": "audience"
+          }
+        }
+      },
+      {
+        "name": "group?",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "groups",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "points?",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "groups",
+            "name": "points"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "02bbbaf3759d898abffca4e9727ce31cb7cd9327f42943a65a1358309453fcdd"
+}

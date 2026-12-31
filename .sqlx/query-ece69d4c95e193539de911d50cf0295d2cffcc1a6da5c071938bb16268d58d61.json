@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO blocks (kind, file, title, content, url, position, weight, active, audience, subscribers, refresh, fetched_at, expires_at, expire_delete)\n         VALUES (?, ?, ?, ?, ?, ?, 1000000, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 13
+    },
+    "nullable": []
+  },
+  "hash": "ece69d4c95e193539de911d50cf0295d2cffcc1a6da5c071938bb16268d58d61"
+}

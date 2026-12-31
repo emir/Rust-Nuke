@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Advertising Statistics</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-[#AA9985] font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Advertising Statistics:</span><b class="bg-white text-black px-1">client login</b></nav>
+<div class="pt-14 flex justify-center">
+<form action="system-banners-stats.html" class="w-[200px] bg-black p-px flex flex-col gap-px text-[12px] leading-4">
+<p class="bg-[#EECFA1] p-1.5 text-center font-bold">Advertising Statistics</p>
+<div class="bg-[#FFFACD] p-1.5"><label class="block">Login: <input class="field w-[90px]" maxlength="10"></label><label class="block">Password: <input type="password" class="field w-[90px]" maxlength="10"></label><button class="btn mt-1">Login</button></div>
+<p class="bg-[#EECFA1] p-1.5 text-center text-[11px]">Please type your client information</p>
+</form></div>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

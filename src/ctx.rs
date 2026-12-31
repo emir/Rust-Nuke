@@ -1,0 +1,207 @@
+//! Everything known about the request being answered: site, visitor, rights.
+use crate::{App, auth, blocks::{self, Shown}, db::now, error::{AppError, Result}, settings::Settings};
+use askama::Template;
+use axum::{
+    extract::{ConnectInfo, FromRequest, FromRequestParts, Request, State},
+    http::{HeaderMap, HeaderValue, Method, StatusCode, header, request::Parts},
+    middleware::Next,
+    response::{Html, IntoResponse, Redirect, Response},
+};
+use std::{net::SocketAddr, sync::Arc, time::Instant};
+
+#[derive(Clone, Debug)]
+pub struct User {
+    pub id: i64,
+    pub username: String,
+    pub points: i64,
+    pub custom_box: Option<String>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Admin {
+    pub is_super: bool,
+    pub is_owner: bool,
+    pub modules: Vec<String>,
+}
+impl Admin {
+    pub fn manages(&self, module: &str) -> bool { self.is_super || self.modules.iter().any(|m| m == module) }
+}
+
+#[derive(Clone)]
+pub struct Ctx {
+    pub app: App,
+    pub settings: Arc<Settings>,
+    pub user: Option<User>,
+    /// Set only while the administration is unlocked (password entered again).
+    pub admin: Option<Admin>,
+    pub subscriber: bool,
+    pub ip: String,
+    pub token: Option<String>,
+    pub path: String,
+    secure: bool,
+    started: Instant,
+}
+
+#[derive(Template)]
+#[template(path = "layout.html")]
+struct Layout<'a> {
+    site: &'a Settings,
+    title: &'a str,
+    left: Vec<Shown>,
+    right: Vec<Shown>,
+    up: Vec<Shown>,
+    down: Vec<Shown>,
+    body: &'a str,
+    seconds: String,
+}
+use crate::i18n::filters;
+
+impl Ctx {
+    async fn render(&self, title: &str, body: &str, home: bool) -> Result {
+        let mut b = blocks::for_page(self, home).await?;
+        let mut take = |place: &str| b.extract_if(.., |b| b.position == place).collect::<Vec<_>>();
+        let layout = Layout {
+            site: &self.settings, title, body,
+            left: take("left"), right: take("right"), up: take("up"), down: take("down"),
+            seconds: format!("{:.3}", self.started.elapsed().as_secs_f64()),
+        };
+        Ok(Html(layout.render()?).into_response())
+    }
+    /// An ordinary page: left blocks only.
+    pub async fn page(&self, title: &str, body: impl Template) -> Result { self.render(title, &body.render()?, false).await }
+    /// The homepage and pages laid out like it: blocks on all sides.
+    pub async fn home(&self, title: &str, body: &str) -> Result { self.render(title, body, true).await }
+
+    /// Redirect that also sets the session cookie; `None` clears it.
+    pub fn with_session(&self, to: &str, token: Option<&str>) -> Response {
+        let life = if token.is_some() { auth::SESSION_LIFE } else { 0 };
+        let cookie = format!(
+            "{}={}; Path=/; Max-Age={life}; HttpOnly; SameSite=Lax{}",
+            auth::COOKIE, token.unwrap_or(""), if self.secure { "; Secure" } else { "" }
+        );
+        let value = HeaderValue::from_str(&cookie).expect("cookie is ASCII");
+        ([(header::SET_COOKIE, value)], Redirect::to(to)).into_response()
+    }
+}
+
+impl<S: Send + Sync> FromRequestParts<S> for Ctx {
+    type Rejection = AppError;
+    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self> {
+        Ok(parts.extensions.get::<Ctx>().cloned().expect("context middleware runs on every route"))
+    }
+}
+
+/// Browsers say where a form was sent from; forms on other sites are refused.
+fn same_origin(headers: &HeaderMap) -> bool {
+    let get = |name| headers.get(name).and_then(|v: &HeaderValue| v.to_str().ok());
+    if let Some(site) = get("sec-fetch-site") { return matches!(site, "same-origin" | "none") }
+    match get("origin") {
+        Some(origin) => origin.split_once("://").map(|(_, host)| host) == get("host"),
+        None => true, // not a browser
+    }
+}
+
+pub async fn middleware(State(app): State<App>, mut req: Request, next: Next) -> Result {
+    let started = Instant::now();
+    let headers = req.headers();
+    if !matches!(*req.method(), Method::GET | Method::HEAD) && !same_origin(headers) {
+        return Ok((StatusCode::FORBIDDEN, "This form was sent from another site.").into_response());
+    }
+    let get = |name| headers.get(name).and_then(|v: &HeaderValue| v.to_str().ok());
+    let proxy = app.config.trust_proxy;
+    // The last address is the one our own proxy added; earlier ones can be made up by the visitor.
+    let forwarded = get("x-forwarded-for").and_then(|v| v.rsplit(',').next()).map(|v| v.trim().to_owned());
+    let ip = forwarded.filter(|_| proxy)
+        .or_else(|| req.extensions().get::<ConnectInfo<SocketAddr>>().map(|c| c.0.ip().to_string()))
+        .unwrap_or_else(|| "unknown".into());
+    let secure = proxy && get("x-forwarded-proto") == Some("https");
+    let token = headers.get_all(header::COOKIE).iter().filter_map(|v| v.to_str().ok())
+        .flat_map(|v| v.split(';')).filter_map(|c| c.trim().split_once('='))
+        .find(|(name, _)| *name == auth::COOKIE).map(|(_, v)| v.to_owned()).filter(|v| !v.is_empty());
+
+    let settings = app.settings();
+    let mut ctx = Ctx {
+        app: app.clone(), user: None, admin: None, subscriber: false, ip, token, secure, started,
+        path: req.uri().path().to_owned(), settings: settings.clone(),
+    };
+    load_visitor(&mut ctx).await?;
+    req.extensions_mut().insert(ctx);
+    Ok(crate::i18n::LANG.scope(settings.language.clone(), next.run(req)).await)
+}
+
+async fn load_visitor(ctx: &mut Ctx) -> Result<()> {
+    let (db, now) = (&ctx.app.db, now());
+    if let Some(token) = &ctx.token {
+        let (hash, oldest) = (auth::token_hash(token), now - auth::SESSION_LIFE);
+        let row = sqlx::query!(
+            r#"SELECT u.id, u.username, u.points, u.custom_box, u.custom_box_on, s.last_seen, s.admin_seen,
+                      a.is_super AS "is_super?", a.is_owner AS "is_owner?",
+                      EXISTS (SELECT 1 FROM subscriptions p WHERE p.user_id = u.id AND p.expires_at > ?) AS "subscriber!: bool"
+               FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN admins a ON a.user_id = u.id
+               WHERE s.token_hash = ? AND s.last_seen > ?"#, now, hash, oldest
+        ).fetch_optional(db).await?;
+        if let Some(r) = row {
+            let unlocked = r.admin_seen.is_some_and(|t| now - t < auth::ADMIN_IDLE);
+            if let (true, Some(is_super), Some(is_owner)) = (unlocked, r.is_super, r.is_owner) {
+                let modules = sqlx::query_scalar!("SELECT module FROM admin_modules WHERE user_id = ?", r.id).fetch_all(db).await?;
+                ctx.admin = Some(Admin { is_super, is_owner, modules });
+            }
+            if now - r.last_seen > 60 {
+                let admin_seen = ctx.admin.is_some().then_some(now);
+                sqlx::query!("UPDATE sessions SET last_seen = ?, admin_seen = ? WHERE token_hash = ?", now, admin_seen, hash).execute(db).await?;
+            }
+            ctx.subscriber = r.subscriber;
+            ctx.user = Some(User { id: r.id, username: r.username, points: r.points, custom_box: r.custom_box_on.then_some(r.custom_box) });
+        }
+    }
+    let (visitor, user_id) = ctx.user.as_ref().map_or((ctx.ip.clone(), None), |u| (u.id.to_string(), Some(u.id)));
+    let stale = now - 30; // no need to write on every click
+    sqlx::query!(
+        "INSERT INTO online (visitor, user_id, last_seen) VALUES (?, ?, ?)
+         ON CONFLICT (visitor) DO UPDATE SET last_seen = excluded.last_seen WHERE last_seen < ?", visitor, user_id, now, stale
+    ).execute(db).await?;
+    Ok(())
+}
+
+/// An administrator with the panel unlocked. Everyone else gets the sign-in form.
+pub struct AdminCtx(pub Ctx, pub Admin);
+/// A Super User: blocks, modules, messages, preferences, administrators.
+pub struct SuperCtx(pub Ctx);
+
+impl<S: Send + Sync> FromRequestParts<S> for AdminCtx {
+    type Rejection = AppError;
+    async fn from_request_parts(parts: &mut Parts, s: &S) -> Result<Self> {
+        let ctx = Ctx::from_request_parts(parts, s).await?;
+        match ctx.admin.clone() {
+            Some(admin) => Ok(Self(ctx, admin)),
+            None => Err(crate::admin::gate(&ctx).await?.into()),
+        }
+    }
+}
+impl<S: Send + Sync> FromRequestParts<S> for SuperCtx {
+    type Rejection = AppError;
+    async fn from_request_parts(parts: &mut Parts, s: &S) -> Result<Self> {
+        let AdminCtx(ctx, admin) = AdminCtx::from_request_parts(parts, s).await?;
+        if admin.is_super { Ok(Self(ctx)) } else { Err(crate::admin::denied(&ctx, None).await?.into()) }
+    }
+}
+
+/// A submitted form. Repeated names (checkboxes) are kept.
+pub struct Fields(Vec<(String, String)>);
+impl Fields {
+    /// First value, trimmed; missing fields read as empty.
+    pub fn get(&self, name: &str) -> &str { self.0.iter().find(|(n, _)| n == name).map_or("", |(_, v)| v.trim()) }
+    /// Exactly as typed, for passwords.
+    pub fn raw(&self, name: &str) -> String { self.0.iter().find(|(n, _)| n == name).map_or(String::new(), |(_, v)| v.clone()) }
+    pub fn all(&self, name: &str) -> impl Iterator<Item = &str> { self.0.iter().filter(move |(n, _)| n == name).map(|(_, v)| v.as_str()) }
+    pub fn has(&self, name: &str) -> bool { self.0.iter().any(|(n, _)| n == name) }
+    pub fn yes(&self, name: &str) -> bool { self.get(name) == "1" }
+    pub fn int(&self, name: &str) -> i64 { self.get(name).parse().unwrap_or(0) }
+    pub fn iter(&self) -> impl Iterator<Item = (&str, &str)> { self.0.iter().map(|(n, v)| (n.as_str(), v.trim())) }
+}
+impl<S: Send + Sync> FromRequest<S> for Fields {
+    type Rejection = Response;
+    async fn from_request(req: Request, s: &S) -> std::result::Result<Self, Response> {
+        axum::Form::<Vec<(String, String)>>::from_request(req, s).await.map(|f| Self(f.0)).map_err(IntoResponse::into_response)
+    }
+}

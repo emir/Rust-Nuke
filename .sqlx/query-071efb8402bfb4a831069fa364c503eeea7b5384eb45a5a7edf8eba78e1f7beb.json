@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE blocks SET content = ?, fetched_at = ? WHERE id = ? AND url = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "071efb8402bfb4a831069fa364c503eeea7b5384eb45a5a7edf8eba78e1f7beb"
+}

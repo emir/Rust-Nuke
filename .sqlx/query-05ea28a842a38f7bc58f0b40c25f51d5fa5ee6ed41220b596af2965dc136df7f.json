@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT module FROM admin_modules WHERE user_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "module",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "admin_modules",
+            "name": "module"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "05ea28a842a38f7bc58f0b40c25f51d5fa5ee6ed41220b596af2965dc136df7f"
+}

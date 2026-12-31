@@ -1,0 +1,106 @@
+/* phpBB 2 subSilver, from modules/Forums/templates/subSilver/overall_header.tpl with the nuke_bbthemes row resolved.
+   Everything is scoped under .forums so the DeepBlue header and side blocks are not affected. */
+.forums { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 11px; line-height: normal; color: #000; overflow-x: auto; min-width: 0; }
+.forums .bodyline { background: #fff; border: 1px solid #98AAB1; padding: 10px; }
+.forums .popup { padding: 10px; }
+
+/* what the template relies on, undone by the Tailwind reset */
+.forums table { border-collapse: separate; border-spacing: 0; }
+.forums table.sp2 { border-spacing: 2px; }
+.forums table.sp2 > * > tr > td { padding: 2px; }
+.forums td { vertical-align: middle; }
+/* the old width attribute is a minimum next to a 100% column */
+.forums tr > [width="50"] { min-width: 50px; }
+.forums tr > [width="100"] { min-width: 100px; }
+.forums tr > [width="150"] { min-width: 157px; }
+.forums td.top { vertical-align: top; }
+.forums td.bottom { vertical-align: bottom; }
+.forums td.row1.bottom, .forums td.row2.bottom { height: 28px; word-spacing: 1.7px; }
+.forums th { text-align: center; }
+.forums img { display: inline-block; max-width: none; vertical-align: baseline; }
+.forums img.mid { vertical-align: middle; }
+.forums hr { height: 0; border: 0 solid #D1D7DC; border-top-width: 1px; margin: 8px 0; }
+.forums ul { list-style: disc; margin: 1em 0; padding-left: 40px; }
+.forums ol { list-style: decimal; margin: 1em 0; padding-left: 40px; }
+.forums ol[type="a"] { list-style: lower-alpha; }
+.forums a, .forums a:visited { color: #006699; }
+.forums a:hover { text-decoration: underline; color: #DD6900; }
+
+.forums .forumline { background: #fff; border: 2px solid #006699; border-spacing: 1px; }
+.forums .forumline > * > tr > td, .forums .forumline > * > tr > th { padding: 4px; }
+.forums .forumline.pad3 > * > tr > td, .forums .forumline.pad3 > * > tr > th { padding: 3px; }
+
+.forums td.row1 { background-color: #EFEFEF; }
+.forums td.row2 { background-color: #DEE3E7; }
+.forums td.row3, .forums td.row3Right, .forums td.spaceRow { background-color: #D1D7DC; }
+.forums td.rowpic { background: #fff url(modules/Forums/templates/subSilver/images/cellpic2.jpg) repeat-y; }
+
+.forums th { color: #FFA34F; font-size: 11px; font-weight: bold; height: 25px; background: #006699 url(modules/Forums/templates/subSilver/images/cellpic3.gif); }
+.forums td.cat, .forums td.catHead, .forums td.catSides, .forums td.catLeft, .forums td.catRight, .forums td.catBottom {
+  background: #D1D7DC url(modules/Forums/templates/subSilver/images/cellpic1.gif); border: 0 solid #fff; height: 28px; }
+.forums td.cat, .forums td.catHead, .forums td.catBottom { height: 29px; }
+.forums th.thHead, .forums th.thSides, .forums th.thTop, .forums th.thLeft, .forums th.thRight, .forums th.thBottom, .forums th.thCornerL, .forums th.thCornerR { border: 0 solid #fff; height: 28px; }
+.forums td.row3Right, .forums td.spaceRow { border: 0 solid #fff; }
+.forums th.thHead { font-size: 12px; border-width: 1px 1px 0; }
+.forums td.catHead { font-size: 12px; border-width: 1px 1px 0; }
+.forums th.thSides, .forums td.catSides, .forums td.spaceRow { border-width: 0 1px; }
+.forums th.thRight, .forums td.catRight, .forums td.row3Right { border-width: 0 1px 0 0; }
+.forums th.thLeft, .forums td.catLeft { border-width: 0 0 0 1px; }
+.forums td.catBottom { border-width: 0 1px 1px; }
+.forums th.thTop { border-width: 1px 0 0; }
+.forums th.thCornerL { border-width: 1px 0 0 1px; }
+.forums th.thCornerR { border-width: 1px 1px 0 0; }
+.forums .forumline > * > tr > td.spaceRow { box-sizing: content-box; height: 1px; line-height: 1px; }
+.forums .forumline > * > tr > td.spaceRow.text { height: auto; line-height: 1.25; padding: 4px; }
+
+.forums .maintitle { font-weight: bold; font-size: 22px; font-family: "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif; text-decoration: none; line-height: 120%; color: #000; }
+.forums a.maintitle, .forums a.maintitle:visited { color: #006699; }
+.forums .gen { font-size: 12px; }
+.forums .genmed { font-size: 11px; }
+.forums .gensmall { font-size: 10px; }
+.forums .gen, .forums .genmed, .forums .gensmall { color: #000; }
+.forums a.gen, .forums a.genmed, .forums a.gensmall { color: #006699; text-decoration: none; }
+.forums a.gen:hover, .forums a.genmed:hover, .forums a.gensmall:hover { color: #DD6900; text-decoration: underline; }
+.forums .mainmenu { font-size: 11px; color: #000; }
+.forums a.mainmenu { text-decoration: none; color: #006699; white-space: nowrap; }
+.forums a.mainmenu:hover { text-decoration: underline; color: #DD6900; }
+.forums a.mainmenu img { margin: 0 3px; vertical-align: -2px; }
+.forums .cattitle { font-weight: bold; font-size: 12px; letter-spacing: 1px; color: #006699; }
+.forums a.cattitle { text-decoration: none; color: #006699; }
+.forums a.cattitle:hover { text-decoration: underline; }
+.forums .forumlink { font-weight: bold; font-size: 12px; color: #006699; }
+.forums a.forumlink { text-decoration: none; }
+.forums a.forumlink:hover { text-decoration: underline; color: #DD6900; }
+.forums .nav { font-weight: bold; font-size: 11px; color: #000; }
+.forums a.nav { text-decoration: none; color: #006699; }
+.forums a.nav:hover { text-decoration: underline; }
+.forums .topictitle { font-weight: bold; font-size: 11px; color: #000; }
+.forums a.topictitle { text-decoration: none; color: #006699; }
+.forums a.topictitle:visited { color: #5493B4; }
+.forums a.topictitle:hover { text-decoration: underline; color: #DD6900; }
+.forums .name { font-size: 11px; color: #000; }
+.forums .postdetails { font-size: 10px; color: #000; }
+.forums .postbody { font-size: 12px; line-height: 18px; }
+.forums a.postlink { text-decoration: none; color: #006699; }
+.forums a.postlink:hover { text-decoration: underline; color: #DD6900; }
+.forums .code { font-family: Courier, 'Courier New', sans-serif; font-size: 11px; color: #006600; background: #FAFAFA; border: 1px solid #D1D7DC; }
+.forums .quote { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 11px; color: #444; line-height: 125%; background: #FAFAFA; border: 1px solid #D1D7DC; }
+.forums table.bbquote { width: 90%; margin: 0 auto; border-spacing: 1px; line-height: normal; }
+.forums table.bbquote td { padding: 3px; }
+.forums .copyright { font-size: 10px; color: #444; letter-spacing: -1px; }
+.forums a.copyright { color: #444; text-decoration: none; }
+.forums a.copyright:hover { color: #000; text-decoration: underline; }
+
+/* form elements (formIE.css: 1px borders) */
+.forums input, .forums textarea, .forums select { color: #000; font: normal 11px Verdana, Arial, Helvetica, sans-serif; }
+.forums input:not([type="checkbox"]):not([type="radio"]), .forums textarea, .forums select { border: 1px solid #000; background-color: #FAFAFA; padding: 1px 2px; max-width: 100%; }
+.forums input.post, .forums textarea.post, .forums select { background-color: #fff; }
+.forums input[type="checkbox"], .forums input[type="radio"] { vertical-align: -2px; }
+.forums input.button { background-color: #EFEFEF; cursor: pointer; }
+.forums input.mainoption { background-color: #FAFAFA; font-weight: bold; cursor: pointer; padding: 1px 6px; }
+.forums input.liteoption { background-color: #FAFAFA; cursor: pointer; padding: 1px 6px; }
+.forums input.helpline { background-color: #DEE3E7; border-color: transparent; font-size: 10px; }
+
+/* private message box size bar */
+.forums table.boxsize { width: 175px; background: #fff; padding: 0; border-spacing: 1px; }
+.forums table.boxsize td { padding: 2px; }

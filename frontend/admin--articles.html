@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Administration</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-navy pt-[13px] font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Administration:</span><a href="admin.html" class="px-1">menu</a> <a href="admin--7-9.html" class="px-1">menu of version 7.9</a> <b class="bg-white text-black px-1">programmed and last articles</b> <a href="admin--denied.html" class="px-1">not authorized</a> <a href="admin--first-user.html" class="px-1">first run: create Super User</a> <a href="admin--intruder.html" class="px-1">broken admin cookie</a> <a href="admin--login-wrong.html" class="px-1">wrong login (form shown again)</a> <a href="admin--login.html" class="px-1">login</a> <a href="admin--logout.html" class="px-1">logged out</a> <a href="admin--no-module-permission.html" class="px-1">no permission for the module</a> <a href="admin--restricted.html" class="px-1">article admin only</a> <a href="admin--text-menu.html" class="px-1">menu without graphics</a></nav>
+<div class="mx-auto max-w-[840px] bg-mist">
+  <header class="relative h-[88px] overflow-hidden bg-white">
+    <!-- Banner: 473x88, same geometry as logo-graphic.gif -->
+    <svg class="absolute right-0 top-0" width="473" height="88" viewBox="0 0 473 88" font-family="Verdana,'DejaVu Sans',sans-serif" font-weight="bold" aria-hidden="true">
+      <defs>
+        <radialGradient id="bomb" cx=".35" cy=".3" r=".75"><stop stop-color="#b8d8ff"/><stop offset=".35" stop-color="#2f62ad"/><stop offset="1" stop-color="#051536"/></radialGradient>
+        <linearGradient id="banner"><stop stop-color="#fff"/><stop offset=".1" stop-color="#ecfbfc"/><stop offset=".25" stop-color="#c9f0f5"/><stop offset=".41" stop-color="#9fc5e8"/><stop offset=".56" stop-color="#749bd6"/><stop offset=".66" stop-color="#5b82c0"/><stop offset=".81" stop-color="#486cab"/><stop offset="1" stop-color="#3a5a9b"/></linearGradient>
+        <pattern id="scan" width="4" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h4v1H0z" fill="#fff" fill-opacity=".18"/></pattern>
+      </defs>
+      <path d="M0 0h473v88H0z" fill="url(#banner)"/><path d="M0 0h473v88H0z" fill="url(#scan)"/>
+      <g class="max-sm:hidden">
+        <text x="421" y="73" text-anchor="middle" font-size="88" textLength="86" lengthAdjust="spacingAndGlyphs" fill="#6f9a86" stroke="#6f9a86" stroke-width="3" opacity=".5">@</text>
+        <text x="11" y="84" font-size="20" textLength="267" lengthAdjust="spacingAndGlyphs" fill="#4f7fb5" fill-opacity=".55">the future of the web</text>
+        <g fill="#b3c6dd" fill-opacity=".65" font-size="20" lengthAdjust="spacingAndGlyphs"><text x="358" y="24" textLength="86">quality</text><text x="322" y="53" textLength="121">content &amp;</text><text x="367" y="79" textLength="101">features</text></g>
+      </g>
+    </svg>
+    <a href="index.html" class="absolute left-5 top-2.5" aria-label="PHP-Nuke home">
+      <svg width="221" height="66" viewBox="0 0 221 66">
+        <path d="M5 57Q1 54 1 47V9Q1 1 9 1H212Q220 1 220 9V47Q220 54 216 57" fill="#fff" stroke="#999"/>
+        <circle cx="27" cy="35" r="19" fill="url(#bomb)"/>
+        <rect x="33" y="13" width="11" height="9" rx="1" transform="rotate(38 38 17)" fill="#16305e"/>
+        <path d="M43 14q3-5 7-3" fill="none" stroke="#555" stroke-width="1.5"/>
+        <path d="M50 4v4M50 13v4M44 8l3 2M53 12l3 2M54 6l-2 3" stroke="#e08a1c"/>
+        <text x="54" y="48" font-family="'Times New Roman',Times,serif" font-size="44" textLength="159" lengthAdjust="spacingAndGlyphs" stroke="#000" stroke-width=".5">PHP-Nuke</text>
+        <text x="6" y="62" font-family="Verdana,sans-serif" font-size="8.5" fill="#174a8c" textLength="208" lengthAdjust="spacingAndGlyphs">advanced content management system</text>
+      </svg>
+    </a>
+  </header>
+  <nav class="grid grid-cols-3 sm:grid-cols-6 bg-black pt-px" aria-label="Main"><a href="index.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Home</a><a href="your-account.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Your Account</a><a href="downloads.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Downloads</a><a href="submit-news.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Submit News</a><a href="topics.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Topics</a><a href="top.html" class="no-underline block h-[18px] bg-nuke border-2 border-t-shine border-l-shine border-r-black border-b-black text-white text-center font-bold text-[10px] leading-[14px] tracking-wide">Top 10</a></nav>
+  <div class="flex flex-col sm:flex-row gap-2.5 px-1.5 pt-[23px] pb-10 items-stretch sm:items-start">
+<aside class="order-2 sm:order-1 sm:w-[138px] shrink-0 flex flex-col gap-[13px]">
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Modules</span>
+    </h2>
+    <div class="bg-white border border-black "><ul class="px-0.5 py-1"><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="index.html">Home</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="avantgo.html">AvantGo</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="downloads.html">Downloads</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="feedback.html">Feedback</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="journal.html">Journal</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="private-messages.html">Private Messages</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="recommend-us.html">Recommend Us</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="search.html">Search</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="statistics.html">Statistics</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="stories-archive.html">Stories Archive</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="submit-news.html">Submit News</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="surveys.html">Surveys</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="top.html">Top 10</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="topics.html">Topics</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="web-links.html">Web Links</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="webmail.html">WebMail</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="your-account.html">Your Account</a></li></ul><div class="text-center my-2"><b>Invisible Modules</b><br><span class="tiny">(Active but invisible link)</span></div><p class="px-2.5 my-3 italic">None</p><div class="text-center my-2"><b>Inactive Modules</b><br><span class="tiny">(for Admin tests)</span></div><ul class="px-0.5 py-1"><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="addon-sample.html">Addon Sample</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="content.html">Content</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="encyclopedia.html">Encyclopedia</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="faq.html">FAQ</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="forums.html">Forums</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="members-list.html">Members List</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="reviews.html">Reviews</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="sections.html">Sections</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="splatt-forums.html">Splatt Forums</a></li></ul></div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Administration</span>
+    </h2>
+    <div class="bg-white border border-black "><ul class="px-0.5 py-1"><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin.html">Administration</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin-stories-add.html">NEW Story</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin-polls.html">Change Survey</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin-content.html">Content</a></li><li class="leading-4 flex gap-1.5"><span class="mt-[7px] size-[3px] bg-black shrink-0"></span><a href="admin--logout.html">Logout</a></li></ul></div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Who's Online</span>
+    </h2>
+    <div class="bg-white border border-black text-center p-1">There are currently, 1 guest(s) and 1 member(s) that are online.<br><br>You are logged as <b>dinoportmeister</b>.<br>You have <a href="private-messages.html"><b>2</b></a> private message(s).</div>
+</section>
+<section>
+    <h2 class="relative h-5 mb-[3px] rounded-r-full overflow-hidden bg-nuke text-white font-bold leading-5 pl-[19px]">
+      <!-- pixel-exact copy of table-title.gif -->
+      <span class="absolute inset-0 border border-r-0 border-deep"></span>
+      <svg viewBox="0 0 26 20" class="absolute right-0 top-0 h-5 w-[26px] fill-deep" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h17v1h-17zM13 1h8v1h-8zM13 2h9v1h-9zM13 3h10v1h-10zM10 4h3v1h-3zM16 4h8v1h-8zM10 5h3v1h-3zM16 5h9v1h-9zM10 6h3v1h-3zM16 6h9v1h-9zM13 7h12v1h-12zM13 8h13v1h-13zM13 9h13v1h-13zM7 10h3v1h-3zM19 10h7v1h-7zM7 11h3v1h-3zM19 11h7v1h-7zM7 12h3v1h-3zM19 12h7v1h-7zM10 13h3v1h-3zM16 13h9v1h-9zM10 14h3v1h-3zM16 14h9v1h-9zM10 15h3v1h-3zM16 15h8v1h-8zM7 16h3v1h-3zM13 16h11v1h-11zM7 17h3v1h-3zM13 17h10v1h-10zM7 18h3v1h-3zM13 18h8v1h-8zM0 19h19v1h-19z"/></svg>
+      <svg viewBox="0 0 6 20" class="absolute left-1 top-0 h-5 w-1.5 fill-white" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 6h3v1h-3zM0 7h3v1h-3zM0 8h3v1h-3zM3 9h3v1h-3zM3 10h3v1h-3zM3 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3z"/></svg>
+      <span class="relative">Languages</span>
+    </h2>
+    <div class="bg-white border border-black text-center p-1"><label>Select Interface Language:<br><select class="field my-2 w-24"><option>English</option><option>French</option><option>German</option><option>Turkish</option></select></label></div>
+</section>
+</aside>
+<main class="order-1 sm:order-2 grow min-w-0 flex flex-col gap-[13px]">
+<section class="table-box text-center">
+<h1 class="title"><a href="admin.html" class="no-underline">Administration Menu</a></h1>
+<ul class="grid grid-cols-3 sm:grid-cols-6 gap-x-1 gap-y-5 mt-6 mb-3 items-end">
+<li><a href="admin-stories-add.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/stories.gif" alt="" title="Add Story"><b>Add Story</b></a></li>
+<li><a href="admin-backup.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/backup.gif" alt="" title="Backup DB"><b>Backup DB</b></a></li>
+<li><a href="admin-banners.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/banners.gif" alt="" title="Banners"><b>Banners</b></a></li>
+<li><a href="admin-blocks.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/blocks.gif" alt="" title="Blocks"><b>Blocks</b></a></li>
+<li><a href="admin-content.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/content.gif" alt="" title="Content"><b>Content</b></a></li>
+<li><a href="admin-download.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/downloads.gif" alt="" title="Downloads"><b>Downloads</b></a></li>
+<li><a href="admin-authors.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/authors.gif" alt="" title="Edit Admins"><b>Edit Admins</b></a></li>
+<li><a href="admin-users.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/users.gif" alt="" title="Edit Users"><b>Edit Users</b></a></li>
+<li><a href="admin-encyclopedia.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/encyclopedia.gif" alt="" title="Encyclopedia"><b>Encyclopedia</b></a></li>
+<li><a href="admin-ephemerids.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/ephemerids.gif" alt="" title="Ephemerids"><b>Ephemerids</b></a></li>
+<li><a href="admin-adminfaq.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/faq.gif" alt="" title="FAQ"><b>FAQ</b></a></li>
+<li><a href="admin-forums.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/forums.gif" alt="" title="Forums"><b>Forums</b></a></li>
+<li><a href="admin-referers.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/referers.gif" alt="" title="HTTP Referers"><b>HTTP Referers</b></a></li>
+<li><a href="admin-messages.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/messages.gif" alt="" title="Messages"><b>Messages</b></a></li>
+<li><a href="admin-modules.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/modules.gif" alt="" title="Modules"><b>Modules</b></a></li>
+<li><a href="admin-newsletter.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/newsletter.gif" alt="" title="Newsletter"><b>Newsletter</b></a></li>
+<li><a href="admin-optimize.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/optimize.gif" alt="" title="Optimize DB"><b>Optimize DB</b></a></li>
+<li><a href="admin-reviews.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/reviews.gif" alt="" title="Reviews"><b>Reviews</b></a></li>
+<li><a href="admin-sections.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/sections.gif" alt="" title="Sections"><b>Sections</b></a></li>
+<li><a href="admin-settings.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/preferences.gif" alt="" title="Preferences"><b>Preferences</b></a></li>
+<li><a href="admin-splatt-forums.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/splattforum.gif" alt="" title="Splatt Forum"><b>Splatt Forum</b></a></li>
+<li><a href="admin-stories-submissions.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/submissions.gif" alt="" title="Submissions"><b>Submissions</b></a></li>
+<li><a href="admin-polls.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/surveys.gif" alt="" title="Surveys/Polls"><b>Surveys/Polls</b></a></li>
+<li><a href="admin-topics.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/topics.gif" alt="" title="Topics"><b>Topics</b></a></li>
+<li><a href="admin-links.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/weblinks.gif" alt="" title="Web Links"><b>Web Links</b></a></li>
+<li><a href="admin--logout.html" class="flex flex-col items-center gap-0.5"><img src="images/admin/logout.gif" alt="" title="Logout / Exit"><b>Logout / Exit</b></a></li>
+</ul>
+</section>
+<section class="table-box text-center">
+<p><b>PHP-Nuke Powered Site: Default Homepage Module</b></p>
+<p class="mt-3">Module Loaded in the Homepage: <b>News</b><br>[ <a href="admin-modules.html">Change</a>&nbsp;]</p>
+</section>
+<section class="table-box text-center">
+<h2 class="option">Who's Online</h2>
+<p class="my-3">There are currently, 12 guest(s) and 3 member(s) that are online.</p>
+<p>New Today: <b>2</b> - New Yesterday: <b>5</b></p>
+</section>
+<section class="table-box">
+<h2 class="text-center font-bold mb-3">Programmed Articles</h2>
+<div class="overflow-x-auto"><table class="grid-table w-full">
+<tr><td class="whitespace-nowrap">(<a href="admin-stories-auto-edit.html">Edit</a>-<a href="admin.html">Delete</a>)</td><td class="w-full">Season greetings to all members</td><td class="text-center">All</td><td class="whitespace-nowrap">2003-12-24@09:00:00</td></tr>
+<tr><td class="whitespace-nowrap">(<a href="admin-stories-auto-edit.html">Edit</a>-<a href="admin.html">Delete</a>)</td><td class="w-full">Happy New Year!</td><td class="text-center">English</td><td class="whitespace-nowrap">2004-01-01@00:00:00</td></tr>
+<tr><td class="whitespace-nowrap">(<a href="admin-stories-auto-edit.html">Edit</a>-<a href="admin.html">Delete</a>)</td><td class="w-full">Monthly newsletter is coming</td><td class="text-center">French</td><td class="whitespace-nowrap">2004-01-05@12:30:00</td></tr>
+</table></div>
+</section>
+<section class="table-box">
+<h2 class="text-center font-bold mb-3">Last 20 Articles</h2>
+<div class="overflow-x-auto"><table class="grid-table w-full">
+<tr><td class="text-right"><b>8</b></td><td class="w-full"><a href="news-article.html">Our new download area is open</a></td><td class="text-center">English</td><td class="text-right"><span class="whitespace-nowrap">PHP-Nuke</span></td><td class="text-right whitespace-nowrap">(<a href="admin-stories-edit.html">Edit</a>-<a href="admin-stories-delete.html">Delete</a>)</td></tr>
+<tr><td class="text-right"><b>7</b></td><td class="w-full"><a href="news-article.html">Server maintenance this weekend</a></td><td class="text-center">All</td><td class="text-right"><span class="whitespace-nowrap">PHP-Nuke</span></td><td class="text-right whitespace-nowrap">(<a href="admin-stories-edit.html">Edit</a>-<a href="admin-stories-delete.html">Delete</a>)</td></tr>
+<tr><td class="text-right"><b>6</b></td><td class="w-full"><a href="news-article.html">Linux kernel 2.6 released</a></td><td class="text-center">English</td><td class="text-right"><span class="whitespace-nowrap">Linux</span></td><td class="text-right whitespace-nowrap">(<a href="admin-stories-edit.html">Edit</a>-<a href="admin-stories-delete.html">Delete</a>)</td></tr>
+<tr><td class="text-right"><b>5</b></td><td class="w-full"><a href="news-article.html">How to translate your blocks</a></td><td class="text-center">French</td><td class="text-right"><span class="whitespace-nowrap">PHP-Nuke</span></td><td class="text-right whitespace-nowrap">(<a href="admin-stories-edit.html">Edit</a>-<a href="admin-stories-delete.html">Delete</a>)</td></tr>
+<tr><td class="text-right"><b>4</b></td><td class="w-full"><a href="news-article.html">DeepBlue theme tips</a></td><td class="text-center">All</td><td class="text-right"><span class="whitespace-nowrap">PHP-Nuke</span></td><td class="text-right whitespace-nowrap">(<a href="admin-stories-edit.html">Edit</a>-<a href="admin-stories-delete.html">Delete</a>)</td></tr>
+<tr><td class="text-right"><b>3</b></td><td class="w-full"><a href="news-article.html">A short guide to web security</a></td><td class="text-center">English</td><td class="text-right"><span class="whitespace-nowrap">Linux</span></td><td class="text-right whitespace-nowrap">(<a href="admin-stories-edit.html">Edit</a>-<a href="admin-stories-delete.html">Delete</a>)</td></tr>
+<tr><td class="text-right"><b>2</b></td><td class="w-full"><a href="news-article.html">Community meeting notes</a></td><td class="text-center">All</td><td class="text-right"><span class="whitespace-nowrap">PHP-Nuke</span></td><td class="text-right whitespace-nowrap">(<a href="admin-stories-edit.html">Edit</a>-<a href="admin-stories-delete.html">Delete</a>)</td></tr>
+<tr><td class="text-right"><b>1</b></td><td class="w-full"><a href="news-article.html">Welcome to our new site</a></td><td class="text-center">All</td><td class="text-right"><span class="whitespace-nowrap">PHP-Nuke</span></td><td class="text-right whitespace-nowrap">(<a href="admin-stories-edit.html">Edit</a>-<a href="admin-stories-delete.html">Delete</a>)</td></tr>
+</table></div>
+<form action="admin-stories-edit.html">
+<p class="mt-3 flex flex-wrap justify-center items-center gap-1"><label for="sid">Story ID:</label> <input type="text" name="sid" id="sid" class="field w-[70px] max-w-full"> <select class="field" aria-label="Function" onchange="this.form.querySelector('button').dataset.to=this.value"><option value="admin-stories-edit.html">Edit</option><option value="admin-stories-delete.html">Delete</option></select> <button class="btn">Go!</button></p>
+</form>
+</section>
+<section class="table-box">
+<p class="text-center"><b>Current Poll:</b> What do you think about this site? [ <a href="admin-polls-edit.html">Edit</a> | <a href="admin-polls.html">Add</a>&nbsp;]</p>
+</section>
+</main>
+
+  </div>
+</div>
+<footer class="px-6 py-[13px] text-center text-[8px] leading-[11px] text-[#ccc]">
+  All logos and trademarks in this site are property of their respective owner. The comments are property of their posters.<br>
+  Web site engine's code is Copyright &copy; 2002 by <a href="index.html">PHP-Nuke</a>. All Rights Reserved. PHP-Nuke is Free Software released under the <a href="https://www.gnu.org">GNU/GPL license</a>.<br>
+  Page Generation: 0.05 Seconds
+</footer>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE modules SET title = ?, audience = ?, in_menu = ?, group_id = (SELECT id FROM groups WHERE id = ?) WHERE name = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "7ad35678f864afb75fe4a8eb358d77b931f2eff85858db750697db9d3ec01cae"
+}

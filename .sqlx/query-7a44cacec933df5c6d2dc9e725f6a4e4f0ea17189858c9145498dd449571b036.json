@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE blocks SET weight = ? WHERE position = ? AND weight = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "7a44cacec933df5c6d2dc9e725f6a4e4f0ea17189858c9145498dd449571b036"
+}

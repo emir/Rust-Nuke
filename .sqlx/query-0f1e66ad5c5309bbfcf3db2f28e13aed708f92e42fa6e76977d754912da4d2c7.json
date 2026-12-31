@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM headlines WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "0f1e66ad5c5309bbfcf3db2f28e13aed708f92e42fa6e76977d754912da4d2c7"
+}

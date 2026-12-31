@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - BBCode reference</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>BBCode reference:</span><b class="bg-white text-black px-1">popup</b></nav>
+<div class="p-2 text-[13px] leading-[17px]">
+<h1 class="text-center my-3 whitespace-pre-wrap">W H A T      I S      B B C O D E ?</h1>
+<p>BBCode is a set of tags you can use in your messages to format text, much like HTML.</p>
+<p class="my-3"><b>Current BBCodes:</b></p>
+<table class="w-[95%] border-separate border-spacing-px bg-white">
+<tr class="bg-line"><td class="p-1">URL Hyperlinking</td></tr>
+<tr class="bg-white"><td class="p-1">If you type a web address in your message, it becomes a link, for example:<ul class="list-disc pl-10 text-[silver]"><li>http://www.yourURL.com</li><li>www.yourURL.com</li></ul>Just encase the link as shown in the following example (BBCode is in <span class="text-[red]">red</span>).<p class="text-center my-3"><span class="text-[red]">[url]</span>www.totalgeek.org<span class="text-[red]">[/url]</span></p>You can also have the link show a different text:<p class="text-center mt-3"><span class="text-[red]">[url=http://www.totalgeek.org]</span>totalgeek.org<span class="text-[red]">[/url]</span></p></td></tr>
+<tr class="bg-line"><td class="p-1">Email Links</td></tr>
+<tr class="bg-white"><td class="p-1">To add a hyperlinked email address within your message, just encase the email address as shown in the following example (BBCode is in <span class="text-[red]">red</span>).<p class="text-center my-3"><span class="text-[red]">[email]</span>james@totalgeek.org<span class="text-[red]">[/email]</span></p></td></tr>
+<tr class="bg-line"><td class="p-1">Bold and Italics</td></tr>
+<tr class="bg-white"><td class="p-1">You can make text bold or italic as shown:<p class="text-center my-3">Hello, <span class="text-[red]">[b]</span><b>James</b><span class="text-[red]">[/b]</span><br>Hello, <span class="text-[red]">[i]</span><i>Mary</i><span class="text-[red]">[/i]</span></p></td></tr>
+<tr class="bg-line"><td class="p-1">Bullets/Lists</td></tr>
+<tr class="bg-white"><td class="p-1">You can make bulleted or ordered lists:<p class="my-2"><span class="text-[red]">[list]</span><br><span class="text-[red]">[*]</span> This is the first bulleted item.<br><span class="text-[red]">[*]</span> This is the second bulleted item.<br><span class="text-[red]">[/list]</span></p>This produces:<ul class="list-disc pl-10"><li>This is the first bulleted item.</li><li>This is the second bulleted item.</li></ul>Note that you must include a closing [/list] when you end each list.<p class="my-2"><span class="text-[red]">[list=A]</span><br><span class="text-[red]">[*]</span> This is the first bulleted item.<br><span class="text-[red]">[*]</span> This is the second bulleted item.<br><span class="text-[red]">[/list]</span></p>This produces:<ol class="list-[upper-alpha] pl-10"><li>This is the first bulleted item.</li><li>This is the second bulleted item.</li></ol></td></tr>
+<tr class="bg-line"><td class="p-1">Adding Images</td></tr>
+<tr class="bg-white"><td class="p-1">To add a graphic within your message, just encase the URL of the graphic image as shown in the following example (BBCode is in <span class="text-[red]">red</span>).<p class="text-center my-3"><span class="text-[red]">[img]</span>http://www.totalgeek.org/images/tline.gif<span class="text-[red]">[/img]</span></p>In the example above, the BBCode automatically makes the graphic visible in your message.  Note: the "http://" part of the URL is REQUIRED for the <span class="text-[red]">[img]</span> code.</td></tr>
+<tr class="bg-line"><td class="p-1">Quoting Other Messages</td></tr>
+<tr class="bg-white"><td class="p-1">To reference something specific that someone has posted, just cut and paste the applicable verbiage and enclose it as shown below (BBCode is in <span class="text-[red]">red</span>).<p class="text-center my-3"><span class="text-[red]">[QUOTE]</span>Ask not what your country can do for you....<br>ask what you can do for your country.<span class="text-[red]">[/QUOTE]</span></p>In the example above, the BBCode automatically blockquotes the text you reference.</td></tr>
+<tr class="bg-line"><td class="p-1">Code Tag</td></tr>
+<tr class="bg-white"><td class="p-1">You can also post code:<p class="my-3 font-mono"><span class="text-[red]">[CODE]</span>#!/usr/bin/perl<br><br>print "Content-type: text/html\n\n";<br>print "Hello World!";<span class="text-[red]">[/CODE]</span></p>In the example above, the BBCode automatically blockquotes the text you reference and preserves the formatting of the coded text.</td></tr>
+</table>
+<p class="mt-6 text-[#9cbee6]">Of Note</p>
+<p>You must not use both HTML and BBCode to do the same function.  Also note that the BBCode is not case-sensitive (thus, you could use <span class="text-[red]">[URL]</span> or <span class="text-[red]">[url]</span>).</p>
+<p class="my-3 text-[#9cbee6]">Incorrect BBCode Usage:</p>
+<p><span class="text-[red]">[url]</span> www.totalgeek.org <span class="text-[red]">[/url]</span> - don't put spaces between the bracketed code and the text you are applying the code to.</p>
+<p class="my-3"><span class="text-[red]">[email]</span>james@totalgeek.org<span class="text-[red]">[email]</span> - the end brackets must include a forward slash (<span class="text-[red]">[/email]</span>)</p>
+<p class="text-center">Splatt Forum &copy; By: <a href="https://www.splatt.it" target="_blank">Splatt.it</a><br>Version: 4.0</p>
+</div>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

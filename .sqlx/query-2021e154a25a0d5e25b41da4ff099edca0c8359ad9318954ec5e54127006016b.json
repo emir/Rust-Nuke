@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE blocks SET title = ?, content = ?, url = ?, file = ?, position = ?, weight = ?, active = ?, audience = ?,\n         subscribers = ?, refresh = ?, expires_at = ?, expire_delete = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 13
+    },
+    "nullable": []
+  },
+  "hash": "2021e154a25a0d5e25b41da4ff099edca0c8359ad9318954ec5e54127006016b"
+}

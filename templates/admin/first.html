@@ -1,0 +1,16 @@
+{% import "macros.html" as m %}<section class="table-box">
+<h1 class="title text-center">{{ site }}: {{ "Administration"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center mb-6"><b>{{ "There are no Administrators Accounts yet, proceed to create the Super User:"|t }}</b></p>
+{% if let Some(e) = error %}<p class="text-center mb-3"><b>{{ e }}</b></p>
+{% endif %}<form method="post" action="/admin/first">
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="name"><b>{{ "Nickname:"|t }}</b></label><div>{% call m::text("name", form[0], "w-[210px]", "25") %}{% endcall %}</div>
+<label for="url"><b>{{ "HomePage:"|t }}</b></label><div>{% call m::text("url", form[1], "w-[210px]", "255") %}{% endcall %}</div>
+<label for="email"><b>{{ "Email:"|t }}</b></label><div>{% call m::text("email", form[2], "w-[210px]", "255") %}{% endcall %}</div>
+<label for="pwd"><b>{{ "Password:"|t }}</b></label><div>{% call m::password("pwd") %}{% endcall %}</div>
+</div>
+<p class="my-2"><button class="btn">{{ "Submit"|t }}</button></p>
+</form>
+</section>

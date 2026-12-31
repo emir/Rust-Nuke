@@ -1,0 +1,28 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT COUNT(CASE WHEN created_at >= ? THEN 1 END) AS \"today!: i64\",\n                  COUNT(CASE WHEN created_at < ? THEN 1 END) AS \"yesterday!: i64\" FROM users WHERE created_at >= ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "today!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "yesterday!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "00d7902d19f9404346578ccf829098c0a309c771412cf4acce943ed046e5e677"
+}

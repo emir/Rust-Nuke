@@ -1,0 +1,24 @@
+{% import "macros.html" as m %}{% macro icons(title, rows, graphic) %}
+<section class="table-box">
+<div class="text-center">
+<a href="/admin"><span class="title">{{ title|t }}</span></a><br><br><div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5 w-full">
+{% for row in rows %}<tr>
+{% for i in row %}<td class="px-1 text-center align-top w-[16%]"><a href="/admin/{{ i.path }}">{% if graphic %}<img src="/static/images/admin/{{ i.icon }}.gif" alt="{{ i.label|t }}" title="{{ i.label|t }}" class="inline align-middle"></a><br><b>{{ i.label|t }}</b>{% else %}<b>{{ i.label|t }}</b></a>{% endif %}</td>{% endfor %}</tr>
+{% endfor %}</table>
+</div>
+</div>
+</section>
+{% endmacro icons %}
+{% if is_super %}{% call icons("Administration Menu", panels, graphic) %}{% endcall %}{% endif %}
+{% call icons("Modules Administration", modules, graphic) %}{% endcall %}
+<section class="table-box">
+<div class="text-center">
+<b>{{ site }}: {{ "Default Homepage Module"|t }}</b><br><br>{{ "Module Loaded in the Homepage:"|t }} <b>{{ home }}</b>{% if is_super %}<br>[ <a href="/admin/modules">{{ "Change"|t }}</a> ]{% endif %}</div>
+</section>
+<section class="table-box">
+<div class="text-center">
+<div class="text-center">
+<span class="option">{{ "Who's Online"|t }}</span><br><br>{{ "There are currently,"|t }} {{ online.guests }} {{ "guest(s) and"|t }} {{ online.members }} {{ "member(s) that are online."|t }}<br><br>{{ "New Today:"|t }} <b>{{ today }}</b> - {{ "New Yesterday:"|t }} <b>{{ yesterday }}</b></div>
+</div>
+</section>

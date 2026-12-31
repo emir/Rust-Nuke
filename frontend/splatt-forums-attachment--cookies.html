@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Attachments</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Attachments:</span><a href="splatt-forums-attachment.html" class="px-1">empty</a> <a href="splatt-forums-attachment--bad-type.html" class="px-1">error: file type</a> <b class="bg-white text-black px-1">error: cookies disabled</b> <a href="splatt-forums-attachment--files.html" class="px-1">files attached</a> <a href="splatt-forums-attachment--too-large.html" class="px-1">error: too large</a></nav>
+<div class="text-center p-4"><h3 class="font-bold text-[13px]">To use this feature you need to enable cookies in your Browser<br><button type="button" class="underline cursor-pointer" onclick="window.close()">Close</button></h3></div>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

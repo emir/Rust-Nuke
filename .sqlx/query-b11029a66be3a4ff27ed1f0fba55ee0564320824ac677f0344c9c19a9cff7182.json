@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO messages (title, content, created_at, lifetime, active, audience) VALUES (?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "b11029a66be3a4ff27ed1f0fba55ee0564320824ac677f0344c9c19a9cff7182"
+}

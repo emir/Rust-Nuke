@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE messages SET title = ?, content = ?, lifetime = ?, active = ?, audience = ?,\n         created_at = CASE WHEN ? THEN ? ELSE created_at END WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "bacdedc5b9e36ff005eb971c29965256bf1eddd4235bd6e87694f84f93aefbcd"
+}

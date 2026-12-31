@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO online (visitor, user_id, last_seen) VALUES (?, ?, ?)\n         ON CONFLICT (visitor) DO UPDATE SET last_seen = excluded.last_seen WHERE last_seen < ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "cc2b1452531eec3d1d95384a14ebb90023cda435f9d627e4724b3498ac4815c4"
+}

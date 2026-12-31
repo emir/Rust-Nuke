@@ -1,0 +1,44 @@
+{% import "macros.html" as m %}{% call m::head("Blocks Administration") %}{% endcall %}
+<section class="table-box">
+<div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+<tr>
+<td class="px-1 bar2 text-center"><b>{{ "Title"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Position"|t }}</b></td><td class="px-1 bar2 text-center" colspan=2><b>{{ "Weight"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Type"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Status"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Visible to"|t }}</b></td><td class="px-1 bar2 text-center"><b>{{ "Functions"|t }}</b></td></tr>
+{% for r in rows %}<tr>
+<td class="px-1 text-center">{{ r.b.title }}</td><td class="px-1 text-center">{% if r.b.position == "left" %}<img src="/static/images/center_r.gif" alt="{{ "Left Block"|t }}" title="{{ "Left Block"|t }}" class="inline align-middle mx-1"> {{ "Left"|t }}{% else if r.b.position == "right" %}{{ "Right"|t }} <img src="/static/images/center_l.gif" alt="{{ "Right Block"|t }}" title="{{ "Right Block"|t }}" class="inline align-middle mx-1">{% else if r.b.position == "up" %}<img src="/static/images/center_l.gif" alt="{{ "Center Block"|t }}" title="{{ "Center Block"|t }}" class="inline align-middle mx-1"> {{ "Center Up"|t }} <img src="/static/images/center_r.gif" alt="{{ "Center Block"|t }}" title="{{ "Center Block"|t }}" class="inline align-middle mx-1">{% else %}<img src="/static/images/center_l.gif" alt="{{ "Center Block"|t }}" title="{{ "Center Block"|t }}" class="inline align-middle mx-1"> {{ "Center Down"|t }} <img src="/static/images/center_r.gif" alt="{{ "Center Block"|t }}" title="{{ "Center Block"|t }}" class="inline align-middle mx-1">{% endif %}</td><td class="px-1 text-center">&nbsp;{{ r.b.weight }}&nbsp;</td><td class="px-1 text-center">{% if !r.first %}<form method="post" action="/admin/blocks/{{ r.b.id }}/move" class="inline"><input type="hidden" name="to" value="up"><button class="icon"><img src="/static/images/up.gif" alt="{{ "Block UP"|t }}" title="{{ "Block UP"|t }}" class="inline align-middle mx-1"></button></form>{% endif %}{% if !r.last %}<form method="post" action="/admin/blocks/{{ r.b.id }}/move" class="inline"><input type="hidden" name="to" value="down"><button class="icon"><img src="/static/images/down.gif" alt="{{ "Block DOWN"|t }}" title="{{ "Block DOWN"|t }}" class="inline align-middle mx-1"></button></form>{% endif %}</td><td class="px-1 text-center">{{ r.kind()|upper }}</td><td class="px-1 text-center">{% if r.b.active %}<img src="/static/images/active.gif" alt="{{ "Active"|t }}" title="{{ "Active"|t }}" class="inline align-middle">{% else %}<img src="/static/images/inactive.gif" alt="{{ "Inactive"|t }}" title="{{ "Inactive"|t }}" class="inline align-middle">{% endif %}</td><td class="px-1 text-center">{{ r.view()|t }}</td><td class="px-1 text-center">&nbsp;<a href="/admin/blocks/{{ r.b.id }}"><img src="/static/images/edit.gif" alt="{{ "Edit"|t }}" title="{{ "Edit"|t }}" class="inline align-middle"></a> {% if r.b.active %}<form method="post" action="/admin/blocks/{{ r.b.id }}/status" class="inline"><input type="hidden" name="active" value="0"><button class="icon"><img src="/static/images/inactive.gif" alt="{{ "Deactivate"|t }}" title="{{ "Deactivate"|t }}" class="inline align-middle"></button></form>{% else %}<a href="/admin/blocks/{{ r.b.id }}/status"><img src="/static/images/active.gif" alt="{{ "Activate"|t }}" title="{{ "Activate"|t }}" class="inline align-middle"></a>{% endif %} {% if r.b.kind == "system" %}<img src="/static/images/delete_x.gif" alt="{{ "Delete"|t }}" title="{{ "Delete"|t }}" class="inline align-middle">{% else %}<a href="/admin/blocks/{{ r.b.id }}/delete"><img src="/static/images/delete.gif" alt="{{ "Delete"|t }}" title="{{ "Delete"|t }}" class="inline align-middle"></a>{% endif %} <a href="/admin/blocks/{{ r.b.id }}/show"><img src="/static/images/view.gif" alt="{{ "Show"|t }}" title="{{ "Show"|t }}" class="inline align-middle"></a>&nbsp;</td></tr>
+{% endfor %}</table>
+</div>
+<br><br><form method="post" action="/admin/blocks/fix" class="text-center">[ <button class="link">{{ "Fix Block's Weight Conflicts"|t }}</button> ]</form>
+</section>
+<section class="table-box">
+<div class="text-center">
+<span class="option"><b>{{ "Add a New Block"|t }}</b></span></div>
+<br><br><form method="post" action="/admin/blocks">
+<div class="overflow-x-auto">
+<table class="text-left border-separate border-spacing-0.5 w-full">
+<tr>
+<td class="px-1">{{ "Title:"|t }}</td><td class="px-1">{% call m::text("title", "", "w-[210px]", "60") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1">{{ "RSS/RDF file URL:"|t }}</td><td class="px-1">{% call m::text("url", "", "w-[210px]", "200") %}{% endcall %}&nbsp;&nbsp;{% call m::select("headline", headlines, 0) %}{% endcall %}&nbsp;[ <a href="/admin/headlines">{{ "Setup"|t }}</a> ]<br><span class="tiny">{{ "(Select Custom and write the URL or just select a Site from the list to grab news headlines)"|t }}</span></td></tr>
+<tr>
+<td class="px-1">{{ "Filename:"|t }}</td><td class="px-1">{% call m::select("blockfile", files, "") %}{% endcall %}&nbsp;&nbsp;<span class="tiny">{{ "(Select a custom Block to be included. All other fields will be ignored)"|t }}</span></td></tr>
+<tr>
+<td class="px-1">{{ "Content:"|t }}</td><td class="px-1"><textarea name="content" class="field h-[210px] w-[490px] max-w-full" aria-label="{{ "Content"|t }}"></textarea><br><span class="tiny">{{ "If you fill the URL the content you write will not be displayed!"|t }}</span></td></tr>
+<tr>
+<td class="px-1">{{ "Position:"|t }}</td><td class="px-1">{% call m::select("bposition", POSITIONS, "left") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1">{{ "Activate?"|t }}</td><td class="px-1">{% call m::yesno("active", true, "Activate") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1">{{ "Expiration:"|t }}</td><td class="px-1"><input type="text" name="expire" class="field w-[28px] max-w-full" maxlength="3" value="0" aria-label="{{ "Expiration"|t }}"> {{ "days"|t }}</td></tr>
+<tr>
+<td class="px-1">{{ "After Expiration:"|t }}</td><td class="px-1">{% call m::select("action", EXPIRE, "0") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1">{{ "Refresh Time:"|t }}</td><td class="px-1">{% call m::select("refresh", REFRESH, 3600) %}{% endcall %}&nbsp;<span class="tiny">{{ "(Only for Headlines)"|t }}</span></td></tr>
+<tr>
+<td class="px-1">{{ "Who can View This?"|t }}</td><td class="px-1">{% call m::select("view", VIEWS, "all") %}{% endcall %}</td></tr>
+<tr>
+<td class="px-1 whitespace-nowrap">{{ "Visible to Subscribers?"|t }}</td><td class="px-1">{% call m::yesno("subscription", true, "Visible to Subscribers") %}{% endcall %}</td></tr>
+</table>
+</div>
+<br><br><button class="btn">{{ "Create Block"|t }}</button></form>
+</section>

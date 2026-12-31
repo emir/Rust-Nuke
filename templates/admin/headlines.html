@@ -1,0 +1,17 @@
+{% import "macros.html" as m %}{% call m::head("Headlines Administration") %}{% endcall %}
+<section class="table-box">
+<div class="overflow-x-auto"><table class="grid-table w-full">
+<tr><th class="bar2">{{ "Site Name"|t }}</th><th class="bar2">{{ "URL"|t }}</th><th class="bar2">{{ "Functions"|t }}</th></tr>
+{% for h in list %}<tr><td class="text-center">{{ h.name }}</td><td class="text-center"><a href="{{ h.url }}">{{ h.url }}</a></td><td class="text-center"><span class="whitespace-nowrap">[ <a href="/admin/headlines/{{ h.id }}">{{ "Edit"|t }}</a> | <a href="/admin/headlines/{{ h.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</span></td></tr>
+{% endfor %}</table></div>
+</section>
+<section class="table-box">
+<h2 class="option mb-6">{{ "Add Headline"|t }}</h2>
+<form method="post" action="/admin/headlines">
+<div class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-2 gap-y-1 items-center">
+<label for="name">{{ "Site Name:"|t }}</label><div>{% call m::text("name", "", "w-[217px]", "30") %}{% endcall %}</div>
+<label for="url">{{ "RSS/RDF file URL:"|t }}</label><div>{% call m::text("url", "", "w-[350px]", "200") %}{% endcall %}</div>
+</div>
+<p class="mt-2"><button class="btn">{{ "Add"|t }}</button></p>
+</form>
+</section>

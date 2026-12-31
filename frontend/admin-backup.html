@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP-Nuke Powered Site - Backup DB</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<nav aria-label="Page states (not part of the theme)" class="bg-black text-[#ccc] text-[10px] leading-4 px-3 py-1 flex flex-wrap gap-x-2 items-center"><a href="all-pages.html" class="font-bold">All pages</a><span>Backup DB:</span><b class="bg-white text-black px-1">downloaded SQL file</b> <a href="admin-backup--no-tables.html" class="px-1">no tables</a></nav>
+<pre class="p-2 font-mono text-[12px] leading-4 whitespace-pre-wrap [overflow-wrap:anywhere]"># ========================================================
+#
+# Database : nuke
+# On Dec 01, 2003 at 10:15 by God !
+#
+# ========================================================
+
+
+# --------------------------------------------------------
+#
+# Table structure for table 'nuke_headlines'
+#
+
+CREATE TABLE nuke_headlines (
+   hid int(11) NOT NULL auto_increment,
+   sitename varchar(30) NOT NULL,
+   headlinesurl varchar(200) NOT NULL,
+   PRIMARY KEY (hid)
+);
+
+#
+# Dumping data for table 'nuke_headlines'
+#
+
+INSERT INTO nuke_headlines VALUES ('1', 'PHP.net', 'http://www.php.net/news.rss');
+INSERT INTO nuke_headlines VALUES ('2', 'LinuxJournal', 'http://www.linuxjournal.com/news.rss');
+
+# --------------------------------------------------------
+#
+# Table structure for table 'nuke_referer'
+#
+...</pre>
+<script>addEventListener('submit',e=>{e.preventDefault();location.href=(e.submitter&&e.submitter.dataset.to)||e.target.getAttribute('action')||location.href})</script>
+</body></html>

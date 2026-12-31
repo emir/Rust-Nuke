@@ -1,0 +1,5 @@
+{% import "macros.html" as m %}{% call m::head("Messages Administration") %}{% endcall %}
+<section class="table-box text-center">
+<p>{{ "Are you sure you want to remove this message ?"|t }}</p>
+{% call m::confirm("/admin/messages") %}{% endcall %}
+</section>

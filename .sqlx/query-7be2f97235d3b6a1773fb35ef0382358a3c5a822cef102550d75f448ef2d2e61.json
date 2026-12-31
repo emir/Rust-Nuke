@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM online WHERE last_seen < ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "7be2f97235d3b6a1773fb35ef0382358a3c5a822cef102550d75f448ef2d2e61"
+}

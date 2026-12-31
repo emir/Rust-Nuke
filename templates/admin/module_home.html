@@ -1,0 +1,6 @@
+{% import "macros.html" as m %}{% call m::head("Home Configuration") %}{% endcall %}
+<section class="table-box text-center">
+<p><b>{{ "Default Homepage Module"|t }}</b></p>
+<p class="my-3">{{ "Are you sure you want to change your Homepage from"|t }} <b>{{ old }}</b> {{ "To"|t }} <b>{{ new }}</b>?</p>
+{% call m::confirm("/admin/modules") %}{% endcall %}
+</section>
