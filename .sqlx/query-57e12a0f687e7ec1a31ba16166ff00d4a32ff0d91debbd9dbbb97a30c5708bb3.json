@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT COUNT(DISTINCT user_id) FROM journal_entries WHERE public",
+  "describe": {
+    "columns": [
+      {
+        "name": "COUNT(DISTINCT user_id)",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "57e12a0f687e7ec1a31ba16166ff00d4a32ff0d91debbd9dbbb97a30c5708bb3"
+}

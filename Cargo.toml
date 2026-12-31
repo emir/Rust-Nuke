@@ -11,10 +11,10 @@ ammonia = "4"
 argon2 = "0.6"
 askama = "0.16"
 axum = { version = "0.8", features = ["multipart"] }
-chrono = "0.4"
 feed-rs = "3"
 getrandom = "0.3"
 imagesize = "0.14"
+jiff = "1"
 lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls", "aws-lc-rs", "rustls-platform-verifier"] }
 regex = "1"
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }

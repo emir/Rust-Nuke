@@ -1,6 +1,6 @@
 //! What people write, and how dates are shown.
 use crate::{i18n::t, settings::Settings};
-use chrono::{DateTime, Utc};
+use jiff::{Timestamp, civil::{Date, DateTime}, tz::TimeZone};
 
 /// How the writer meant the text: HTML tags shown as they are, HTML only, or plain text with a few tags.
 pub const FORMATS: &[(&str, &str)] = &[("exttrans", "Extrans (html tags to text)"), ("html", "HTML Formated"), ("plaintext", "Plain Old Text")];
@@ -31,7 +31,12 @@ pub fn letters(first_row: usize) -> [Vec<char>; 2] {
 }
 /// A date as administrators type it.
 pub fn read_date(text: &str) -> Option<i64> {
-    Some(chrono::NaiveDate::parse_from_str(text.trim(), "%Y-%m-%d").ok()?.and_time(chrono::NaiveTime::MIN).and_utc().timestamp())
+    seconds(Date::strptime("%Y-%m-%d", text.trim()).ok()?.at(0, 0, 0, 0))
+}
+fn seconds(date: DateTime) -> Option<i64> { Some(TimeZone::UTC.to_timestamp(date).ok()?.as_second()) }
+/// The first second of a day, if there is such a day.
+pub fn midnight(year: i64, month: i64, day: i64) -> Option<i64> {
+    seconds(Date::new(year.try_into().ok()?, month.try_into().ok()?, day.try_into().ok()?).ok()?.at(0, 0, 0, 0))
 }
 
 /// The words PHP-Nuke masked.
@@ -60,17 +65,18 @@ pub fn censor(site: &Settings, text: &str) -> String {
     out
 }
 
-fn date(time: i64) -> DateTime<Utc> { DateTime::from_timestamp(time, 0).unwrap_or_default() }
-fn named(time: i64, name: &str) -> String { t(&date(time).format(name).to_string()) }
+/// Date and time in UTC.
+pub fn date(time: i64) -> DateTime { TimeZone::UTC.to_datetime(Timestamp::from_second(time).unwrap_or(Timestamp::UNIX_EPOCH)) }
+fn named(time: i64, name: &str) -> String { t(&date(time).strftime(name).to_string()) }
 
 /// "Thursday, May 22 @ 14:05:12 UTC"
 pub fn long_date(time: i64) -> String {
-    format!("{}, {} {}", named(time, "%A"), named(time, "%B"), date(time).format("%d @ %H:%M:%S UTC"))
+    format!("{}, {} {}", named(time, "%A"), named(time, "%B"), date(time).strftime("%d @ %H:%M:%S UTC"))
 }
 /// "Tuesday, March 04"
-pub fn day(time: i64) -> String { format!("{}, {} {}", named(time, "%A"), named(time, "%B"), date(time).format("%d")) }
+pub fn day(time: i64) -> String { format!("{}, {} {}", named(time, "%A"), named(time, "%B"), date(time).strftime("%d")) }
 /// "December 28, 2003"
-pub fn plain_date(time: i64) -> String { format!("{} {}", named(time, "%B"), date(time).format("%d, %Y")) }
+pub fn plain_date(time: i64) -> String { format!("{} {}", named(time, "%B"), date(time).strftime("%d, %Y")) }
 /// Makes every place where a word appears bold, but never inside a tag or a character like `&amp;`.
 pub fn highlight(html: &str, word: &str) -> String {
     let word = word.trim().replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
@@ -80,10 +86,10 @@ pub fn highlight(html: &str, word: &str) -> String {
 }
 /// For LIKE … ESCAPE '\\': contains this text.
 pub fn contains(text: &str) -> String { format!("%{}%", text.replace('\\', r"\\").replace('%', r"\%").replace('_', r"\_")) }
-/// Any other chrono format, for digits only.
-pub fn short_date(time: i64, format: &str) -> String { date(time).format(format).to_string() }
-pub fn month_name(month: u32) -> String {
-    chrono::NaiveDate::from_ymd_opt(2000, month, 1).map_or(String::new(), |d| t(&d.format("%B").to_string()))
+/// Any other format, for digits only.
+pub fn short_date(time: i64, format: &str) -> String { date(time).strftime(format).to_string() }
+pub fn month_name(month: i64) -> String {
+    midnight(2000, month, 1).map_or(String::new(), |d| named(d, "%B"))
 }
 
 /// The format of PHP's date(), which members can choose for the forums. `zone`: hours from GMT.
@@ -96,11 +102,11 @@ pub fn php_date(time: i64, format: &str, zone: i64) -> String {
             'd' => "%d", 'j' => "%-d", 'm' => "%m", 'n' => "%-m", 'Y' => "%Y", 'y' => "%y", 'H' => "%H", 'G' => "%-H", 'h' => "%I", 'g' => "%-I",
             'i' => "%M", 's' => "%S", 'a' => "%P", 'A' => "%p", 'z' => "%-j", 'w' => "%w",
             'D' => "%a", 'l' => "%A", 'M' => "%b", 'F' => "%B",
-            'S' => { out += match d.format("%-d").to_string().as_str() { "1" | "21" | "31" => "st", "2" | "22" => "nd", "3" | "23" => "rd", _ => "th" }; continue }
+            'S' => { out += match d.strftime("%-d").to_string().as_str() { "1" | "21" | "31" => "st", "2" | "22" => "nd", "3" | "23" => "rd", _ => "th" }; continue }
             '\\' => { out.extend(letters.next()); continue }
             _ => { out.push(c); continue }
         };
-        let text = d.format(code).to_string();
+        let text = d.strftime(code).to_string();
         out += &if matches!(c, 'D' | 'l' | 'M' | 'F') { t(&text) } else { text };
     }
     out

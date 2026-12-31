@@ -60,14 +60,33 @@ async fn results(ctx: Ctx, Query(q): Q) -> Result {
     let since = if mode == "new" { b.last_visit } else { period(&q).1 };
     let (forum, category) = (Some(number(&q, "forum")).filter(|f| *f > 0), Some(number(&q, "cat")).filter(|c| *c > 0));
     let (readable, unanswered) = (b.readable(), mode == "unanswered");
-    let mut hits = sqlx::query_as!(Hit,
-        r#"SELECT p.id, p.topic_id, t.forum_id, p.created_at, p.subject, t.title, COALESCE(u.username, p.name) AS "name!"
-           FROM forum_posts p JOIN forum_topics t ON t.id = p.topic_id JOIN forums f ON f.id = t.forum_id LEFT JOIN users u ON u.id = p.user_id
-           WHERE t.forum_id IN (SELECT value FROM json_each(?1)) AND p.created_at > ?2 AND (?3 IS NULL OR p.user_id = ?3)
-             AND (?4 IS NULL OR COALESCE(u.username, p.name) LIKE ?4 ESCAPE '\') AND (?5 IS NULL OR t.forum_id = ?5) AND (?6 IS NULL OR f.category_id = ?6)
-             AND (NOT ?7 OR t.replies = 0) AND (?8 IS NULL OR p.id IN (SELECT rowid FROM forum_search WHERE forum_search MATCH ?8))
-           ORDER BY p.id DESC LIMIT 5000"#, readable, since, own, author, forum, category, unanswered, words
-    ).fetch_all(b.db()).await?;
+    // CROSS JOIN keeps this order: first the posts, starting with the narrowest choice, then what belongs to them. Newer posts have higher numbers, so old ones need not be read.
+    macro_rules! hits {
+        ($posts:literal $(, $arg:expr)*) => { sqlx::query_as!(Hit,
+            r#"SELECT p.id AS "id!: i64", p.topic_id AS "topic_id!: i64", t.forum_id AS "forum_id!: i64", p.created_at AS "created_at!: i64", p.subject AS "subject!: String",
+                 t.title AS "title!: String", COALESCE(u.username, p.name) AS "name!: String"
+               FROM "# + $posts + r#" CROSS JOIN forum_topics t ON t.id = p.topic_id CROSS JOIN forums f ON f.id = t.forum_id LEFT JOIN users u ON u.id = p.user_id
+               WHERE t.forum_id IN (SELECT value FROM json_each(?1)) AND p.created_at > ?2
+                 AND p.id > CASE WHEN ?2 = 0 THEN 0 ELSE COALESCE((SELECT MAX(id) FROM forum_posts WHERE created_at <= ?2), 0) END
+                 AND (?3 IS NULL OR t.forum_id = ?3) AND (?4 IS NULL OR f.category_id = ?4)
+                 AND (NOT ?5 OR t.replies = 0) AND (?6 IS NULL OR p.id IN (SELECT rowid FROM forum_search WHERE forum_search MATCH ?6))
+               ORDER BY p.id DESC LIMIT 5000"#, readable, since, forum, category, unanswered, words $(, $arg)*).fetch_all(b.db()).await? };
+    }
+    let mut hits = if own.is_some() || author.is_some() {
+        let written = sqlx::query_scalar!(
+            r#"SELECT json_group_array(id) AS "ids!: String" FROM (
+                 SELECT id FROM forum_posts WHERE user_id = ?1 AND ?2 IS NULL
+                 UNION ALL SELECT id FROM forum_posts WHERE user_id IN (SELECT id FROM users WHERE username LIKE ?2 ESCAPE '\') AND (?1 IS NULL OR user_id = ?1)
+                 UNION ALL SELECT id FROM forum_posts WHERE user_id IS NULL AND name LIKE ?2 ESCAPE '\' AND ?1 IS NULL)"#, own, author
+        ).fetch_one(b.db()).await?;
+        hits!("json_each(?7) j CROSS JOIN forum_posts p ON p.id = j.value", written)
+    } else if words.is_some() {
+        hits!("(SELECT rowid AS id FROM forum_search WHERE forum_search MATCH ?6) w CROSS JOIN forum_posts p ON p.id = w.id")
+    } else if unanswered {
+        hits!("forum_topics r CROSS JOIN forum_posts p ON r.replies = 0 AND r.moved_to IS NULL AND p.id = r.first_post")
+    } else {
+        hits!("forum_posts p")
+    };
     match number(&q, "sort") {
         1 => hits.sort_by_cached_key(|h| h.subject.to_lowercase()),
         2 => hits.sort_by_cached_key(|h| h.title.to_lowercase()),

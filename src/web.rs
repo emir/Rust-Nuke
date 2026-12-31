@@ -37,6 +37,9 @@ pub fn router(app: App) -> Router {
         .layer(CompressionLayer::new())
         .layer(fixed("x-content-type-options", "nosniff"))
         .layer(fixed("x-frame-options", "SAMEORIGIN"))
+        // Pages differ from visitor to visitor: nobody but the browser keeps them.
+        .layer(fixed("cache-control", "private, no-cache"))
+        .layer(fixed("content-security-policy", "base-uri 'self'; frame-ancestors 'self'; object-src 'none'"))
         .layer(fixed("referrer-policy", "strict-origin-when-cross-origin"))
 }
 
@@ -155,8 +158,7 @@ pub async fn enter(ctx: &Ctx, name: &str) -> Result<()> {
 
 /// Counts a comment or story sent by this visitor; answers with a page once there are too many.
 pub async fn too_many_posts(ctx: &Ctx, back: &str) -> Result<Option<Response>> {
-    let limiter = &ctx.app.post_limiter;
-    if !limiter.blocked(&ctx.ip) { limiter.hit(&ctx.ip); return Ok(None) }
+    if ctx.app.post_limiter.allow(&ctx.ip) { return Ok(None) }
     let page = ctx.page(&t("Error"), Notice { title: "", text: t("Too many attempts. Please try again later."), back }).await?;
     Ok(Some((StatusCode::TOO_MANY_REQUESTS, page).into_response()))
 }
@@ -185,16 +187,13 @@ pub enum SignIn { Done(Response), Wrong, Blocked }
 /// One account for everything. `admin` also unlocks the administration, if the account has the right.
 pub async fn sign_in(ctx: &Ctx, username: &str, password: String, admin: bool) -> Result<SignIn> {
     let app = &ctx.app;
-    if app.limiter.blocked(&ctx.ip) { return Ok(SignIn::Blocked) }
+    if !app.limiter.allow(&ctx.ip) { return Ok(SignIn::Blocked) }
     let mut id = auth::check_password(&app.db, username, password).await?;
     if let (Some(user), true) = (id, admin) {
         id = sqlx::query_scalar!("SELECT user_id FROM admins WHERE user_id = ?", user).fetch_optional(&app.db).await?;
     }
-    let Some(id) = id else {
-        app.limiter.hit(&ctx.ip);
-        return Ok(SignIn::Wrong);
-    };
-    app.limiter.clear(&ctx.ip);
+    let Some(id) = id else { return Ok(SignIn::Wrong) };
+    app.limiter.forgive(&ctx.ip);
     sqlx::query!("UPDATE users SET last_ip = ? WHERE id = ?", ctx.ip, id).execute(&app.db).await?;
     let token = auth::start_session(&app.db, id, admin, ctx.token.as_deref()).await?;
     Ok(SignIn::Done(ctx.with_session(if admin { "/admin" } else { "/your-account" }, Some(&token))))

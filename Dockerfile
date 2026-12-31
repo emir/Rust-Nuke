@@ -8,7 +8,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
  && useradd --uid 1000 nuke && mkdir /data && chown nuke /data
 COPY --from=build /rust-nuke /usr/local/bin/rust-nuke
 USER nuke
-ENV RUSTNUKE_ADDR=0.0.0.0:8080 RUSTNUKE_DATA=/data
+# SQLite rebuilds the data file next to it, so that /data is the only place written to.
+ENV RUSTNUKE_ADDR=0.0.0.0:8080 RUSTNUKE_DATA=/data SQLITE_TMPDIR=/data
 VOLUME /data
 EXPOSE 8080
 CMD ["rust-nuke"]

@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT json_group_array(id) AS \"ids!: String\" FROM (\n                 SELECT id FROM forum_posts WHERE user_id = ?1 AND ?2 IS NULL\n                 UNION ALL SELECT id FROM forum_posts WHERE user_id IN (SELECT id FROM users WHERE username LIKE ?2 ESCAPE '\\') AND (?1 IS NULL OR user_id = ?1)\n                 UNION ALL SELECT id FROM forum_posts WHERE user_id IS NULL AND name LIKE ?2 ESCAPE '\\' AND ?1 IS NULL)",
+  "describe": {
+    "columns": [
+      {
+        "name": "ids!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "4198fc84985660bdeaf5a73807aa3611178778b36d1d4c5cb484a2d6f3cc08a9"
+}

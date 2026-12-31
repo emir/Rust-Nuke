@@ -92,18 +92,25 @@ enum Say { Guest, Missing, Private, NotYours(String), Added, Deleted, CommentSav
 
 #[derive(Template)]
 #[template(path = "journal/directory.html")]
-struct Directory { title: &'static str, authors: Vec<String>, member: bool }
+struct Directory { title: &'static str, authors: Vec<String>, member: bool, page: i64, pages: i64 }
 /// The members who wrote most recently.
 pub async fn home(ctx: &Ctx) -> Result<String> {
     let authors = sqlx::query_scalar!(
         r#"SELECT u.username AS "username!" FROM journal_entries e JOIN users u ON u.id = e.user_id WHERE public GROUP BY u.id ORDER BY MAX(e.created_at) DESC, MAX(e.id) DESC LIMIT 20"#
     ).fetch_all(&ctx.app.db).await?;
-    frame(ctx, Directory { title: "The last 20 active journals", authors, member: ctx.user.is_some() })
+    frame(ctx, Directory { title: "The last 20 active journals", authors, member: ctx.user.is_some(), page: 1, pages: 1 })
 }
-async fn all(ctx: Ctx) -> Result {
+const PER_PAGE: i64 = 200;
+async fn all(ctx: Ctx, Query(q): Query<HashMap<String, String>>) -> Result {
     web::enter(&ctx, MODULE).await?;
-    let authors = sqlx::query_scalar!("SELECT username FROM users u WHERE EXISTS (SELECT 1 FROM journal_entries WHERE user_id = u.id AND public) ORDER BY username").fetch_all(&ctx.app.db).await?;
-    show(&ctx, Directory { title: "Alphabetical Listing of Journal Authors", authors, member: ctx.user.is_some() }).await
+    let count = sqlx::query_scalar!("SELECT COUNT(DISTINCT user_id) FROM journal_entries WHERE public").fetch_one(&ctx.app.db).await?;
+    let pages = (count + PER_PAGE - 1).max(PER_PAGE) / PER_PAGE;
+    let page = q.get("page").and_then(|p| p.parse().ok()).unwrap_or(1).clamp(1, pages);
+    let skip = (page - 1) * PER_PAGE;
+    let authors = sqlx::query_scalar!(
+        "SELECT username FROM users u WHERE EXISTS (SELECT 1 FROM journal_entries WHERE user_id = u.id AND public) ORDER BY username LIMIT ? OFFSET ?", PER_PAGE, skip
+    ).fetch_all(&ctx.app.db).await?;
+    show(&ctx, Directory { title: "Alphabetical Listing of Journal Authors", authors, member: ctx.user.is_some(), page, pages }).await
 }
 
 // ---- searching

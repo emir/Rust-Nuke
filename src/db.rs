@@ -32,5 +32,5 @@ pub async fn write(pool: &SqlitePool) -> sqlx::Result<Tx> {
 }
 
 pub fn now() -> i64 {
-    chrono::Utc::now().timestamp()
+    jiff::Timestamp::now().as_second()
 }

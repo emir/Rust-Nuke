@@ -11,7 +11,11 @@ pub const SESSION_LIFE: i64 = 30 * 86400;
 pub const ADMIN_IDLE: i64 = 2 * 3600;
 const MAX_PASSWORD: usize = 128;
 
+/// Hashing takes 19 MB each time: a flood of sign-ins has to queue up instead of filling the memory.
+static HASHING: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(4);
+
 pub async fn hash_password(password: String) -> Result<String> {
+    let _turn = HASHING.acquire().await;
     tokio::task::spawn_blocking(move || Argon2::default().hash_password(password.as_bytes()).map(|h| h.to_string()))
         .await?
         .map_err(|e| std::io::Error::other(e.to_string()).into())
@@ -28,6 +32,7 @@ pub async fn verify(account: Option<(i64, String)>, password: String) -> Result<
         LazyLock::new(|| Argon2::default().hash_password(b"nobody").expect("default parameters").to_string());
     if password.len() > MAX_PASSWORD { return Ok(None) }
     let (id, hash) = account.unzip();
+    let _turn = HASHING.acquire().await;
     let ok = tokio::task::spawn_blocking(move || {
         PasswordHash::new(hash.as_deref().unwrap_or(&NOBODY))
             .is_ok_and(|h| Argon2::default().verify_password(password.as_bytes(), &h).is_ok())
@@ -96,16 +101,38 @@ pub struct Limiter { max: u32, window: i64, seen: Mutex<HashMap<String, (u32, i6
 impl Limiter {
     pub fn new(max: u32, window: i64) -> Self { Self { max, window, seen: Default::default() } }
     pub fn blocked(&self, key: &str) -> bool {
+        let key = &visitor(key);
         let map = self.seen.lock().unwrap_or_else(|e| e.into_inner());
         map.get(key).is_some_and(|(n, since)| *n >= self.max && now() - since < self.window)
     }
-    pub fn hit(&self, key: &str) {
+    pub fn hit(&self, key: &str) { self.allow(key); }
+    /// Counts and answers in one step, so that many requests at the same moment do not all get through.
+    pub fn allow(&self, key: &str) -> bool {
         let mut map = self.seen.lock().unwrap_or_else(|e| e.into_inner());
         let now = now();
         map.retain(|_, (_, since)| now - *since < self.window);
-        map.entry(key.to_owned()).or_insert((0, now)).0 += 1;
+        let count = &mut map.entry(visitor(key)).or_insert((0, now)).0;
+        *count = count.saturating_add(1);
+        *count <= self.max
     }
-    pub fn clear(&self, key: &str) {
-        self.seen.lock().unwrap_or_else(|e| e.into_inner()).remove(key);
+    /// Takes back one count. The others stay: signing in to one's own account does not buy new guesses at another.
+    pub fn forgive(&self, key: &str) {
+        if let Some((n, _)) = self.seen.lock().unwrap_or_else(|e| e.into_inner()).get_mut(&visitor(key)) { *n = n.saturating_sub(1) }
+    }
+}
+/// One IPv6 visitor has a whole network of addresses.
+fn visitor(key: &str) -> String { key.parse().map_or_else(|_| key.to_owned(), crate::visits::network) }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn limits() {
+        let l = Limiter::new(2, 60);
+        assert_eq!([l.allow("a"), l.allow("a"), l.allow("a"), l.allow("b")], [true, true, false, true]);
+        assert!(l.blocked("a") && !l.blocked("b"));
+        l.allow("2001:db8::1");
+        l.forgive("2001:db8::2");
+        assert!(l.allow("2001:db8::3") && l.allow("2001:db8::4") && !l.allow("2001:db8::5") && l.allow("2001:db8:0:1::1"));
     }
 }

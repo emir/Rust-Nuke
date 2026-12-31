@@ -2,53 +2,97 @@
 
 The classic PHP-Nuke 7.9 portal, reimagined in today's Rust. One program, one data file.
 
-**Work in progress.** Working now: page layout and blocks, module access rules, membership (registration,
-profiles, points, groups, subscriptions, karma), news with topics, submissions, archive and comments,
-surveys, forums in the style of phpBB 2 with private messages and usergroups, downloads, web links, reviews,
-content pages, encyclopedias, FAQ and journals, search, Top 10, members list, statistics, feedback,
-advertising with banners and client accounts, newsletter, IP bans, referers, backup and optimization, and the
-administration of all that. A last check of security and speed comes next; see [PLAN.md](PLAN.md).
+Page layout with blocks, module access rules, membership (registration, profiles, points, groups,
+subscriptions, karma), news with topics, submissions, archive and comments, surveys, forums in the style of
+phpBB 2 with private messages and usergroups, downloads, web links, reviews, content pages, encyclopedias,
+FAQ, journals, search, Top 10, members list, statistics, feedback, advertising with banners and client
+accounts, newsletter, IP bans, referers, backup and optimization, and the administration of all that.
 
-## Run it
+## Install
 
+You need Docker with Compose. The first start builds the program, which takes a few minutes.
+
+    cp .env.example .env
     docker compose up -d
 
-Open <http://localhost:8080/admin> **right away** and create the Super User: until that is done, whoever
-opens the page first can do it.
+Then, in this order:
+
+1. Open <http://localhost:8080/admin> **right away** and create the Super User. Until that is done, whoever
+   opens the page first can do it: on a public server, let the site be reachable only afterwards.
+2. In *Administration → Preferences* set the site's name, its address and the administrator's e-mail, which is
+   the sender of all mails.
+3. Set up a mail server (see below). Registration needs it.
+4. The modules Forums, Content, Encyclopedia, Reviews and Members List are switched off at first. For the forums, create a category
+   and a forum in *Administration → Forums → Management*, then activate the module in *Modules*.
 
 News can be read as RSS at `/backend.xml`. All times are UTC; in the forums every member has a time zone.
 
-The forums are switched off at first. Create a category and a forum in *Administration → Forums →
-Management*, then activate the module in *Modules*. Content, Encyclopedia and Reviews are switched off at first
-as well.
+### Settings
 
-Without Docker, with a current Rust toolchain: `cargo run --release`.
+They are in the file `.env`. After a change run `docker compose up -d` again.
+
+| Variable | Default | |
+|---|---|---|
+| `RUSTNUKE_PORT` | `8080` | Port, or address and port, where Docker offers the site |
+| `RUSTNUKE_TRUST_PROXY` | `0` | `1` behind a reverse proxy that sets `X-Forwarded-For` and `X-Forwarded-Proto` |
+| `RUSTNUKE_SMTP` | | Mail server, such as `smtp://user:password@mail.example.com:587?tls=required` or `smtps://...:465` |
+
+Without a mail server nothing is sent: mails are written to the `mail` folder next to the data file, where you
+can read them:
+
+    docker compose exec rust-nuke sh -c 'cat /data/mail/*'
+
+### HTTPS
+
+Put a reverse proxy in front and set in `.env`:
+
+    RUSTNUKE_PORT=127.0.0.1:8080
+    RUSTNUKE_TRUST_PROXY=1
+
+Both matter: without the second line every visitor seems to come from the proxy, and one IP ban or too many
+wrong passwords lock everybody out. Without the first, visitors can get around the proxy and make up their address.
+The proxy has to pass on the `Host` header. [Caddy](https://caddyserver.com) does all of it by itself and
+also gets the certificate; this is its whole `Caddyfile`:
+
+    nuke.example.com {
+        reverse_proxy 127.0.0.1:8080
+    }
+
+### Backup and restore
+
+*Administration → Backup DB* downloads the whole site as one file. Keep it private: it holds the members'
+addresses and password hashes. To put a backup back:
+
+    docker compose stop
+    docker compose run --rm -T rust-nuke sh -c 'cat > /data/new.db && rm -f /data/rustnuke.db-* && mv /data/new.db /data/rustnuke.db' < rustnuke-2026-12-31.db
+    docker compose up -d
+
+`docker compose down -v` deletes the site with all its data. Without `-v` the data stays.
+
+### Update
+
+Download a backup first, then get the new source and run:
+
+    docker compose up -d --build
+
+The data file is brought up to date at the start. An older version cannot open it afterwards.
+
+### Without Docker
+
+With a current Rust toolchain: `cargo build --release`, then start `target/release/rust-nuke`. It is one file with
+everything in it. `RUSTNUKE_TRUST_PROXY` and `RUSTNUKE_SMTP` are environment variables here, and so are:
 
 | Variable | Default | |
 |---|---|---|
 | `RUSTNUKE_ADDR` | `127.0.0.1:8080` | Address to listen on |
-| `RUSTNUKE_DATA` | `data` | Folder of `rustnuke.db`, the only file to back up |
-| `RUSTNUKE_TRUST_PROXY` | `0` | `1` behind a reverse proxy that sets `X-Forwarded-For` and `X-Forwarded-Proto` |
-| `RUSTNUKE_SMTP` | | Mail server, such as `smtp://user:password@mail.example.com:587?tls=required` or `smtps://...:465` |
-
-Registration needs e-mail. Set the site's address and the administrator's e-mail (the sender) in
-*Preferences*. Without a mail server nothing is sent: mails are written to the `mail` folder next to the
-data file, where you can read them:
-
-    docker compose exec rust-nuke sh -c 'cat /data/mail/*'
-
-**Backup:** *Administration → Backup DB* downloads the whole site as one file. Keep it private: it holds the
-members' addresses and password hashes. To restore it, stop the site, put the file in the data folder as
-`rustnuke.db`, delete `rustnuke.db-wal` and `rustnuke.db-shm` there, and start the site again.
-
-For HTTPS, put any reverse proxy in front and let it pass the `Host` header on.
+| `RUSTNUKE_DATA` | `data` | Folder of the data file `rustnuke.db` |
 
 ## Work on it
 
 SQL is checked while compiling, against the saved answers in `.sqlx`. To change a query or the schema:
 
     sqlite3 dev.db < migrations/0001_core.sql      # and any later migrations, in order
-    echo 'DATABASE_URL=sqlite:dev.db' > .env
+    echo 'DATABASE_URL=sqlite:dev.db' >> .env
     rm -rf .sqlx && mkdir .sqlx && touch src/lib.rs && SQLX_OFFLINE_DIR=$PWD/.sqlx cargo check
 
 - `cargo test` drives the whole site, each test with its own empty database.

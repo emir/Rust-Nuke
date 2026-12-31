@@ -6,7 +6,6 @@ use crate::{
 };
 use askama::Template;
 use axum::{Router, extract::{Path, Query}, http::StatusCode, response::IntoResponse, routing::get};
-use chrono::{Datelike, NaiveDate, Timelike};
 use std::collections::HashMap;
 
 pub fn router() -> Router {
@@ -84,7 +83,7 @@ impl Draft {
         d
     }
     fn set_time(&mut self, time: i64) {
-        let d = chrono::DateTime::from_timestamp(time, 0).unwrap_or_default();
+        let d = crate::text::date(time);
         (self.year, self.month, self.day, self.hour, self.minute) = (d.year() as i64, d.month() as i64, d.day() as i64, d.hour() as i64, d.minute() as i64 / 5 * 5);
     }
     pub fn read(form: &Fields) -> Self {
@@ -97,8 +96,8 @@ impl Draft {
         }
     }
     fn time(&self) -> Option<i64> {
-        let [month, day, hour, minute] = [self.month, self.day, self.hour, self.minute].map(|n| u32::try_from(n).unwrap_or(99));
-        Some(NaiveDate::from_ymd_opt(i32::try_from(self.year).ok()?, month, day)?.and_hms_opt(hour, minute, 0)?.and_utc().timestamp())
+        if !(0..24).contains(&self.hour) || !(0..60).contains(&self.minute) { return None }
+        Some(crate::text::midnight(self.year, self.month, self.day)? + self.hour * 3600 + self.minute * 60)
     }
     /// What keeps the story from being published.
     pub async fn problem(&self, ctx: &Ctx) -> Result<Option<String>> {

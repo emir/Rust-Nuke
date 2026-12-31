@@ -7,7 +7,6 @@ use askama::Template;
 use axum::{
     Router, extract::{FromRequestParts, Path}, http::{StatusCode, header, request::Parts}, response::IntoResponse, routing::{get, post},
 };
-use chrono::Datelike;
 
 pub const MODULE: &str = "Advertising";
 /// Position of the banner above every page, and of the Advertising block.
@@ -187,10 +186,10 @@ struct Terms { site: String, body: String, place: String }
 impl Titled for Terms { const TITLE: &str = ": Terms and Conditions"; }
 async fn terms(v: Visitor) -> Result {
     let r = sqlx::query!("SELECT body, country FROM ad_terms").fetch_one(&v.ctx.app.db).await?;
-    let (site, today) = (v.ctx.settings.site_name.clone(), chrono::Utc::now());
+    let (site, today) = (v.ctx.settings.site_name.clone(), crate::text::date(now()));
     let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
     let body = r.body.replace("[sitename]", &esc(&site)).replace("[country]", &esc(&r.country));
-    let place = format!("{}{}{} {}", r.country, if r.country.is_empty() { "" } else { ", " }, month_name(today.month()), today.year());
+    let place = format!("{}{}{} {}", r.country, if r.country.is_empty() { "" } else { ", " }, month_name(today.month().into()), today.year());
     v.page(Terms { site, body, place }).await
 }
 
@@ -221,13 +220,12 @@ async fn client(v: Visitor) -> Result {
 async fn login(v: Visitor, form: Fields) -> Result {
     let (ctx, db, name) = (&v.ctx, &v.ctx.app.db, form.get("login"));
     let limiter = &ctx.app.limiter;
-    if limiter.blocked(&ctx.ip) { return v.say(StatusCode::TOO_MANY_REQUESTS, "Too many failed attempts. Please try again in 15 minutes.", String::new()).await }
+    if !limiter.allow(&ctx.ip) { return v.say(StatusCode::TOO_MANY_REQUESTS, "Too many failed attempts. Please try again in 15 minutes.", String::new()).await }
     let account = sqlx::query!(r#"SELECT id AS "id!", password_hash FROM ad_clients WHERE login = ?"#, name).fetch_optional(db).await?.map(|c| (c.id, c.password_hash));
     let Some(id) = auth::verify(account, form.raw("pass")).await? else {
-        limiter.hit(&ctx.ip);
         return Ok((StatusCode::UNAUTHORIZED, v.page(Say { bold: false, text: "Login Incorrect!!!", more: String::new(), back: "/advertising/client" }).await?).into_response());
     };
-    limiter.clear(&ctx.ip);
+    limiter.forgive(&ctx.ip);
     let token = random_text(43)?;
     let (hash, now) = (token_hash(&token), now());
     let expires = now + SESSION_LIFE;

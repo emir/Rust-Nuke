@@ -1,6 +1,6 @@
 {
   "db_name": "SQLite",
-  "query": "SELECT username FROM users u WHERE EXISTS (SELECT 1 FROM journal_entries WHERE user_id = u.id AND public) ORDER BY username",
+  "query": "SELECT username FROM users u WHERE EXISTS (SELECT 1 FROM journal_entries WHERE user_id = u.id AND public) ORDER BY username LIMIT ? OFFSET ?",
   "describe": {
     "columns": [
       {
@@ -16,11 +16,11 @@
       }
     ],
     "parameters": {
-      "Right": 0
+      "Right": 2
     },
     "nullable": [
       false
     ]
   },
-  "hash": "a6cd15be511bd22aecb0d111a0e734717542d2263e361178e4c16d29f6b8caf6"
+  "hash": "9de07dd412a795a86a7aa62909b2bc5a2b5924ae24f0cfee10f9f7eefc7bd1da"
 }

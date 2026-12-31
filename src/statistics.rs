@@ -1,8 +1,7 @@
 //! Page views: counting them, and the pages that show them.
-use crate::{App, ctx::Ctx, db::{self, now}, error::Result, i18n::{filters, t}, search::open, text::{month_name, short_date}, web};
+use crate::{App, ctx::Ctx, db::{self, now}, error::Result, i18n::{filters, t}, search::open, text::{self, midnight, month_name, short_date}, web};
 use askama::Template;
 use axum::{Router, extract::Path, routing::get};
-use chrono::{Datelike, NaiveDate, Timelike};
 
 const MODULE: &str = "Statistics";
 
@@ -10,9 +9,9 @@ pub fn router() -> Router {
     Router::new()
         .route("/statistics", get(async |ctx: Ctx| { web::enter(&ctx, MODULE).await?; ctx.html(&t("Statistics"), &home(&ctx).await?).await }))
         .route("/statistics/detailed", get(detailed))
-        .route("/statistics/{year}", get(async |ctx: Ctx, Path(y): Path<i32>| past(ctx, y, None, None).await))
-        .route("/statistics/{year}/{month}", get(async |ctx: Ctx, Path((y, m)): Path<(i32, u32)>| past(ctx, y, Some(m), None).await))
-        .route("/statistics/{year}/{month}/{day}", get(async |ctx: Ctx, Path((y, m, d)): Path<(i32, u32, u32)>| past(ctx, y, Some(m), Some(d)).await))
+        .route("/statistics/{year}", get(async |ctx: Ctx, Path(y): Path<i64>| past(ctx, y, None, None).await))
+        .route("/statistics/{year}/{month}", get(async |ctx: Ctx, Path((y, m)): Path<(i64, i64)>| past(ctx, y, Some(m), None).await))
+        .route("/statistics/{year}/{month}/{day}", get(async |ctx: Ctx, Path((y, m, d)): Path<(i64, i64, i64)>| past(ctx, y, Some(m), Some(d)).await))
 }
 
 // ---- counting
@@ -105,8 +104,12 @@ struct Row { label: String, link: Option<String>, hits: i64, percent: Option<Str
 #[template(path = "statistics/table.html")]
 struct Table { title: String, column: &'static str, hours: bool, rows: Vec<Row> }
 
-fn start(y: i32, m: u32, d: u32) -> Option<i64> { NaiveDate::from_ymd_opt(y, m, d).map(|d| d.and_time(chrono::NaiveTime::MIN).and_utc().timestamp() / 3600) }
-fn date(hour: i64) -> chrono::DateTime<chrono::Utc> { chrono::DateTime::from_timestamp(hour * 3600, 0).unwrap_or_default() }
+fn start(y: i64, m: i64, d: i64) -> Option<i64> { Some(midnight(y, m, d)? / 3600) }
+struct When { year: i64, month: i64, day: i64, hour: i64 }
+fn date(hour: i64) -> When {
+    let d = text::date(hour.saturating_mul(3600));
+    When { year: d.year().into(), month: d.month().into(), day: d.day().into(), hour: d.hour().into() }
+}
 
 /// The first hour with a page view, and the present one.
 async fn span(ctx: &Ctx) -> Result<(i64, i64)> {
@@ -123,43 +126,43 @@ fn hits_of(sums: &[(i64, i64)], part: i64) -> i64 { sums.iter().find(|s| s.0 == 
 
 async fn years(ctx: &Ctx) -> Result<Table> {
     let (first, now) = span(ctx).await?;
-    let (sums, this) = (sums(ctx, "%Y", 0, i64::MAX).await?, date(now).year());
+    let (sums, this) = (sums(ctx, "%Y", 0, i64::MAX).await?, date(now).year);
     let all = sums.iter().map(|s| s.1).sum();
-    let rows = (date(first).year()..=this).map(|y| {
-        let hits = hits_of(&sums, y.into());
+    let rows = (date(first).year..=this).map(|y| {
+        let hits = hits_of(&sums, y);
         Row { label: y.to_string(), link: (y != this).then(|| format!("/statistics/{y}")), hits, percent: None, width: width(hits, all) }
     }).collect();
     Ok(Table { title: t("Yearly Stats"), column: "Year", hours: false, rows })
 }
 /// Nothing for a time before the first page view or still to come.
-async fn months(ctx: &Ctx, year: i32) -> Result<Option<Table>> {
+async fn months(ctx: &Ctx, year: i64) -> Result<Option<Table>> {
     let (first, now) = span(ctx).await?;
     let (Some(from), Some(until)) = (start(year, 1, 1), start(year.saturating_add(1), 1, 1)) else { return Ok(None) };
     if until <= first || from > now { return Ok(None) }
     let sums = sums(ctx, "%m", from, until).await?;
     let all = sums.iter().map(|s| s.1).sum();
-    let (a, b) = (date(first.max(from)).month(), date(now.min(until - 1)).month());
+    let (a, b) = (date(first.max(from)).month, date(now.min(until - 1)).month);
     let rows = (a..=b).map(|m| {
-        let (hits, present) = (hits_of(&sums, m.into()), date(now).year() == year && date(now).month() == m);
+        let (hits, present) = (hits_of(&sums, m), date(now).year == year && date(now).month == m);
         Row { label: month_name(m), link: (!present).then(|| format!("/statistics/{year}/{m}")), hits, percent: None, width: width(hits, all) }
     }).collect();
     Ok(Some(Table { title: format!("{} {year}", t("Monthly Stats for")), column: "Month", hours: false, rows }))
 }
-async fn days(ctx: &Ctx, year: i32, month: u32) -> Result<Option<Table>> {
+async fn days(ctx: &Ctx, year: i64, month: i64) -> Result<Option<Table>> {
     let (first, now) = span(ctx).await?;
     let (Some(from), Some(until)) = (start(year, month, 1), if month == 12 { start(year.saturating_add(1), 1, 1) } else { start(year, month.saturating_add(1), 1) }) else { return Ok(None) };
     if until <= first || from > now { return Ok(None) }
     let sums = sums(ctx, "%d", from, until).await?;
     let all = sums.iter().map(|s| s.1).sum();
-    let (a, b) = (date(first.max(from)).day(), date(now.min(until - 1)).day());
+    let (a, b) = (date(first.max(from)).day, date(now.min(until - 1)).day);
     let rows = (a..=b).map(|d| {
-        let hits = hits_of(&sums, d.into());
-        let present = date(now).date_naive() == NaiveDate::from_ymd_opt(year, month, d).unwrap_or_default();
+        let hits = hits_of(&sums, d);
+        let present = Some(now / 24 * 24) == start(year, month, d);
         Row { label: d.to_string(), link: (!present).then(|| format!("/statistics/{year}/{month}/{d}")), hits, percent: Some(percent(hits, all)), width: width(hits, all) }
     }).collect();
     Ok(Some(Table { title: format!("{} {}, {year}", t("Daily Stats for"), month_name(month)), column: "Date", hours: false, rows }))
 }
-async fn hours(ctx: &Ctx, year: i32, month: u32, day: u32) -> Result<Option<Table>> {
+async fn hours(ctx: &Ctx, year: i64, month: i64, day: i64) -> Result<Option<Table>> {
     let (first, now) = span(ctx).await?;
     let Some(from) = start(year, month, day) else { return Ok(None) };
     if from + 24 <= first || from > now { return Ok(None) }
@@ -179,7 +182,7 @@ struct Detailed<'a> { site: &'a str, since: &'a str, total: i64, today: String, 
 async fn detailed(ctx: Ctx) -> Result {
     web::enter(&ctx, MODULE).await?;
     let today = date(now() / 3600);
-    let (y, m, d) = (today.year(), today.month(), today.day());
+    let (y, m, d) = (today.year, today.month, today.day);
     let tables = [Some(years(&ctx).await?), months(&ctx, y).await?, days(&ctx, y, m).await?, hours(&ctx, y, m, d).await?].into_iter().flatten().collect();
     // The last hour of the busiest month, day and hour.
     let busiest = |part: &'static str| {
@@ -190,8 +193,8 @@ async fn detailed(ctx: Ctx) -> Result {
         (Some(month), Some(day), Some(hour)) => {
             let ([mo, da], h) = ([date(month.hour), date(day.hour)], date(hour.hour));
             Some([
-                (format!("{} {}", month_name(mo.month()), mo.year()), month.hits), (format!("{} {} {}", da.day(), month_name(da.month()), da.year()), day.hits),
-                (format!("{} {} {} {}, {}", hour_name(h.hour().into()), t("on"), month_name(h.month()), h.day(), h.year()), hour.hits),
+                (format!("{} {}", month_name(mo.month), mo.year), month.hits), (format!("{} {} {}", da.day, month_name(da.month), da.year), day.hits),
+                (format!("{} {} {} {}, {}", hour_name(h.hour), t("on"), month_name(h.month), h.day, h.year), hour.hits),
             ])
         }
         _ => None,
@@ -203,7 +206,7 @@ async fn detailed(ctx: Ctx) -> Result {
 #[derive(Template)]
 #[template(path = "statistics/past.html")]
 struct Past<'a> { site: &'a str, table: Table }
-async fn past(ctx: Ctx, year: i32, month: Option<u32>, day: Option<u32>) -> Result {
+async fn past(ctx: Ctx, year: i64, month: Option<i64>, day: Option<i64>) -> Result {
     web::enter(&ctx, MODULE).await?;
     let table = match (month, day) { (None, _) => months(&ctx, year).await?, (Some(m), None) => days(&ctx, year, m).await?, (Some(m), Some(d)) => hours(&ctx, year, m, d).await? };
     let Some(table) = table else { return web::not_found(&ctx).await };

@@ -116,8 +116,7 @@ struct NewOn { k: Kind, day: String, count: usize, entries: String }
 
 pub async fn new_on(ctx: Ctx, k: Kind, date: String) -> Result {
     web::enter(&ctx, k.module()).await?;
-    let Ok(day) = chrono::NaiveDate::parse_from_str(&date, "%Y-%m-%d") else { return web::not_found(&ctx).await };
-    let from = day.and_time(chrono::NaiveTime::MIN).and_utc().timestamp();
+    let Some(from) = text::read_date(&date) else { return web::not_found(&ctx).await };
     let (kind, to) = (k.key(), from + 86400);
     let list = items!("WHERE i.approved AND i.kind = ? AND i.created_at >= ? AND i.created_at < ? ORDER BY i.title COLLATE NOCASE", kind, from, to).fetch_all(&ctx.app.db).await?;
     let (count, tree) = (list.len(), Tree::load(&ctx, k).await?);

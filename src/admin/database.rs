@@ -31,7 +31,7 @@ async fn backup(SuperCtx(ctx): SuperCtx) -> Result {
     tokio::fs::remove_file(&copy).await.ok();
     made?;
     let file = file?;
-    let name = format!("attachment; filename=\"rustnuke-{}.db\"", chrono::Utc::now().format("%Y-%m-%d"));
+    let name = format!("attachment; filename=\"rustnuke-{}.db\"", crate::text::short_date(crate::db::now(), "%Y-%m-%d"));
     Ok((
         [(header::CONTENT_TYPE, "application/vnd.sqlite3".to_owned()), (header::CONTENT_DISPOSITION, name), (header::CACHE_CONTROL, "no-store".to_owned())],
         Body::from_stream(tokio_util::io::ReaderStream::with_capacity(file, 64 * 1024)),

@@ -1,10 +1,10 @@
 {
   "db_name": "SQLite",
-  "query": "SELECT p.id, p.topic_id, t.forum_id, p.created_at, p.subject, t.title, COALESCE(u.username, p.name) AS \"name!\"\n           FROM forum_posts p JOIN forum_topics t ON t.id = p.topic_id JOIN forums f ON f.id = t.forum_id LEFT JOIN users u ON u.id = p.user_id\n           WHERE t.forum_id IN (SELECT value FROM json_each(?1)) AND p.created_at > ?2 AND (?3 IS NULL OR p.user_id = ?3)\n             AND (?4 IS NULL OR COALESCE(u.username, p.name) LIKE ?4 ESCAPE '\\') AND (?5 IS NULL OR t.forum_id = ?5) AND (?6 IS NULL OR f.category_id = ?6)\n             AND (NOT ?7 OR t.replies = 0) AND (?8 IS NULL OR p.id IN (SELECT rowid FROM forum_search WHERE forum_search MATCH ?8))\n           ORDER BY p.id DESC LIMIT 5000",
+  "query": "SELECT p.id AS \"id!: i64\", p.topic_id AS \"topic_id!: i64\", t.forum_id AS \"forum_id!: i64\", p.created_at AS \"created_at!: i64\", p.subject AS \"subject!: String\",\n                 t.title AS \"title!: String\", COALESCE(u.username, p.name) AS \"name!: String\"\n               FROM json_each(?7) j CROSS JOIN forum_posts p ON p.id = j.value CROSS JOIN forum_topics t ON t.id = p.topic_id CROSS JOIN forums f ON f.id = t.forum_id LEFT JOIN users u ON u.id = p.user_id\n               WHERE t.forum_id IN (SELECT value FROM json_each(?1)) AND p.created_at > ?2\n                 AND p.id > CASE WHEN ?2 = 0 THEN 0 ELSE COALESCE((SELECT MAX(id) FROM forum_posts WHERE created_at <= ?2), 0) END\n                 AND (?3 IS NULL OR t.forum_id = ?3) AND (?4 IS NULL OR f.category_id = ?4)\n                 AND (NOT ?5 OR t.replies = 0) AND (?6 IS NULL OR p.id IN (SELECT rowid FROM forum_search WHERE forum_search MATCH ?6))\n               ORDER BY p.id DESC LIMIT 5000",
   "describe": {
     "columns": [
       {
-        "name": "id",
+        "name": "id!: i64",
         "ordinal": 0,
         "type_info": "Integer",
         "origin": {
@@ -15,7 +15,7 @@
         }
       },
       {
-        "name": "topic_id",
+        "name": "topic_id!: i64",
         "ordinal": 1,
         "type_info": "Integer",
         "origin": {
@@ -26,7 +26,7 @@
         }
       },
       {
-        "name": "forum_id",
+        "name": "forum_id!: i64",
         "ordinal": 2,
         "type_info": "Integer",
         "origin": {
@@ -37,7 +37,7 @@
         }
       },
       {
-        "name": "created_at",
+        "name": "created_at!: i64",
         "ordinal": 3,
         "type_info": "Integer",
         "origin": {
@@ -48,7 +48,7 @@
         }
       },
       {
-        "name": "subject",
+        "name": "subject!: String",
         "ordinal": 4,
         "type_info": "Text",
         "origin": {
@@ -59,7 +59,7 @@
         }
       },
       {
-        "name": "title",
+        "name": "title!: String",
         "ordinal": 5,
         "type_info": "Text",
         "origin": {
@@ -70,14 +70,14 @@
         }
       },
       {
-        "name": "name!",
+        "name": "name!: String",
         "ordinal": 6,
         "type_info": "Text",
         "origin": "Expression"
       }
     ],
     "parameters": {
-      "Right": 8
+      "Right": 7
     },
     "nullable": [
       false,
@@ -89,5 +89,5 @@
       false
     ]
   },
-  "hash": "30f2cfb8998bf3331a0b4d54a6801f70eab713ec7b81ce0b4ea797ad2e228048"
+  "hash": "7ca0fadb01be08fb21d43dc63a0f4f14b895a9f8b556479fd131ae15cba79d7c"
 }

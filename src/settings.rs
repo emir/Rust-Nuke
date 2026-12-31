@@ -47,7 +47,7 @@ settings! {
     reviews_text: String = "Reviews Section Long Description";
     site_url: String = "http://localhost:8080";
     slogan: String = "Your slogan here";
-    start_date: String = chrono::Utc::now().format("%B %Y").to_string();
+    start_date: String = jiff::Timestamp::now().strftime("%B %Y").to_string();
     admin_email: String = "webmaster@example.com";
     top: i64 = 10;
     story_home: i64 = 10;

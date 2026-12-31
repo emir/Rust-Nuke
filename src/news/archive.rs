@@ -3,12 +3,11 @@ use super::{Story, stories};
 use crate::{ctx::Ctx, error::Result, i18n::{filters, t}, text, web};
 use askama::Template;
 use axum::extract::{Path, Query};
-use chrono::NaiveDate;
 use std::collections::HashMap;
 
 const PER_PAGE: i64 = 250;
 
-struct Month { year: i32, month: u32 }
+struct Month { year: i64, month: i64 }
 impl Month { fn name(&self) -> String { text::month_name(self.month) } }
 
 async fn all_months(ctx: &Ctx) -> Result<Vec<Month>> {
@@ -32,9 +31,9 @@ pub async fn page(ctx: Ctx) -> Result {
 #[template(path = "news/archive.html")]
 struct Archive { title: String, stories: Vec<Story>, months: Vec<Month>, all: bool, member: bool, previous: Option<i64>, next: Option<i64> }
 
-pub async fn month(ctx: Ctx, Path((year, month)): Path<(i32, u32)>) -> Result {
+pub async fn month(ctx: Ctx, Path((year, month)): Path<(i64, i64)>) -> Result {
     web::enter(&ctx, "Stories_Archive").await?;
-    let first = |y, m| NaiveDate::from_ymd_opt(y, m, 1).and_then(|d| d.and_hms_opt(0, 0, 0)).map(|d| d.and_utc().timestamp());
+    let first = |y, m| text::midnight(y, m, 1);
     let next = if month == 12 { first(year.saturating_add(1), 1) } else { first(year, month.saturating_add(1)) };
     let (Some(from), Some(until)) = (first(year, month), next) else { return web::not_found(&ctx).await };
     let stories = stories!("WHERE live AND published_at >= ? AND published_at < ? ORDER BY published_at DESC, s.id DESC", from, until).fetch_all(&ctx.app.db).await?;
