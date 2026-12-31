@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT subject, body, html, bbcode, smilies, signature FROM forum_posts WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "subject",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "html",
+        "ordinal": 2,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "html"
+          }
+        }
+      },
+      {
+        "name": "bbcode",
+        "ordinal": 3,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "bbcode"
+          }
+        }
+      },
+      {
+        "name": "smilies",
+        "ordinal": 4,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "smilies"
+          }
+        }
+      },
+      {
+        "name": "signature",
+        "ordinal": 5,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "signature"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "d20f2f770d78da3a693b5567823ee0bcbeba00c5a04dc9eab95891648df50c05"
+}

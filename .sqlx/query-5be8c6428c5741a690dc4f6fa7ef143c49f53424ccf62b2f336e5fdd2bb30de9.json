@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forums SET position = CASE WHEN category_id = ?1 THEN position ELSE (SELECT COALESCE(MAX(position), 0) + 1 FROM forums WHERE category_id = ?1) END,\n           category_id = ?1, name = ?2, description = ?3, locked = ?4, prune = ?5, prune_days = ?6, prune_every = ?7 WHERE id = ?8",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "5be8c6428c5741a690dc4f6fa7ef143c49f53424ccf62b2f336e5fdd2bb30de9"
+}

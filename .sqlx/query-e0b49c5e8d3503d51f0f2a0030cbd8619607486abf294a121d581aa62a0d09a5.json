@@ -1,0 +1,93 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT o.forum_seen, o.forum_from, o.forum_place, o.forum_id, o.forum_ip, u.id AS \"id?\", COALESCE(u.username, '') AS \"name!: String\"\n           FROM online o LEFT JOIN users u ON u.id = o.user_id WHERE o.forum_seen > ? ORDER BY u.id IS NULL, o.forum_seen DESC LIMIT 200",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_seen",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "online",
+            "name": "forum_seen"
+          }
+        }
+      },
+      {
+        "name": "forum_from",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "online",
+            "name": "forum_from"
+          }
+        }
+      },
+      {
+        "name": "forum_place",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "online",
+            "name": "forum_place"
+          }
+        }
+      },
+      {
+        "name": "forum_id",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "online",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "forum_ip",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "online",
+            "name": "forum_ip"
+          }
+        }
+      },
+      {
+        "name": "id?",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "name!: String",
+        "ordinal": 6,
+        "type_info": "Null",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "e0b49c5e8d3503d51f0f2a0030cbd8619607486abf294a121d581aa62a0d09a5"
+}

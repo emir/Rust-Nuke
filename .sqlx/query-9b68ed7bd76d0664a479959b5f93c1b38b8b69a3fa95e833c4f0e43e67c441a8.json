@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, title, min_posts, special, image FROM forum_ranks ORDER BY special DESC, min_posts, title",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_ranks",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_ranks",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "min_posts",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_ranks",
+            "name": "min_posts"
+          }
+        }
+      },
+      {
+        "name": "special",
+        "ordinal": 3,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_ranks",
+            "name": "special"
+          }
+        }
+      },
+      {
+        "name": "image",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_ranks",
+            "name": "image"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "9b68ed7bd76d0664a479959b5f93c1b38b8b69a3fa95e833c4f0e43e67c441a8"
+}

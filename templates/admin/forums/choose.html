@@ -1,0 +1,5 @@
+<form><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead">{{ head|t }}</th></tr>
+<tr><td class="row1 px-1.5 py-1 text-center">{% if options.is_empty() %}{{ "There is nothing to choose yet."|t }}{% else %}<select class="field max-w-full" name="id" aria-label="{{ label|t }}">{% for (id, name) in options %}<option value="{{ id }}">{{ name }}</option>{% endfor %}</select> &nbsp;<button class="mainoption btn">{{ button|t }}</button>{% endif %}</td></tr>
+{% if let Some((url, text)) = new %}<tr><td class="catBottom px-1.5 py-1 text-center"><a class="liteoption btn no-underline" href="{{ url }}">{{ text|t }}</a></td></tr>
+{% endif %}</table></div></form>

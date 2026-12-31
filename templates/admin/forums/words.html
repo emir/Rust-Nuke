@@ -1,0 +1,5 @@
+<div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thCornerL">{{ "Word"|t }}</th><th class="thTop">{{ "Replacement"|t }}</th><th class="thCornerR" colspan="2">{{ "Action"|t }}</th></tr>
+{% for w in all %}<tr><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ w.word }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ w.replacement }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center"><a href="/admin/forums/words/{{ w.id }}">{{ "Edit"|t }}</a></td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center"><form method="post" action="/admin/forums/words/{{ w.id }}/delete" class="inline" onsubmit="return confirm(this.dataset.ask)" data-ask="{{ "Are you sure you want to delete this?"|t }}"><button class="link">{{ "Delete"|t }}</button></form></td></tr>
+{% endfor %}<tr><td class="catBottom px-1.5 py-1 text-center" colspan="4"><a class="mainoption btn no-underline" href="/admin/forums/words/0">{{ "Add new word"|t }}</a></td></tr>
+</table></div>

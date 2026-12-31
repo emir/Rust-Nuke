@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_smilies (code, image, emotion) VALUES (?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "88e599b0d45ffcf4fe055ce8f76951ce04b008c1d1a0ac4bdbb223dd0f1b9979"
+}

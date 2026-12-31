@@ -1,0 +1,5 @@
+<div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thCornerL">{{ "Avatar"|t }}</th><th class="thTop">{{ "Size"|t }}</th><th class="thTop">{{ "Usage"|t }}</th><th class="thCornerR">{{ "Edit user"|t }}</th></tr>
+{% for a in all %}<tr><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center"><img src="{{ a.url }}" alt="" class="mx-auto">{{ a.kind }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ a.bytes }} {{ "Bytes"|t }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ a.name }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center"><a href="/admin/forums/users/{{ a.id }}">{{ "Edit"|t }} {{ a.name }}</a></td></tr>
+{% else %}<tr><td class="row1 px-1.5 py-1 text-center" colspan="4">{{ "No avatars have been uploaded."|t }}</td></tr>
+{% endfor %}</table></div>

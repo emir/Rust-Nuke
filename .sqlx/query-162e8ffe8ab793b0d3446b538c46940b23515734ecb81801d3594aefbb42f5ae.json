@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM forum_topics WHERE id = ? AND first_post IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "162e8ffe8ab793b0d3446b538c46940b23515734ecb81801d3594aefbb42f5ae"
+}

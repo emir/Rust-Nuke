@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_topics SET forum_id = ? WHERE moved_to IS NULL AND id IN (SELECT value FROM json_each(?))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "c05ed9b51c8fee5ce9d01accdf07a99bdeff2ecfcfb89178111ea9cbd3579182"
+}

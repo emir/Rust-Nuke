@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM forum_smilies WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "e6252f782df1fb7156b1da2dd3b4f3011bd62e10d2ca174ac5bd3d3423e4afb2"
+}

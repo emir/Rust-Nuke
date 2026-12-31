@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, prune_days FROM forums WHERE prune AND prune_days > 0 AND pruned_at + prune_every * 86400 <= ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forums",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "prune_days",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forums",
+            "name": "prune_days"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "1ebf03ced8c5f98d71fea8872420a890cbad8ebba1e717892936b74fce8b8e2c"
+}

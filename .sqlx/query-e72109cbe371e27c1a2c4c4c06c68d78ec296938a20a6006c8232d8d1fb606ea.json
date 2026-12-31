@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_poll_options SET text = ? WHERE id = ? AND topic_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "e72109cbe371e27c1a2c4c4c06c68d78ec296938a20a6006c8232d8d1fb606ea"
+}

@@ -1,0 +1,8 @@
+{% import "forums/parts.html" as p %}{% macro posts(n) %}[ {{ n }} {% if n.to_string() == "1" %}{{ "Post"|t }}{% else %}{{ "Posts"|t }}{% endif %} ]{% endmacro posts %}
+{% macro head(text) %}<tr><td class="catHead"><span class="cattitle"><b>{{ text|t }}</b></span></td></tr>{% endmacro head %}
+{% call p::top(b) %}{% endcall %}<table class="forumline pad3" style="width:100%"><tr><th class="thHead">{{ "IP Information"|t }}</th></tr>
+{% call head("IP for this post") %}{% endcall %}<tr><td class="row1"><span class="gen">&nbsp;{{ this.ip }} {% call posts(this.posts) %}{% endcall %}</span></td></tr>
+{% call head("Users posting from this IP") %}{% endcall %}
+{% for (link, name, n) in users %}<tr><td class="{{ loop.cycle(["row1", "row2"]) }}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="gen">&nbsp;{{ link|safe }} {% call posts(*n) %}{% endcall %}</span>{% if !name.is_empty() %}<span class="gen"><a href="/forums/search/results?author={{ name|urlencode_strict }}&amp;show=posts"><img src="/static/modules/Forums/templates/subSilver/images/lang_english/icon_search.gif" alt="{{ "Search"|t }}" title="{{ "Search"|t }}"></a>&nbsp;</span>{% endif %}</div></td></tr>{% endfor %}
+{% call head("Other IP addresses this user has posted from") %}{% endcall %}
+{% for a in others %}<tr><td class="{{ loop.cycle(["row1", "row2"]) }}"><span class="gen">&nbsp;{{ a.ip }} {% call posts(a.posts) %}{% endcall %}</span></td></tr>{% else %}<tr><td class="row1"><span class="gen">&nbsp;{{ "None"|t }}</span></td></tr>{% endfor %}</table>

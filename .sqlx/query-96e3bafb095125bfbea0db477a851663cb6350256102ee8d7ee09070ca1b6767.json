@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_topics (forum_id, title, locked, views, moved_to, replies, first_post, last_post, last_at)\n                     SELECT forum_id, title, locked, views, id, replies, first_post, last_post, last_at FROM forum_topics WHERE moved_to IS NULL AND id IN (SELECT value FROM json_each(?))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "96e3bafb095125bfbea0db477a851663cb6350256102ee8d7ee09070ca1b6767"
+}

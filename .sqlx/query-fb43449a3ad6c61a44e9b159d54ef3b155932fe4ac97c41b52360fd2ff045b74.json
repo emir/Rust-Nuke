@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_words (word, replacement) VALUES (?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "fb43449a3ad6c61a44e9b159d54ef3b155932fe4ac97c41b52360fd2ff045b74"
+}

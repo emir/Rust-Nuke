@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT mime, image FROM forum_images WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "mime",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_images",
+            "name": "mime"
+          }
+        }
+      },
+      {
+        "name": "image",
+        "ordinal": 1,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "forum_images",
+            "name": "image"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "2fcc713ba9996a6480ee4598867978d7fe8174dd81a16966fc07d6b55b1b5cd3"
+}

@@ -1,0 +1,182 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, owner_id, box, sender_id, sender, receiver, subject, body, html, bbcode, smilies, signature, unread, created_at FROM private_messages\n           WHERE id = ?1 AND (owner_id = ?2 OR sender_id = ?2 AND box = 'inbox' AND unread)",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "owner_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "owner_id"
+          }
+        }
+      },
+      {
+        "name": "box",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "box"
+          }
+        }
+      },
+      {
+        "name": "sender_id",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "sender_id"
+          }
+        }
+      },
+      {
+        "name": "sender",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "sender"
+          }
+        }
+      },
+      {
+        "name": "receiver",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "receiver"
+          }
+        }
+      },
+      {
+        "name": "subject",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "html",
+        "ordinal": 8,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "html"
+          }
+        }
+      },
+      {
+        "name": "bbcode",
+        "ordinal": 9,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "bbcode"
+          }
+        }
+      },
+      {
+        "name": "smilies",
+        "ordinal": 10,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "smilies"
+          }
+        }
+      },
+      {
+        "name": "signature",
+        "ordinal": 11,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "signature"
+          }
+        }
+      },
+      {
+        "name": "unread",
+        "ordinal": 12,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "unread"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 13,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "b305d0cbb487a3ffa5308f7421b3a95c53e911b23eed07ddcdaa9862825bc4ce"
+}

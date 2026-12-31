@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT question, days FROM forum_polls WHERE topic_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "question",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_polls",
+            "name": "question"
+          }
+        }
+      },
+      {
+        "name": "days",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_polls",
+            "name": "days"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "8140d5a8427ca5e258bf4aeac339866b2d760cb21e54cbbfe470f48a2ab848ad"
+}

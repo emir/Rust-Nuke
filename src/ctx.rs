@@ -87,7 +87,7 @@ impl Ctx {
         Ok(Some(Broadcast { from: next.username, text: next.message, member: self.user.is_some() }))
     }
     /// Key in the `online` table.
-    fn visitor(&self) -> String { self.user.as_ref().map_or_else(|| self.ip.clone(), |u| u.id.to_string()) }
+    pub fn visitor(&self) -> String { self.user.as_ref().map_or_else(|| self.ip.clone(), |u| u.id.to_string()) }
 
     /// An ordinary page: left blocks only.
     pub async fn page(&self, title: &str, body: impl Template) -> Result { self.render(title, &body.render()?, false).await }

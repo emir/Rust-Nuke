@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO private_messages (owner_id, box, sender_id, receiver_id, sender, receiver, subject, body, html, bbcode, smilies, signature, unread, announced, created_at)\n                 SELECT sender_id, 'sentbox', sender_id, receiver_id, sender, receiver, subject, body, html, bbcode, smilies, signature, 0, 1, created_at FROM private_messages WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "637d8d9ec323a2d6cfc34979965c6e0e26eb30f47be64aed0171f80958980c1a"
+}

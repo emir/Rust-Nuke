@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT moved_to AS \"id!\" FROM forum_topics WHERE id = ? AND moved_to IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "moved_to"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "d0fc0746b69d5666f460d9a51a69a197cebba5fabffe432dc325bd887c1f4a21"
+}

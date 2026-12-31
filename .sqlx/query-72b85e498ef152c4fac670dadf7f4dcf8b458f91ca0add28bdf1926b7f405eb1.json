@@ -1,0 +1,69 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT u.id, u.username, u.avatar, a.mime, length(a.image) AS \"bytes!: i64\" FROM avatars a JOIN users u ON u.id = a.user_id ORDER BY u.username",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "username",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "avatar",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "avatar"
+          }
+        }
+      },
+      {
+        "name": "mime",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "avatars",
+            "name": "mime"
+          }
+        }
+      },
+      {
+        "name": "bytes!: i64",
+        "ordinal": 4,
+        "type_info": "Null",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "72b85e498ef152c4fac670dadf7f4dcf8b458f91ca0add28bdf1926b7f405eb1"
+}

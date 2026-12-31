@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT username, email FROM users WHERE ?1 = 0 OR id IN (SELECT user_id FROM usergroup_members WHERE group_id = ?1 AND NOT pending) ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "username",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "email",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "email"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "6661d7c46349f7440151987a1abae9c55fe6569832507a140c54cae54b412e41"
+}

@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT EXISTS (SELECT 1 FROM forum_posts WHERE user_id = ?1 AND created_at > ?2) OR ?1 IS NULL AND EXISTS (SELECT 1 FROM forum_posts WHERE user_id IS NULL AND ip = ?3 AND created_at > ?2) AS \"e!: bool\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "e!: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c357595bdf4dd24bf85c9b648dfd37b9ea39e216f3b5998dd934d59ff7edd86c"
+}

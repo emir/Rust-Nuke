@@ -1,0 +1,69 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT g.id, g.name, g.kind, g.moderator_id IS ?1 AND ?1 IS NOT NULL AS \"leads!: bool\", m.pending AS \"pending?\" FROM usergroups g\n           LEFT JOIN usergroup_members m ON m.group_id = g.id AND m.user_id = ?1 ORDER BY g.name",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "leads!: bool",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "pending?",
+        "ordinal": 4,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "usergroup_members",
+            "name": "pending"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "a7c7328e336cbc21bb471e68a52234372830f8a4129a0551d76ec7aed5046664"
+}

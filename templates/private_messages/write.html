@@ -1,0 +1,6 @@
+{% import "forums/parts.html" as p %}{% import "private_messages/parts.html" as pm %}{% call p::errors(errors) %}{% endcall %}{% call p::preview(b, preview) %}{% endcall %}{% call pm::nav(nav) %}{% endcall %}<br><form method="post" action="{{ action }}">{% call p::top(b) %}{% endcall %}
+<table class="forumline pad3" style="width:100%"><tr><th class="thHead" colspan="2"><b>{{ heading }}</b></th></tr><tr><td class="row1"><span class="gen"><b>{{ "Username"|t }}</b></span></td><td class="row2"><input type="text" class="post" name="username" value="{{ to }}" aria-label="{{ "Username"|t }}" size="25" maxlength="25">&nbsp;<a href="/forums/search/users" target="_blank" rel="opener" class="liteoption">{{ "Find a username"|t }}</a></td></tr>
+{% call p::editor(b, e, rows, true, "message") %}{% endcall %}</td></tr>
+<tr><td class="catBottom" colspan="2" style="text-align:center"><button class="mainoption" name="op" value="preview">{{ "Preview"|t }}</button>&nbsp;<button class="mainoption" name="op" value="post">{{ "Submit"|t }}</button></td></tr></table>
+<table class="sp2" style="width:100%"><tr><td class="bottom"></td><td class="bottom" style="text-align:right"><span class="gensmall">{{ b.zone() }}</span></td></tr></table></form>{{ jump|safe }}
+<script src="/static/editor.js" defer></script>

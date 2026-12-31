@@ -6,7 +6,7 @@ use std::net::IpAddr;
 /// Built-in blocks an administrator can place.
 pub const FILES: &[(&str, &str)] = &[
     ("big_story", "Today's Big Story"), ("categories", "Categories Menu"), ("last_articles", "Last 5 Articles"), ("old_articles", "Past Articles"),
-    ("random_headlines", "Random Headlines"), ("survey", "Survey"),
+    ("random_headlines", "Random Headlines"), ("survey", "Survey"), ("forums", "Forums"),
     ("languages", "Languages"), ("login", "Login"), ("modules", "Modules"), ("search", "Search"), ("user_info", "User Info"), ("online", "Who's Online"),
 ];
 
@@ -67,7 +67,7 @@ struct ModulesBlock { menu: Vec<(String, String)>, admin: bool, hidden: Vec<(Str
 struct AdminBlock;
 #[derive(Template)]
 #[template(path = "blocks/online.html")]
-struct OnlineBlock<'a> { guests: i64, members: i64, user: Option<&'a str>, anonymous: &'a str }
+struct OnlineBlock<'a> { guests: i64, members: i64, user: Option<&'a str>, anonymous: &'a str, mail: (i64, i64) }
 #[derive(Template)]
 #[template(path = "blocks/languages.html")]
 struct LanguagesBlock { languages: Vec<String>, current: String, flags: bool }
@@ -79,7 +79,7 @@ struct LoginBlock;
 struct SearchBlock;
 #[derive(Template)]
 #[template(path = "blocks/user_info.html")]
-struct UserInfoBlock<'a> { user: Option<&'a str>, anonymous: &'a str, latest: Option<String>, today: i64, yesterday: i64, overall: i64, online: Online, names: Vec<String> }
+struct UserInfoBlock<'a> { user: Option<&'a str>, anonymous: &'a str, latest: Option<String>, today: i64, yesterday: i64, overall: i64, online: Online, names: Vec<String>, mail: (i64, i64) }
 
 #[derive(Template)]
 #[template(path = "blocks/big_story.html")]
@@ -105,6 +105,15 @@ pub async fn login_box(ctx: &Ctx) -> Result<Option<String>> {
 }
 
 pub struct Online { pub guests: i64, pub members: i64 }
+
+/// Private messages in the visitor's inbox: unread and read.
+async fn private_mail(ctx: &Ctx) -> Result<(i64, i64)> {
+    let Some(user) = &ctx.user else { return Ok((0, 0)) };
+    let n = sqlx::query!(
+        r#"SELECT COALESCE(SUM(unread), 0) AS "unread!: i64", COUNT(*) AS "n!: i64" FROM private_messages WHERE owner_id = ? AND box = 'inbox'"#, user.id
+    ).fetch_one(&ctx.app.db).await?;
+    Ok((n.unread, n.n - n.unread))
+}
 
 /// Visitors of the last hour.
 pub async fn online(ctx: &Ctx) -> Result<Online> {
@@ -155,7 +164,7 @@ pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
         (_, "online") => {
             class = "text-center p-1";
             let Online { guests, members } = online(ctx).await?;
-            html = Some(OnlineBlock { guests, members, user, anonymous: &ctx.settings.anonymous }.render()?);
+            html = Some(OnlineBlock { guests, members, user, anonymous: &ctx.settings.anonymous, mail: private_mail(ctx).await? }.render()?);
         }
         (_, "languages") => {
             class = "text-center p-1";
@@ -175,9 +184,10 @@ pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
             let names = sqlx::query_scalar!(
                 "SELECT u.username FROM online o JOIN users u ON u.id = o.user_id WHERE o.last_seen > ? AND NOT u.hide_online ORDER BY u.username LIMIT 50", since
             ).fetch_all(db).await?;
-            let block = UserInfoBlock { user, anonymous: &ctx.settings.anonymous, latest, today, yesterday, overall, online: online(ctx).await?, names };
+            let block = UserInfoBlock { user, anonymous: &ctx.settings.anonymous, latest, today, yesterday, overall, online: online(ctx).await?, names, mail: private_mail(ctx).await? };
             html = Some(block.render()?);
         }
+        (_, "forums") => html = crate::forums::block(ctx).await?,
         (_, "survey") => if let Some(id) = crate::surveys::current(ctx).await? { html = crate::surveys::booth(ctx, id, false).await? },
         (_, "big_story") => {
             let today = now() / 86400 * 86400;
@@ -304,6 +314,7 @@ pub async fn upkeep(app: &crate::App) -> std::result::Result<(), Box<dyn std::er
     sqlx::query!("DELETE FROM broadcasts WHERE created_at < ?", minutes).execute(db).await?;
     members::end_subscriptions(app).await?;
     crate::news::publish_due(app).await?;
+    crate::forums::upkeep(app).await?;
     let due = sqlx::query!("SELECT id, url FROM blocks WHERE kind = 'rss' AND active AND fetched_at + refresh <= ?", now).fetch_all(db).await?;
     for b in due {
         // A failing feed keeps its last headlines and is tried again at the next refresh.

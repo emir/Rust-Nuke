@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM forum_polls WHERE topic_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "f3fe730a74c5b0a0e0198a6c378c917420b5d80262153bfa9799f494a14ee953"
+}

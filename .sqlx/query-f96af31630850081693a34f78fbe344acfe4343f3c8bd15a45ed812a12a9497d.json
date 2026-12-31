@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT code, image, emotion FROM forum_smilies ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "code",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_smilies",
+            "name": "code"
+          }
+        }
+      },
+      {
+        "name": "image",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_smilies",
+            "name": "image"
+          }
+        }
+      },
+      {
+        "name": "emotion",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_smilies",
+            "name": "emotion"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f96af31630850081693a34f78fbe344acfe4343f3c8bd15a45ed812a12a9497d"
+}

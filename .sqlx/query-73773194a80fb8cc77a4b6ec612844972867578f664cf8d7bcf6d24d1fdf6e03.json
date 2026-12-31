@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_posts (topic_id, user_id, name, ip, subject, body, html, bbcode, smilies, signature, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 11
+    },
+    "nullable": []
+  },
+  "hash": "73773194a80fb8cc77a4b6ec612844972867578f664cf8d7bcf6d24d1fdf6e03"
+}

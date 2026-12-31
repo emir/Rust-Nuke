@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT forum_id, allowed, moderator FROM forum_access WHERE group_id IS ? AND user_id IS ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_access",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "allowed",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_access",
+            "name": "allowed"
+          }
+        }
+      },
+      {
+        "name": "moderator",
+        "ordinal": 2,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_access",
+            "name": "moderator"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "647c8d17a320e50a37f49478a6d10a2f51839f5a7c400739904ea700a1c1ddda"
+}

@@ -237,11 +237,11 @@ async fn messages() {
 }
 
 /// Every link, form, picture and style class on the pages leads somewhere.
-#[tokio::test]
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn pages_are_sound() {
     let s = Site::new().await;
     let owner = s.owner().await;
-    let css: String = ["static/theme.css", "static/app.css"].map(|f| std::fs::read_to_string(f).unwrap()).concat().replace('\\', "");
+    let css: String = ["static/theme.css", "static/app.css", "static/forums.css"].map(|f| std::fs::read_to_string(f).unwrap()).concat().replace('\\', "");
     let links = regex::Regex::new(r#"(?:href|src)="(/[^"]*)""#).unwrap();
     let classes = regex::Regex::new(r#"class="([^"]*)""#).unwrap();
     let mut seen = std::collections::HashSet::new();
@@ -255,7 +255,25 @@ async fn pages_are_sound() {
         "/admin/news", "/admin/news/1", "/admin/news/1/delete", "/admin/news/3", "/admin/news/categories/add", "/admin/news/categories/edit", "/admin/news/categories/edit?id=1",
         "/admin/news/categories/delete", "/admin/news/categories/1/move", "/admin/submissions", "/admin/submissions/1", "/admin/submissions/delete",
         "/admin/topics", "/admin/topics/1", "/admin/topics/1/delete", "/admin/topics/1/links/1", "/admin/surveys", "/admin/surveys/edit", "/admin/surveys/delete", "/admin/surveys/1", "/admin/surveys/1/delete",
-        "/admin/moderation/news", "/admin/moderation/surveys", "/admin/moderation/comments/3", "/admin/moderation/comments/1/delete"];
+        "/admin/moderation/news", "/admin/moderation/surveys", "/admin/moderation/comments/3", "/admin/moderation/comments/1/delete",
+        "/forums", "/forums/1", "/forums/category/1", "/forums/topic/1", "/forums/1/new", "/forums/topic/1/reply", "/forums/post/1/edit", "/forums/post/1/delete", "/forums/1/moderate", "/forums/topic/1/split",
+        "/forums/post/1/ip", "/forums/search", "/forums/search/results?keywords=text", "/forums/search/results?mode=own&show=posts", "/forums/search/users", "/forums/user/Neo", "/forums/online", "/forums/faq", "/forums/bbcode",
+        "/forums/smilies", "/forums/groups", "/forums/groups/1", "/private-messages", "/private-messages/sentbox", "/private-messages/outbox", "/private-messages/savebox", "/private-messages/new", "/private-messages/1", "/private-messages/popup",
+        "/admin/forums", "/admin/forums/config", "/admin/forums/massemail", "/admin/forums/avatars", "/admin/forums/users", "/admin/forums/users/1", "/admin/forums/manage", "/admin/forums/manage/new?category=1", "/admin/forums/manage/1",
+        "/admin/forums/manage/1/delete", "/admin/forums/manage/category/1", "/admin/forums/manage/category/1/delete", "/admin/forums/permissions", "/admin/forums/permissions/1", "/admin/forums/permissions/1?mode=advanced",
+        "/admin/forums/prune", "/admin/forums/prune/1", "/admin/forums/groups", "/admin/forums/groups/new", "/admin/forums/groups/1", "/admin/forums/groupperms", "/admin/forums/groupperms/1", "/admin/forums/groupperms/1?mode=advanced",
+        "/admin/forums/userperms", "/admin/forums/userperms/1", "/admin/forums/ranks", "/admin/forums/ranks/1", "/admin/forums/smilies", "/admin/forums/smilies/1", "/admin/forums/smilies/import", "/admin/forums/words", "/admin/forums/words/1",
+        "/admin/forums/disallow", "/admin/forums/ban"];
+    s.post("/admin/modules/Forums/status", &owner, "active=1").await;
+    s.post("/admin/forums/manage", &owner, "op=add&title=General").await;
+    s.post("/admin/forums/manage/new", &owner, "forumname=Talk&category=1&locked=0").await;
+    s.post("/admin/forums/groups/new", &owner, "group_name=Crew&username=Neo&group_type=0").await;
+    s.post("/admin/forums/words/0", &owner, "word=darn&replacement=x").await;
+    s.post("/admin/forums/disallow", &owner, "disallowed_user=root").await;
+    s.post("/admin/forums/ban", &owner, "ban_ip=1.2.3.4&ban_email=a@b.example").await;
+    s.post("/forums/1/new", &owner, "subject=Topic&message=Text+:)&op=post&poll_title=P&poll_option_id=0&poll_option_text=a&poll_option_id=0&poll_option_text=b").await;
+    s.post("/private-messages/new", &owner, "username=Boss&subject=Hi&message=Text&op=post").await;
+    s.post("/admin/blocks", &owner, "title=Forums&blockfile=forums&bposition=r&active=1&view=all").await;
     let story = "topic=1&hometext=Intro&bodytext=Text&notes=Note&ihome=1&acomm=1&op=post";
     s.post("/admin/news/categories/add", &owner, "title=Tips").await;
     s.post("/admin/news", &owner, &format!("subject=One&catid=1&assotop=1&pollTitle=Poll&option1=a&option2=b&{story}")).await;
@@ -267,7 +285,7 @@ async fn pages_are_sound() {
     s.post("/surveys/1/vote", &owner, "voteID=1").await;
     s.post("/submit-news", "", "subject=Sent&story=Text&op=ok").await;
     sqlx::query("INSERT INTO comments (story_id, parent_id, name, ip, subject, body, approved, created_at) VALUES (1, 1, '', '', 'Wait', 'x', 0, 1)").execute(&s.app.db).await.unwrap();
-    let guest = ["/news/1", "/surveys/1/results", "/stories-archive/all", "/submit-news", "/", "/your-account", "/your-account/new", "/your-account/lost-password", "/your-account/activate/x"];
+    let guest = ["/forums", "/forums/1", "/forums/topic/1", "/forums/groups/1", "/forums/login", "/news/1", "/surveys/1/results", "/stories-archive/all", "/submit-news", "/", "/your-account", "/your-account/new", "/your-account/lost-password", "/your-account/activate/x"];
     for (path, who) in SUPER_PAGES.iter().chain(&more).map(|p| (p, owner.as_str())).chain(guest.iter().map(|p| (p, ""))) {
         let Page { body, status, .. } = s.get(path, who).await;
         assert!(status == StatusCode::OK || path.ends_with("/x"), "{path}: {status}");
@@ -276,9 +294,17 @@ async fn pages_are_sound() {
         }
         for l in links.captures_iter(&body) { seen.insert((l[1].replace("&#38;", "&"), who)); }
     }
-    for (link, who) in seen.iter().filter(|l| !l.0.ends_with("/logout") && !l.0.ends_with("/your-account/activate/x")) {
-        let status = s.get(link, who).await.status;
-        // Guests also see links to places that ask them to sign in.
-        assert!(status == StatusCode::OK || who.is_empty() && status == StatusCode::UNAUTHORIZED, "{link}: {status}");
+    // There are hundreds of them: several at a time.
+    let site = std::sync::Arc::new(s);
+    let mut visits = tokio::task::JoinSet::new();
+    for (link, who) in seen.into_iter().filter(|l| !l.0.ends_with("/logout") && !l.0.ends_with("/your-account/activate/x")) {
+        let (s, who) = (site.clone(), who.to_owned());
+        visits.spawn(async move {
+            let mut page = s.get(&link, &who).await;
+            if page.status == StatusCode::SEE_OTHER { page = s.get(page.location.split('#').next().unwrap(), &who).await }
+            // Guests also see links to places that ask them to sign in.
+            assert!(page.status == StatusCode::OK || who.is_empty() && page.status == StatusCode::UNAUTHORIZED, "{link}: {}", page.status);
+        });
     }
+    while let Some(done) = visits.join_next().await { done.unwrap() }
 }

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE private_messages SET box = 'savebox', unread = 0, announced = 1 WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "8a944bfcc78e4e849789bcf5bce4ca2f6f2ab203b80960434114fea152b03f57"
+}

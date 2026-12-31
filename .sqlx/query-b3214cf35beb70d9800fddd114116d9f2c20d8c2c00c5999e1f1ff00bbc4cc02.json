@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_watches SET mailed = 0 WHERE user_id = ? AND topic_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "b3214cf35beb70d9800fddd114116d9f2c20d8c2c00c5999e1f1ff00bbc4cc02"
+}

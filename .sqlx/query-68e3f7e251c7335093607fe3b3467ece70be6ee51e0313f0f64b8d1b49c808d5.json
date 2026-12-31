@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_posts SET subject = ?, body = ?, html = ?, bbcode = ?, smilies = ?, signature = ?, edits = edits + ?, edited_at = CASE WHEN ? THEN ? ELSE edited_at END WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 10
+    },
+    "nullable": []
+  },
+  "hash": "68e3f7e251c7335093607fe3b3467ece70be6ee51e0313f0f64b8d1b49c808d5"
+}

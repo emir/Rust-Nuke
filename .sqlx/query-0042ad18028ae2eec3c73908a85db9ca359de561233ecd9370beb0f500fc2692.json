@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_topics SET forum_id = ? WHERE forum_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "0042ad18028ae2eec3c73908a85db9ca359de561233ecd9370beb0f500fc2692"
+}

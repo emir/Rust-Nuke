@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM usergroups WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "d89a6cb2a58ea2cd689083ca768e5288ca48cd9e5740d0a16af14c57ffe48cd4"
+}

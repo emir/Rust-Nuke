@@ -1,0 +1,6 @@
+<form method="post"><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead" colspan="2">{{ head|t }}</th></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ label|t }}</td><td class="row1 px-1.5 py-1">{{ name }}</td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Move all contents"|t }}</td><td class="row1 px-1.5 py-1"><select class="field max-w-full" name="to" aria-label="{{ "Move all contents"|t }}">{% for (value, text) in targets %}<option value="{{ value }}"{% if value.to_string() == "".to_string() %} selected{% endif %}>{{ text|t }}</option>{% endfor %}</select></td></tr>
+<tr><td class="catBottom px-1.5 py-1 text-center" colspan="2"><button class="mainoption btn">{{ "Move and Delete"|t }}</button></td></tr>
+</table></div></form>

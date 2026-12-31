@@ -1,0 +1,81 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT o.forum_seen, o.forum_place, o.forum_id, u.id AS \"id?\", u.username AS \"username?\", COALESCE(u.hide_online, 0) AS \"hidden!: bool\"\n           FROM online o LEFT JOIN users u ON u.id = o.user_id WHERE o.forum_seen > ? ORDER BY o.forum_seen DESC LIMIT 500",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_seen",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "online",
+            "name": "forum_seen"
+          }
+        }
+      },
+      {
+        "name": "forum_place",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "online",
+            "name": "forum_place"
+          }
+        }
+      },
+      {
+        "name": "forum_id",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "online",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "id?",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "username?",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "hidden!: bool",
+        "ordinal": 5,
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "ef07e8a1564b97549a32e5f3407465852d9eda13b119e4d4367caa06d5f530f2"
+}

@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT t.id, t.title FROM forum_topics t JOIN forums f ON f.id = t.forum_id\n         WHERE t.moved_to IS NULL AND substr(f.levels, 1, 1) = '0' AND substr(f.levels, 2, 1) = '0' ORDER BY t.last_at DESC, t.id DESC LIMIT 10",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "title"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "4583d6d6b08b49385ae6bf7b509c7bd76db04c23c25b805b175c883399876f79"
+}

@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT COUNT(*) AS \"n!: i64\" FROM private_messages WHERE CASE WHEN ?2 = 'outbox' THEN sender_id = ?1 AND box = 'inbox' AND unread ELSE owner_id = ?1 AND box = ?2 END AND created_at >= ?3",
+  "describe": {
+    "columns": [
+      {
+        "name": "n!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c7005d716666ebadd91086f944be7edec5e97be57630f2ee0ed2fbc9a19a9a5a"
+}

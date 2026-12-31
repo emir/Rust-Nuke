@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_topics SET (replies, first_post, last_post) = (SELECT COUNT(*) - 1, MIN(id), MAX(id) FROM forum_posts WHERE topic_id = ?1),\n           last_at = COALESCE((SELECT created_at FROM forum_posts WHERE topic_id = ?1 ORDER BY id DESC LIMIT 1), 0) WHERE id = ?1 OR moved_to = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "4e51bc63f7a40f313dedaec1393aa22b4cf5d60ba109e1d9dac85b47e15210ba"
+}

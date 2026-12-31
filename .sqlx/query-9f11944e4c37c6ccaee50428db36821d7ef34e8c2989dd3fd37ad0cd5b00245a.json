@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_topics (forum_id, title, kind) VALUES (?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "9f11944e4c37c6ccaee50428db36821d7ef34e8c2989dd3fd37ad0cd5b00245a"
+}

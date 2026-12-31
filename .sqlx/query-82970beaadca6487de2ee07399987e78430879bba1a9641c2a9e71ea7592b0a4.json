@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT a.forum_id, u.id AS \"user_id?\", u.username AS \"username?\", g.id AS \"group_id?\", g.name AS \"group?\"\n               FROM forum_access a LEFT JOIN users u ON u.id = a.user_id LEFT JOIN usergroups g ON g.id = a.group_id\n               WHERE a.moderator AND (g.id IS NULL OR g.kind < 2) ORDER BY u.username, g.name",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_access",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "user_id?",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "username?",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "group_id?",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "group?",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      null,
+      false,
+      null,
+      false
+    ]
+  },
+  "hash": "82970beaadca6487de2ee07399987e78430879bba1a9641c2a9e71ea7592b0a4"
+}

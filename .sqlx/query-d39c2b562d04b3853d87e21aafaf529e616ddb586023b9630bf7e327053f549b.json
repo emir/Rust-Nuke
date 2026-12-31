@@ -1,0 +1,59 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT forum_seen, forum_visit, max(forum_read, created_at) AS \"read_to!: i64\",\n                 (SELECT COUNT(*) FROM private_messages WHERE owner_id = u.id AND box = 'inbox' AND unread) AS \"unread!: i64\",\n                 popup_pm AND EXISTS (SELECT 1 FROM private_messages WHERE owner_id = u.id AND box = 'inbox' AND unread AND NOT announced) AS \"popup!: bool\"\n               FROM users u WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_seen",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "forum_seen"
+          }
+        }
+      },
+      {
+        "name": "forum_visit",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "forum_visit"
+          }
+        }
+      },
+      {
+        "name": "read_to!: i64",
+        "ordinal": 2,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "unread!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "popup!: bool",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "d39c2b562d04b3853d87e21aafaf529e616ddb586023b9630bf7e327053f549b"
+}

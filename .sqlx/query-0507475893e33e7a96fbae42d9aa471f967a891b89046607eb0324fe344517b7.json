@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_categories (title, position) SELECT ?, COALESCE(MAX(position), 0) + 1 FROM forum_categories",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "0507475893e33e7a96fbae42d9aa471f967a891b89046607eb0324fe344517b7"
+}

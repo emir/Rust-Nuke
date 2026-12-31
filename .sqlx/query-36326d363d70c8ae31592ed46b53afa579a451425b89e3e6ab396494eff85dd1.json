@@ -1,0 +1,107 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, forum_id, title, kind, locked, COALESCE(first_post, 0) AS \"first_post!: i64\", COALESCE(last_post, 0) AS \"last_post!: i64\", last_at,\n                 EXISTS (SELECT 1 FROM forum_polls WHERE topic_id = t.id) AS \"poll!: bool\"\n               FROM forum_topics t WHERE id = ? AND moved_to IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "forum_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "locked",
+        "ordinal": 4,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "locked"
+          }
+        }
+      },
+      {
+        "name": "first_post!: i64",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "last_post!: i64",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "last_at",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "last_at"
+          }
+        }
+      },
+      {
+        "name": "poll!: bool",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "36326d363d70c8ae31592ed46b53afa579a451425b89e3e6ab396494eff85dd1"
+}

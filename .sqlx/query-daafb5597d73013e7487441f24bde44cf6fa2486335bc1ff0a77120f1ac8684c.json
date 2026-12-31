@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT allow_pm FROM users WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "allow_pm",
+        "ordinal": 0,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "allow_pm"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "daafb5597d73013e7487441f24bde44cf6fa2486335bc1ff0a77120f1ac8684c"
+}

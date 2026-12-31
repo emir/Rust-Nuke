@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_images (name, mime, image) VALUES (?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "96b8dbc125dcdf553f2cf7373e146a64f6744fa9b12ede20aa50e7eac5601cc5"
+}

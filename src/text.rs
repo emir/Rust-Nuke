@@ -58,6 +58,26 @@ pub fn month_name(month: u32) -> String {
     chrono::NaiveDate::from_ymd_opt(2000, month, 1).map_or(String::new(), |d| t(&d.format("%B").to_string()))
 }
 
+/// The format of PHP's date(), which members can choose for the forums. `zone`: hours from GMT.
+pub fn php_date(time: i64, format: &str, zone: i64) -> String {
+    let d = date(time + zone * 3600);
+    let mut out = String::new();
+    let mut letters = format.chars();
+    while let Some(c) = letters.next() {
+        let code = match c {
+            'd' => "%d", 'j' => "%-d", 'm' => "%m", 'n' => "%-m", 'Y' => "%Y", 'y' => "%y", 'H' => "%H", 'G' => "%-H", 'h' => "%I", 'g' => "%-I",
+            'i' => "%M", 's' => "%S", 'a' => "%P", 'A' => "%p", 'z' => "%-j", 'w' => "%w",
+            'D' => "%a", 'l' => "%A", 'M' => "%b", 'F' => "%B",
+            'S' => { out += match d.format("%-d").to_string().as_str() { "1" | "21" | "31" => "st", "2" | "22" => "nd", "3" | "23" => "rd", _ => "th" }; continue }
+            '\\' => { out.extend(letters.next()); continue }
+            _ => { out.push(c); continue }
+        };
+        let text = d.format(code).to_string();
+        out += &if matches!(c, 'D' | 'l' | 'M' | 'F') { t(&text) } else { text };
+    }
+    out
+}
+
 /// An average as PHP-Nuke showed it: "4.25", "3.5", "5".
 pub fn average(value: Option<f64>) -> String {
     let text = format!("{:.2}", (value.unwrap_or(0.0) * 100.0).floor() / 100.0);
@@ -92,6 +112,8 @@ mod tests {
     #[test]
     fn dates_and_averages() {
         assert_eq!(long_date(1_053_612_312), "Thursday, May 22 @ 14:05:12 UTC");
+        assert_eq!(php_date(1_053_612_312, "D M d, Y g:i a", 0), "Thu May 22, 2003 2:05 pm");
+        assert_eq!(php_date(1_053_612_312, r"jS \d H:i", 10), "23rd d 00:05");
         assert_eq!([Some(4.259), Some(3.5), Some(5.0), None].map(average), ["4.25", "3.5", "5", "0"]);
     }
 }

@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM forum_posts WHERE topic_id = ?1 AND created_at > max(?3, COALESCE((SELECT read_at FROM forum_reads WHERE topic_id = ?1 AND user_id = ?2), 0),\n             COALESCE((SELECT read_at FROM forum_marks WHERE forum_id = ?4 AND user_id = ?2), 0)) ORDER BY id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "1ef935dbda14895d307f6bac43e6264c415e82e76d905018871aa4179df6b329"
+}

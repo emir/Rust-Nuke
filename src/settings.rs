@@ -80,6 +80,27 @@ settings! {
     user_news: bool = true;
     censor_mode: i64 = 1;
     censor_replace: String = "*****";
+    forum_closed: bool = false;
+    forum_email: bool = false;
+    forum_flood: i64 = 15;
+    forum_topics: i64 = 50;
+    forum_posts: i64 = 15;
+    forum_hot: i64 = 25;
+    forum_date: String = "D M d, Y g:i a";
+    forum_zone: i64 = 0;
+    forum_prune: bool = false;
+    forum_poll_options: i64 = 10;
+    forum_html: bool = true;
+    forum_html_tags: String = "b,i,u,pre";
+    forum_bbcode: bool = true;
+    forum_smilies: bool = true;
+    forum_signatures: bool = true;
+    forum_record: i64 = 0;
+    forum_record_at: i64 = 0;
+    pm_on: bool = true;
+    pm_inbox: i64 = 100;
+    pm_sentbox: i64 = 100;
+    pm_savebox: i64 = 100;
 }
 
 impl Settings {

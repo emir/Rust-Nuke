@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO usergroups (name, description, kind, moderator_id) VALUES (?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "544dcc9633dc799da8be449029baf8f2d68878ac173054a000b719adf7c467f6"
+}

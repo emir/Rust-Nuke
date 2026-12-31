@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT DISTINCT forum_id FROM forum_access WHERE user_id IN (SELECT user_id FROM usergroup_members WHERE group_id = ? AND NOT pending)",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_access",
+            "name": "forum_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c02149721cd5307de583e02e581e24faf54fd36feeded13c255fa54880592975"
+}

@@ -65,13 +65,7 @@ impl Member {
             None => Ok(None),
         }
     }
-    pub fn avatar_url(&self) -> String {
-        match self.avatar.strip_prefix("upload:") {
-            Some(time) => format!("/avatar/{}?{time}", self.id),
-            None if self.avatar.is_empty() => format!("{GALLERY}blank.gif"),
-            None => format!("{GALLERY}{}", self.avatar),
-        }
-    }
+    pub fn avatar_url(&self) -> String { avatar_url(self.id, &self.avatar) }
     /// The address everybody may see.
     pub fn public_email(&self) -> &str {
         if !self.fake_email.is_empty() { &self.fake_email } else if self.show_email { &self.email } else { "" }
@@ -85,6 +79,13 @@ impl Member {
     }
 }
 
+pub fn avatar_url(id: i64, avatar: &str) -> String {
+    match avatar.strip_prefix("upload:") {
+        Some(time) => format!("/avatar/{id}?{time}"),
+        None if avatar.is_empty() => format!("{GALLERY}blank.gif"),
+        None => format!("{GALLERY}{avatar}"),
+    }
+}
 pub const GALLERY: &str = "/static/modules/Forums/images/avatars/gallery/";
 
 // ---- checks for new accounts

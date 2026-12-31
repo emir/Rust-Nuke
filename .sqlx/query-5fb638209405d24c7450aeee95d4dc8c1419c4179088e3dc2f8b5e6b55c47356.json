@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE private_messages SET announced = 1 WHERE owner_id = ? AND NOT announced",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "5fb638209405d24c7450aeee95d4dc8c1419c4179088e3dc2f8b5e6b55c47356"
+}

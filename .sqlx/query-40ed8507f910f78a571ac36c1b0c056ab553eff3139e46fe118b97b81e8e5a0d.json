@@ -1,0 +1,59 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT u.id AS \"id?\", u.username AS \"username?\", COALESCE(u.hide_online, 0) AS \"hidden!: bool\", a.user_id IS NOT NULL AS \"admin!: bool\",\n             EXISTS (SELECT 1 FROM forum_access x WHERE x.moderator AND (x.user_id = u.id OR x.group_id IN (SELECT group_id FROM usergroup_members WHERE user_id = u.id AND NOT pending))) AS \"moderator!: bool\"\n           FROM online o LEFT JOIN users u ON u.id = o.user_id LEFT JOIN admins a ON a.user_id = u.id\n           WHERE o.forum_seen > ?1 AND (?2 IS NULL OR o.forum_id = ?2) ORDER BY u.username",
+  "describe": {
+    "columns": [
+      {
+        "name": "id?",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "username?",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "hidden!: bool",
+        "ordinal": 2,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "admin!: bool",
+        "ordinal": 3,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "moderator!: bool",
+        "ordinal": 4,
+        "type_info": "Null",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      null,
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "40ed8507f910f78a571ac36c1b0c056ab553eff3139e46fe118b97b81e8e5a0d"
+}

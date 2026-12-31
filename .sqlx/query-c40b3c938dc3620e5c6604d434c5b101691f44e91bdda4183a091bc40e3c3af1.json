@@ -1,0 +1,259 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT p.id AS \"id!\", p.user_id, COALESCE(u.username, p.name) AS \"name!: String\", p.subject, p.body, p.html, p.bbcode, p.smilies, p.signature, p.created_at, p.edited_at, p.edits,\n             u.created_at AS \"joined?\", u.rank_id AS \"rank_id?\", u.avatar AS \"avatar?\", COALESCE(u.location, '') AS \"location!: String\", COALESCE(u.signature, '') AS \"sig!: String\",\n             COALESCE(u.email, '') AS \"email!: String\", COALESCE(u.show_email, 0) AS \"show_email!: bool\", COALESCE(u.url, '') AS \"url!: String\", COALESCE(u.icq, '') AS \"icq!: String\",\n             COALESCE(u.aim, '') AS \"aim!: String\", COALESCE(u.yim, '') AS \"yim!: String\", COALESCE(u.msnm, '') AS \"msnm!: String\",\n             (SELECT COUNT(*) FROM forum_posts x WHERE x.user_id = u.id) AS \"posts!: i64\"\n           FROM forum_posts p LEFT JOIN users u ON u.id = p.user_id WHERE p.topic_id = ?1 AND p.created_at >= ?2\n           ORDER BY CASE WHEN ?3 THEN -p.id ELSE p.id END LIMIT ?4 OFFSET ?5",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "user_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "name!: String",
+        "ordinal": 2,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "subject",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "html",
+        "ordinal": 5,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "html"
+          }
+        }
+      },
+      {
+        "name": "bbcode",
+        "ordinal": 6,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "bbcode"
+          }
+        }
+      },
+      {
+        "name": "smilies",
+        "ordinal": 7,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "smilies"
+          }
+        }
+      },
+      {
+        "name": "signature",
+        "ordinal": 8,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "signature"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "edited_at",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "edited_at"
+          }
+        }
+      },
+      {
+        "name": "edits",
+        "ordinal": 11,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "edits"
+          }
+        }
+      },
+      {
+        "name": "joined?",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "rank_id?",
+        "ordinal": 13,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "rank_id"
+          }
+        }
+      },
+      {
+        "name": "avatar?",
+        "ordinal": 14,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "avatar"
+          }
+        }
+      },
+      {
+        "name": "location!: String",
+        "ordinal": 15,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "sig!: String",
+        "ordinal": 16,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "email!: String",
+        "ordinal": 17,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "show_email!: bool",
+        "ordinal": 18,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "url!: String",
+        "ordinal": 19,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "icq!: String",
+        "ordinal": 20,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "aim!: String",
+        "ordinal": 21,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "yim!: String",
+        "ordinal": 22,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "msnm!: String",
+        "ordinal": 23,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "posts!: i64",
+        "ordinal": 24,
+        "type_info": "Null",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      null,
+      true,
+      null,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "c40b3c938dc3620e5c6604d434c5b101691f44e91bdda4183a091bc40e3c3af1"
+}

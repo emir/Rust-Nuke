@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_words SET word = ?, replacement = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "51cf06c5a180568e931b71034b5c00bb8548fba7358b30ca15f936b1ba167c76"
+}

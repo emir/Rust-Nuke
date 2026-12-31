@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forums SET category_id = ?1, position = position + (SELECT COALESCE(MAX(position), 0) + 1 FROM forums WHERE category_id = ?1) WHERE category_id = ?2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "b8ccb8bf61ab86cd8f8db3dfc49a7de3579e2e2574e7374396f9aa02b4cb6e29"
+}

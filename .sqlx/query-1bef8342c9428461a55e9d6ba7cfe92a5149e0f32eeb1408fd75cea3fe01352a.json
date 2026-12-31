@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE users SET rank_id = NULL WHERE rank_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "1bef8342c9428461a55e9d6ba7cfe92a5149e0f32eeb1408fd75cea3fe01352a"
+}

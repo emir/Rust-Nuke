@@ -1,0 +1,24 @@
+<div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead">{{ "Administration"|t }}</th></tr>
+<tr><td class="row1 px-1.5 py-1 text-left"><a href="/forums">{{ "Forum Index"|t }}</a> | <a href="/admin/forums">{{ "Admin Index"|t }}</a></td></tr>
+<tr><td class="catLeft px-1.5 py-0.5"><span class="cattitle"><b>{{ "General Admin"|t }}</b></span></td></tr>
+<tr><td class="row1 px-1.5 py-1 text-left"><a href="/admin/forums/avatars">{{ "Avatar Management"|t }}</a> | <a href="/admin/forums/config">{{ "Configuration"|t }}</a> | <a href="/admin/forums/massemail">{{ "Mass Email"|t }}</a> | <a href="/admin/forums/smilies">{{ "Smilies"|t }}</a> | <a href="/admin/forums/words">{{ "Word Censors"|t }}</a></td></tr>
+<tr><td class="catLeft px-1.5 py-0.5"><span class="cattitle"><b>{{ "Forum Admin"|t }}</b></span></td></tr>
+<tr><td class="row1 px-1.5 py-1 text-left"><a href="/admin/forums/manage">{{ "Management"|t }}</a> | <a href="/admin/forums/permissions">{{ "Permissions"|t }}</a> | <a href="/admin/forums/prune">{{ "Pruning"|t }}</a></td></tr>
+<tr><td class="catLeft px-1.5 py-0.5"><span class="cattitle"><b>{{ "Group Admin"|t }}</b></span></td></tr>
+<tr><td class="row1 px-1.5 py-1 text-left"><a href="/admin/forums/groups">{{ "Management"|t }}</a> | <a href="/admin/forums/groupperms">{{ "Permissions"|t }}</a></td></tr>
+<tr><td class="catLeft px-1.5 py-0.5"><span class="cattitle"><b>{{ "User Admin"|t }}</b></span></td></tr>
+<tr><td class="row1 px-1.5 py-1 text-left"><a href="/admin/forums/ban">{{ "Ban Control"|t }}</a> | <a href="/admin/forums/disallow">{{ "Disallow names"|t }}</a> | <a href="/admin/forums/users">{{ "Management"|t }}</a> | <a href="/admin/forums/userperms">{{ "Permissions"|t }}</a> | <a href="/admin/forums/ranks">{{ "Ranks"|t }}</a></td></tr>
+</table></div>
+<h2 class="option">{{ "Forum Statistics"|t }}</h2>
+<div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thCornerL">{{ "Statistic"|t }}</th><th class="thTop">{{ "Value"|t }}</th><th class="thTop">{{ "Statistic"|t }}</th><th class="thCornerR">{{ "Value"|t }}</th></tr>
+{% for pair in stats %}<tr>{% for (label, value) in pair %}<td class="row1 px-1.5">{{ label|t }}</td><td class="row2 px-1.5"><b>{{ value }}</b></td>{% endfor %}</tr>
+{% endfor %}</table></div>
+<h2 class="option">{{ "Who is Online"|t }}</h2>
+<div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thCornerL">{{ "Username"|t }}</th><th class="thTop">{{ "Login"|t }}</th><th class="thTop">{{ "Last Updated"|t }}</th><th class="thTop">{{ "Forum Location"|t }}</th><th class="thCornerR">{{ "IP Address"|t }}</th></tr>
+{% for s in seen %}{% if !loop.first %}<tr><td colspan="5" class="row3 h-px"></td></tr>
+{% endif %}<tr><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{% if let Some(id) = s.id %}<a href="/admin/forums/users/{{ id }}">{{ s.name }}</a>{% else %}{{ "Guest"|t }}{% endif %}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ s.login }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ s.seen }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center"><a href="{{ s.url }}">{{ s.place }}</a></td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ s.ip }}</td></tr>
+{% else %}<tr><td class="row1 px-1.5 py-1 text-center" colspan="5">{{ "There are no registered users browsing this forum"|t }}</td></tr>
+{% endfor %}</table></div>

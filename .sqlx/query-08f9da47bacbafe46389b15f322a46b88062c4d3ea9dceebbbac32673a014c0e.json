@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT EXISTS (SELECT 1 FROM forum_poll_options o JOIN forum_polls p ON p.topic_id = o.topic_id WHERE o.id = ? AND o.topic_id = ? AND (p.days = 0 OR p.started + p.days * 86400 > ?)) AS \"e!: bool\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "e!: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "08f9da47bacbafe46389b15f322a46b88062c4d3ea9dceebbbac32673a014c0e"
+}

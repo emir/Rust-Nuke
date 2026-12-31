@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM forum_topics WHERE forum_id = ?1 AND moved_to IS NULL AND CASE WHEN ?4 THEN (last_at, id) > (?2, ?3) ELSE (last_at, id) < (?2, ?3) END\n         ORDER BY CASE WHEN ?4 THEN last_at ELSE -last_at END, CASE WHEN ?4 THEN id ELSE -id END LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "19a0de47df52e781d4b3fdea6d68d909c189f90de0cd8e2e8f695595bad8de54"
+}

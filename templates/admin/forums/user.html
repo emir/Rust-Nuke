@@ -1,0 +1,9 @@
+<h2 class="option">{{ "Username"|t }}: {{ u.username }}</h2>
+<p><a href="/admin/your-account/{{ u.id }}">{{ "Registration and profile information"|t }}</a> | <a href="/admin/forums/userperms/{{ u.id }}">{{ "Permissions"|t }}</a></p>
+<form method="post"><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead" colspan="2">{{ "Special admin-only fields"|t }}</th></tr>
+<tr><td class="row1 px-1.5 py-1 text-left" colspan="2"><span class="gensmall">{{ "These fields are not able to be modified by the users. Here you can set their status and other options that are not given to users."|t }}</span></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2"><span class="gen">{{ "Can send Private Messages"|t }}</span></td><td class="row2 px-1.5 py-1"><label class="inline-flex items-center gap-1 mr-2"><input type="radio" class="radio" name="allow_pm" value="1"{% if u.allow_pm %} checked{% endif %}> {{ "Yes"|t }}</label> <label class="inline-flex items-center gap-1 mr-2"><input type="radio" class="radio" name="allow_pm" value="0"{% if !u.allow_pm %} checked{% endif %}> {{ "No"|t }}</label></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2"><span class="gen">{{ "Rank Title"|t }}</span></td><td class="row2 px-1.5 py-1"><select class="field max-w-full" name="rank" aria-label="{{ "Rank Title"|t }}">{% for (value, text) in ranks %}<option value="{{ value }}"{% if value.to_string() == u.rank_id.unwrap_or_default().to_string() %} selected{% endif %}>{{ text|t }}</option>{% endfor %}</select></td></tr>
+<tr><td class="catBottom px-1.5 py-1 text-center" colspan="2"><button class="mainoption btn">{{ "Submit"|t }}</button> &nbsp;&nbsp; <button type="reset" class="liteoption btn">{{ "Reset"|t }}</button></td></tr>
+</table></div></form>

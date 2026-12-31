@@ -1,0 +1,45 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT COALESCE(u.username, p.name) AS \"name!\", p.subject, p.body FROM forum_posts p LEFT JOIN users u ON u.id = p.user_id WHERE p.id = ? AND topic_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "name!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "subject",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "body"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "db1310fd8fcd91240d6a9813d3fa60bcf6e66473ccd344a245e11a30825e20f5"
+}

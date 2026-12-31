@@ -28,6 +28,15 @@ impl App {
             if let Err(e) = deliver(&app, &to, &subject, text).await { tracing::error!("mail \"{subject}\": {e}") }
         });
     }
+    /// The same mail to many people, one after the other. Each one only sees their own address.
+    pub fn mail_all(&self, letters: Vec<(String, String)>, subject: String) {
+        let app = self.clone();
+        tokio::spawn(async move {
+            for (to, text) in letters {
+                if let Err(e) = deliver(&app, &to, &subject, text).await { tracing::error!("mail \"{subject}\": {e}") }
+            }
+        });
+    }
 }
 
 async fn deliver(app: &App, to: &str, subject: &str, text: String) -> Result<(), Error> {

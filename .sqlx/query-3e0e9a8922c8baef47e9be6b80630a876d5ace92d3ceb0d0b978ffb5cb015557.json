@@ -1,0 +1,110 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, subject, unread, sender_id, receiver_id, sender, receiver, created_at FROM private_messages\n           WHERE CASE WHEN ?2 = 'outbox' THEN sender_id = ?1 AND box = 'inbox' AND unread ELSE owner_id = ?1 AND box = ?2 END AND created_at >= ?3\n           ORDER BY id DESC LIMIT ?4 OFFSET ?5",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "subject",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "name": "unread",
+        "ordinal": 2,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "unread"
+          }
+        }
+      },
+      {
+        "name": "sender_id",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "sender_id"
+          }
+        }
+      },
+      {
+        "name": "receiver_id",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "receiver_id"
+          }
+        }
+      },
+      {
+        "name": "sender",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "sender"
+          }
+        }
+      },
+      {
+        "name": "receiver",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "receiver"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "private_messages",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3e0e9a8922c8baef47e9be6b80630a876d5ace92d3ceb0d0b978ffb5cb015557"
+}

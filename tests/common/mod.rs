@@ -22,9 +22,10 @@ impl Site {
     }
     pub async fn send(&self, req: Request<Body>) -> Page {
         let res = web::router(self.app.clone()).oneshot(req).await.unwrap();
-        let get = |n| res.headers().get(n).map(|v| v.to_str().unwrap().to_owned());
-        let (status, location) = (res.status(), get(header::LOCATION).unwrap_or_default());
-        let cookie = get(header::SET_COOKIE).map(|c| c.split(';').next().unwrap().to_owned());
+        let (status, location, cookie) = {
+            let get = |n| res.headers().get(n).map(|v| v.to_str().unwrap().to_owned());
+            (res.status(), get(header::LOCATION).unwrap_or_default(), get(header::SET_COOKIE).map(|c| c.split(';').next().unwrap().to_owned()))
+        };
         let body = String::from_utf8_lossy(&res.into_body().collect().await.unwrap().to_bytes()).into_owned();
         Page { status, body, location, cookie }
     }

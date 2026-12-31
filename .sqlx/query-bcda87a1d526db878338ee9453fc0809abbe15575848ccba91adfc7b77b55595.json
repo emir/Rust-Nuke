@@ -1,0 +1,57 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT p.id, p.created_at, p.user_id, COALESCE(u.username, p.name) AS \"name!\" FROM forum_posts p LEFT JOIN users u ON u.id = p.user_id\n           WHERE p.id IN (SELECT value FROM json_each(?))",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "user_id",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "name!",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "bcda87a1d526db878338ee9453fc0809abbe15575848ccba91adfc7b77b55595"
+}

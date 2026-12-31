@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE online SET forum_seen = ?1, forum_place = ?2, forum_id = ?3, forum_ip = ?6, forum_from = CASE WHEN forum_seen < ?7 THEN ?1 ELSE forum_from END\n             WHERE visitor = ?4 AND (forum_seen < ?5 OR forum_place <> ?2 OR forum_id IS NOT ?3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "f7e148e6fd5dca7d1be7198dbef66e9c75613a0c43792f9f6bc93bfbb6db5de1"
+}

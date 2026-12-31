@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_smilies (code, image, emotion) VALUES (?1, ?2, ?3) ON CONFLICT (code) DO UPDATE SET image = ?2, emotion = ?3 WHERE ?4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "07831c57a74f67c6f752f658d74e0c8b68cbd881eb1609619864654eb9f2b7e8"
+}

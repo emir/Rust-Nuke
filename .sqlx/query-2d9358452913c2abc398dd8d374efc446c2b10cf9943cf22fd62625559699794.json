@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forums (category_id, name, description, locked, prune, prune_days, prune_every, levels, position)\n         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, COALESCE(MAX(position), 0) + 1 FROM forums WHERE category_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "2d9358452913c2abc398dd8d374efc446c2b10cf9943cf22fd62625559699794"
+}

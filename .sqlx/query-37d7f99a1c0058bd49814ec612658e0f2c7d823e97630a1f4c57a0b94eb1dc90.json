@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM forum_images WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM forum_ranks WHERE image = ?2) AND NOT EXISTS (SELECT 1 FROM forum_smilies WHERE image = ?2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "37d7f99a1c0058bd49814ec612658e0f2c7d823e97630a1f4c57a0b94eb1dc90"
+}

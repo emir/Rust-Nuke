@@ -1,0 +1,186 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT t.id, t.forum_id, t.title, t.kind, t.locked, t.views, t.moved_to, t.replies, t.last_post, t.last_at,\n             a.user_id AS \"author_id?\", COALESCE(au.username, a.name, '') AS \"author!: String\", l.user_id AS \"last_id?\", COALESCE(lu.username, l.name, '') AS \"last_name!: String\",\n             EXISTS (SELECT 1 FROM forum_polls WHERE topic_id = t.id) AS \"poll!: bool\",\n             t.last_at > max(COALESCE((SELECT read_at FROM forum_reads WHERE topic_id = t.id AND user_id = ?), 0),\n                             COALESCE((SELECT read_at FROM forum_marks WHERE forum_id = t.forum_id AND user_id = ?), 0), ?) AS \"unread!: bool\"\n           FROM forum_topics t LEFT JOIN forum_posts a ON a.id = t.first_post LEFT JOIN users au ON au.id = a.user_id\n             LEFT JOIN forum_posts l ON l.id = t.last_post LEFT JOIN users lu ON lu.id = l.user_id WHERE t.forum_id = ? AND t.kind = 2 ORDER BY t.last_at DESC, t.id DESC",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "forum_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "locked",
+        "ordinal": 4,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "locked"
+          }
+        }
+      },
+      {
+        "name": "views",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "views"
+          }
+        }
+      },
+      {
+        "name": "moved_to",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "moved_to"
+          }
+        }
+      },
+      {
+        "name": "replies",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "replies"
+          }
+        }
+      },
+      {
+        "name": "last_post",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "last_post"
+          }
+        }
+      },
+      {
+        "name": "last_at",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "last_at"
+          }
+        }
+      },
+      {
+        "name": "author_id?",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "author!: String",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "last_id?",
+        "ordinal": 12,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "last_name!: String",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "poll!: bool",
+        "ordinal": 14,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "unread!: bool",
+        "ordinal": 15,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "125de6d0bf733155eb952aec87a2874f8881f49e23bc43600164505c6a1098cd"
+}

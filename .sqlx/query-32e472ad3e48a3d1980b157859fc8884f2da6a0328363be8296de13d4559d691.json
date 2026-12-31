@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM private_messages WHERE id IN (SELECT id FROM private_messages WHERE owner_id = ? AND box = ? ORDER BY id DESC LIMIT -1 OFFSET ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "32e472ad3e48a3d1980b157859fc8884f2da6a0328363be8296de13d4559d691"
+}

@@ -1,0 +1,93 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT p.id, p.topic_id, t.forum_id, p.created_at, p.subject, t.title, COALESCE(u.username, p.name) AS \"name!\"\n           FROM forum_posts p JOIN forum_topics t ON t.id = p.topic_id JOIN forums f ON f.id = t.forum_id LEFT JOIN users u ON u.id = p.user_id\n           WHERE t.forum_id IN (SELECT value FROM json_each(?1)) AND p.created_at > ?2 AND (?3 IS NULL OR p.user_id = ?3)\n             AND (?4 IS NULL OR COALESCE(u.username, p.name) LIKE ?4 ESCAPE '\\') AND (?5 IS NULL OR t.forum_id = ?5) AND (?6 IS NULL OR f.category_id = ?6)\n             AND (NOT ?7 OR t.replies = 0) AND (?8 IS NULL OR p.id IN (SELECT rowid FROM forum_search WHERE forum_search MATCH ?8))\n           ORDER BY p.id DESC LIMIT 5000",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "topic_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "topic_id"
+          }
+        }
+      },
+      {
+        "name": "forum_id",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "subject",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "name!",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "30f2cfb8998bf3331a0b4d54a6801f70eab713ec7b81ce0b4ea797ad2e228048"
+}

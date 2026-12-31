@@ -1,0 +1,4 @@
+<div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thCornerL">{{ "Forum"|t }}</th><th class="thTop">{{ "Topics pruned"|t }}</th><th class="thCornerR">{{ "Posts pruned"|t }}</th></tr>
+{% for (name, topics, posts) in rows %}<tr><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ name }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ topics }}</td><td class="row{% if loop.index0 % 2 == 0 %}1{% else %}2{% endif %} px-1.5 py-1 text-center">{{ posts }}</td></tr>
+{% endfor %}</table></div>

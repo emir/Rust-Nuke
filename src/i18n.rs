@@ -45,4 +45,9 @@ pub mod filters {
     pub fn t<T: std::fmt::Display>(text: T, _: &dyn askama::Values) -> askama::Result<String> {
         Ok(super::t(&text.to_string()))
     }
+    /// Fills a place like `{n}` in a translated text.
+    #[askama::filter_fn]
+    pub fn replace<T: std::fmt::Display>(text: T, _: &dyn askama::Values, place: &str, value: &str) -> askama::Result<String> {
+        Ok(text.to_string().replace(place, value))
+    }
 }

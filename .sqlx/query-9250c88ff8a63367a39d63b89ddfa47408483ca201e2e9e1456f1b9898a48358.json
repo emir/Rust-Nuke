@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE private_messages SET subject = ?, body = ?, html = ?, bbcode = ?, smilies = ?, signature = ? WHERE id = ? AND unread",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "9250c88ff8a63367a39d63b89ddfa47408483ca201e2e9e1456f1b9898a48358"
+}

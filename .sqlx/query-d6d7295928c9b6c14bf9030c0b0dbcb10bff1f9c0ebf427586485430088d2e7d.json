@@ -1,0 +1,81 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT g.id, g.name, g.description, g.kind, g.moderator_id, COALESCE(u.username, '') AS \"moderator!: String\" FROM usergroups g LEFT JOIN users u ON u.id = g.moderator_id WHERE g.id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "description",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "moderator_id",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "usergroups",
+            "name": "moderator_id"
+          }
+        }
+      },
+      {
+        "name": "moderator!: String",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "d6d7295928c9b6c14bf9030c0b0dbcb10bff1f9c0ebf427586485430088d2e7d"
+}

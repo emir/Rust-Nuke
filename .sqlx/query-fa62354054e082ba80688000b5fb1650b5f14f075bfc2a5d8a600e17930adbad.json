@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, word, replacement FROM forum_words ORDER BY word COLLATE NOCASE",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_words",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "word",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_words",
+            "name": "word"
+          }
+        }
+      },
+      {
+        "name": "replacement",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_words",
+            "name": "replacement"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "fa62354054e082ba80688000b5fb1650b5f14f075bfc2a5d8a600e17930adbad"
+}

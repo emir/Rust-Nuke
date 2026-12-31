@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO usergroup_members (group_id, user_id, pending) VALUES (?, ?, 0) ON CONFLICT (group_id, user_id) DO UPDATE SET pending = 0",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "954fa26ff698d8c7f492c00e3ae5bafc44fc59c633dd9067851b24b66eb7c5c2"
+}

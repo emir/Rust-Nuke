@@ -1,0 +1,59 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT f.id AS \"id!\", COUNT(t.id) AS \"topics!: i64\", COALESCE(SUM(t.replies + 1), 0) AS \"posts!: i64\",\n             (SELECT x.last_post FROM forum_topics x WHERE x.forum_id = f.id AND x.moved_to IS NULL ORDER BY x.last_at DESC, x.last_post DESC LIMIT 1) AS \"last: i64\",\n             COALESCE(SUM(t.last_at > max(?2, COALESCE(m.read_at, 0), COALESCE(r.read_at, 0))), 0) AS \"unread!: i64\"\n           FROM forums f LEFT JOIN forum_topics t ON t.forum_id = f.id AND t.moved_to IS NULL\n             LEFT JOIN forum_marks m ON m.forum_id = f.id AND m.user_id = ?1 LEFT JOIN forum_reads r ON r.topic_id = t.id AND r.user_id = ?1\n           GROUP BY f.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forums",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "topics!: i64",
+        "ordinal": 1,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "posts!: i64",
+        "ordinal": 2,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "last: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "last_post"
+          }
+        }
+      },
+      {
+        "name": "unread!: i64",
+        "ordinal": 4,
+        "type_info": "Null",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      true,
+      null
+    ]
+  },
+  "hash": "b63adc1e7bd076e589479b3622bcd99adcece142d8093bfccc4a757d25ad44e0"
+}

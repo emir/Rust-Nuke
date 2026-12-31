@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT user_id, ip FROM forum_bans WHERE user_id = ? OR ip IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "user_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_bans",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "ip",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_bans",
+            "name": "ip"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "dcdb10f1c011f5186d49807c9d65298cefb4cfe7f2bb4527e261470ec821080b"
+}

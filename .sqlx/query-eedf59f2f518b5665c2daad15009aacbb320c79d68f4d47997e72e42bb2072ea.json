@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT forum_id, allowed, moderator FROM forum_access\n         WHERE user_id = ?1 OR group_id IN (SELECT group_id FROM usergroup_members WHERE user_id = ?1 AND NOT pending)",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_access",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "allowed",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_access",
+            "name": "allowed"
+          }
+        }
+      },
+      {
+        "name": "moderator",
+        "ordinal": 2,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_access",
+            "name": "moderator"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "eedf59f2f518b5665c2daad15009aacbb320c79d68f4d47997e72e42bb2072ea"
+}

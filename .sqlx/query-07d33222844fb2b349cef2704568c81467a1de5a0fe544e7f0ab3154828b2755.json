@@ -1,0 +1,33 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT ip, COUNT(*) AS \"posts!: i64\" FROM forum_posts WHERE user_id = ? AND ip <> ? GROUP BY ip ORDER BY 2 DESC LIMIT 100",
+  "describe": {
+    "columns": [
+      {
+        "name": "ip",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "ip"
+          }
+        }
+      },
+      {
+        "name": "posts!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "07d33222844fb2b349cef2704568c81467a1de5a0fe544e7f0ab3154828b2755"
+}

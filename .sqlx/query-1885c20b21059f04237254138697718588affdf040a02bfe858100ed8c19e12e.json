@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_smilies SET code = ?, image = ?, emotion = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "1885c20b21059f04237254138697718588affdf040a02bfe858100ed8c19e12e"
+}

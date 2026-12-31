@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE usergroups SET name = ?, description = ?, kind = ?, moderator_id = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "d47c0f596207a044c04a5428ab984ef66f9135093d9ebf2c0bafd1eb5994eb19"
+}

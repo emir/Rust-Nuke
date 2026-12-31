@@ -1,0 +1,40 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT p.user_id, COALESCE(u.username, p.name) AS \"name!\", COUNT(*) AS \"n!: i64\" FROM forum_posts p LEFT JOIN users u ON u.id = p.user_id\n           WHERE p.ip = ? GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 100",
+  "describe": {
+    "columns": [
+      {
+        "name": "user_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "383cacfc1be89b0a7de3ab7a9b994dead396ea540bc2b75c53845061116d37e9"
+}

@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT forum_id FROM forum_topics WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "forum_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "4b739823f582f8115e9a96fadc8d0fbb1cc794e0a3a0cd10d7c4e6f30cd665b8"
+}

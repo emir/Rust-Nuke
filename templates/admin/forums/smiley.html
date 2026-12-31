@@ -1,0 +1,11 @@
+<form method="post"><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead" colspan="2">{{ "Smiley Configuration"|t }}</th></tr>
+<tr><td class="row2 px-1.5 py-1 w-1/2">{{ "Smiley Code"|t }}</td><td class="row2 px-1.5 py-1"><input type="text" class="post field w-[140px] max-w-full" name="smile_code" value="{{ s.code }}" maxlength="50" aria-label="{{ "Smiley Code"|t }}" required></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Smiley Image File"|t }}</td><td class="row1 px-1.5 py-1"><select class="field max-w-full" name="smile_url" aria-label="{{ "Smiley Image File"|t }}">{% for (value, text) in images %}<option value="{{ value }}"{% if value.to_string() == s.image.to_string() %} selected{% endif %}>{{ text }}</option>{% endfor %}</select> &nbsp; <img src="{{ s.url() }}" alt="{{ s.code }}" class="inline"></td></tr>
+<tr><td class="row2 px-1.5 py-1 w-1/2">{{ "Smiley Emotion"|t }}</td><td class="row2 px-1.5 py-1"><input type="text" class="post field w-[140px] max-w-full" name="smile_emotion" value="{{ s.emotion }}" maxlength="75" aria-label="{{ "Smiley Emotion"|t }}"></td></tr>
+<tr><td class="catBottom px-1.5 py-1 text-center" colspan="2"><button class="mainoption btn">{{ "Submit"|t }}</button></td></tr>
+</table></div></form>
+<form method="post" action="/admin/forums/images" enctype="multipart/form-data"><input type="hidden" name="list" value="smilies"><input type="hidden" name="id" value="{{ s.id }}"><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead" colspan="2">{{ "Upload picture"|t }}</th></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Picture"|t }}<br><span class="gensmall">{{ "GIF, PNG or JPEG. Save your other changes first."|t }}</span></td><td class="row2 px-1.5 py-1"><input type="file" name="image" accept="image/gif,image/png,image/jpeg" required aria-label="{{ "Picture"|t }}"> <button class="liteoption btn">{{ "Upload"|t }}</button></td></tr>
+</table></div></form>

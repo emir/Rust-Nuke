@@ -1,0 +1,8 @@
+<form method="post" enctype="multipart/form-data"><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead" colspan="2">{{ "Smiley Pack Import"|t }}</th></tr>
+<tr><td class="row2 px-1.5 py-1 w-1/2">{{ "Choose a Smile Pack .pak file"|t }}</td><td class="row2 px-1.5 py-1"><input type="file" name="pack" required aria-label="{{ "Smile pack"|t }}"></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Pictures of the pack"|t }}</td><td class="row1 px-1.5 py-1"><input type="file" name="images" multiple accept="image/gif,image/png,image/jpeg" aria-label="{{ "Pictures of the pack"|t }}"></td></tr>
+<tr><td class="row2 px-1.5 py-1 w-1/2">{{ "Delete existing smileys before import"|t }}</td><td class="row2 px-1.5 py-1"><label class="inline-flex items-center gap-1.5"><input type="checkbox" name="clear_current" value="1" aria-label="{{ "Delete existing smileys before import"|t }}"> </label></td></tr>
+<tr><td class="row2 px-1.5 py-1 text-center" colspan="2">{{ "What should be done in case of conflicts"|t }}<br><label class="inline-flex items-center gap-1 mr-2"><input type="radio" class="radio" name="replace" value="1" checked> {{ "Replace Existing Smiley"|t }}</label> <label class="inline-flex items-center gap-1 mr-2"><input type="radio" class="radio" name="replace" value="0"> {{ "Keep Existing Smiley"|t }}</label></td></tr>
+<tr><td class="catBottom px-1.5 py-1 text-center" colspan="2"><button class="mainoption btn">{{ "Import Smileys"|t }}</button></td></tr>
+</table></div></form>

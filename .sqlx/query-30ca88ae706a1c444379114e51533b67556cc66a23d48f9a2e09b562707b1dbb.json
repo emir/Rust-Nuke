@@ -1,0 +1,105 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT p.id, COALESCE(u.username, p.name) AS \"name!\", p.subject, p.body, p.html, p.bbcode, p.smilies, p.created_at FROM forum_posts p LEFT JOIN users u ON u.id = p.user_id\n           WHERE topic_id = ? ORDER BY p.id LIMIT ? OFFSET ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "subject",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "html",
+        "ordinal": 4,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "html"
+          }
+        }
+      },
+      {
+        "name": "bbcode",
+        "ordinal": 5,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "bbcode"
+          }
+        }
+      },
+      {
+        "name": "smilies",
+        "ordinal": 6,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "smilies"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_posts",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "30ca88ae706a1c444379114e51533b67556cc66a23d48f9a2e09b562707b1dbb"
+}

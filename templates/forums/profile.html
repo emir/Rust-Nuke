@@ -1,0 +1,14 @@
+{% import "forums/parts.html" as p %}{% macro row(label) %}<tr><td class="top" style="text-align:right;white-space:nowrap;padding:3px"><span class="gen">{{ label|t }}&nbsp;</span></td><td style="width:100%;padding:3px"><b><span class="gen">{{ caller() }}</span></b></td></tr>{% endmacro row %}
+{% call p::top(b) %}{% endcall %}<table class="forumline pad3" style="width:100%"><tr><th class="thHead" colspan="2">{{ "Viewing profile"|t }} :: {{ u.username }}</th></tr><tr><td class="catLeft" width="40%" style="text-align:center"><b><span class="gen">{{ "Avatar"|t }}</span></b></td><td class="catRight" width="60%"><b><span class="gen">{{ "All about"|t }} {{ u.username }}</span></b></td></tr><tr><td class="row1 top" style="text-align:center" height="6">{% if let Some(a) = avatar %}<img src="{{ a }}" alt="{{ "Avatar"|t }}">{% else %}&nbsp;{% endif %}<br><span class="postdetails">{{ rank }}</span></td><td class="row1 top" rowspan="3"><table style="width:100%">
+{% call row("Joined:") %}{{ joined }}{% endcall %}
+<tr><td class="top" style="text-align:right;white-space:nowrap;padding:3px"><span class="gen">{{ "Total posts:"|t }}&nbsp;</span></td><td style="width:100%;padding:3px"><b><span class="gen"><b>{{ posts }}</b></span><br><span class="genmed">[{{ share }}% {{ "of total"|t }} / {{ daily }} {{ "posts per day"|t }}]</span><br><span class="genmed"><a href="/forums/search/results?author={{ u.username|urlencode_strict }}&amp;show=posts" class="genmed">{{ "Find all posts by {name}"|t|replace("{name}", u.username.as_str()) }}</a></span></b></td></tr>
+{% call row("Location:") %}{{ u.location }}{% endcall %}
+{% call row("Website:") %}{% if !u.url.is_empty() %}<a href="{{ u.url }}" target="_blank" rel="nofollow noopener">{{ u.url }}</a>{% endif %}{% endcall %}
+{% call row("Occupation:") %}{{ u.occupation }}{% endcall %}
+{% call row("Interests:") %}{{ u.interests }}{% endcall %}</table></td></tr><tr><td class="catLeft" style="text-align:center"><b><span class="gen">{{ "Contact"|t }} {{ u.username }}</span></b></td></tr><tr><td class="row1 top"><table style="width:100%">
+{% call row("Email address:") %}{% if let Some(to) = email %}<a href="{{ to }}"><img src="/static/modules/Forums/templates/subSilver/images/lang_english/icon_email.gif" alt="{{ "Send email to user"|t }}" title="{{ "Send email to user"|t }}"></a>{% endif %}{% endcall %}
+{% call row("Private Message:") %}<a href="/private-messages/new?to={{ u.username|urlencode_strict }}"><img src="/static/modules/Forums/templates/subSilver/images/lang_english/icon_pm.gif" alt="{{ "Send private message"|t }}" title="{{ "Send private message"|t }}"></a>{% endcall %}
+{% call row("MSN Messenger:") %}{{ u.msnm }}{% endcall %}
+{% call row("Yahoo Messenger:") %}{{ u.yim }}{% endcall %}
+{% call row("AIM Address:") %}{{ u.aim }}{% endcall %}
+{% call row("ICQ Number:") %}{{ u.icq }}{% endcall %}</table></td></tr></table><br>{{ jump|safe }}

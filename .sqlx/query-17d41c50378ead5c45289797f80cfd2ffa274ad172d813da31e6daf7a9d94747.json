@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT word, replacement FROM forum_words",
+  "describe": {
+    "columns": [
+      {
+        "name": "word",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_words",
+            "name": "word"
+          }
+        }
+      },
+      {
+        "name": "replacement",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_words",
+            "name": "replacement"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "17d41c50378ead5c45289797f80cfd2ffa274ad172d813da31e6daf7a9d94747"
+}

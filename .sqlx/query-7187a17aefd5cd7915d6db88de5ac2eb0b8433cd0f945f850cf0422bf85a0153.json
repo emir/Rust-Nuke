@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM forum_access WHERE forum_id = ? AND group_id IS ? AND user_id IS ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "7187a17aefd5cd7915d6db88de5ac2eb0b8433cd0f945f850cf0422bf85a0153"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM usergroup_members WHERE group_id = ? AND pending = ? AND user_id IN (SELECT value FROM json_each(?))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "05129633bd7ec4198888c849e2ec76aa92e699fe6a0f54a20a4831051abf6abb"
+}

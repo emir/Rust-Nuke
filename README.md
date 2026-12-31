@@ -4,8 +4,8 @@ The classic PHP-Nuke 7.9 portal, reimagined in today's Rust. One program, one da
 
 **Work in progress.** Working now: page layout and blocks, module access rules, membership (registration,
 profiles, points, groups, subscriptions, karma), news with topics, submissions, archive and comments,
-surveys, and the administration of all that. The forum, downloads and the other modules come next; see
-[PLAN.md](PLAN.md).
+surveys, forums in the style of phpBB 2 with private messages and usergroups, and the administration of all
+that. Downloads, web links and the other modules come next; see [PLAN.md](PLAN.md).
 
 ## Run it
 
@@ -14,7 +14,10 @@ surveys, and the administration of all that. The forum, downloads and the other 
 Open <http://localhost:8080/admin> **right away** and create the Super User: until that is done, whoever
 opens the page first can do it.
 
-News can be read as RSS at `/backend.xml`. All times are UTC.
+News can be read as RSS at `/backend.xml`. All times are UTC; in the forums every member has a time zone.
+
+The forums are switched off at first. Create a category and a forum in *Administration → Forums →
+Management*, then activate the module in *Modules*.
 
 Without Docker, with a current Rust toolchain: `cargo run --release`.
 
@@ -43,5 +46,5 @@ SQL is checked while compiling, against the saved answers in `.sqlx`. To change 
 
 - `cargo test` drives the whole site, each test with its own empty database.
 - `frontend/` holds the page designs; `static/theme.css` is their stylesheet. Only classes in it (or in
-  `static/app.css`) work.
+  `static/app.css`) work. The forums have their own, `static/forums.css`.
 - Texts are in English and translatable; see [locales/README.md](locales/README.md).

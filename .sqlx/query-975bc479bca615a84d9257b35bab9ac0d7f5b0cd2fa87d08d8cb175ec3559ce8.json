@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_polls (topic_id, question, started, days) VALUES (?, ?, ?, ?) ON CONFLICT (topic_id) DO UPDATE SET question = excluded.question, days = excluded.days",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "975bc479bca615a84d9257b35bab9ac0d7f5b0cd2fa87d08d8cb175ec3559ce8"
+}

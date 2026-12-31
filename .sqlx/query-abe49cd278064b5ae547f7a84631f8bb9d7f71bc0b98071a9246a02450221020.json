@@ -1,0 +1,40 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT question, days > 0 AND started + days * 86400 <= ?1 AS \"over!: bool\", EXISTS (SELECT 1 FROM forum_poll_votes v WHERE v.topic_id = p.topic_id AND voter = ?2) AS \"voted!: bool\"\n           FROM forum_polls p WHERE topic_id = ?3",
+  "describe": {
+    "columns": [
+      {
+        "name": "question",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "forum_polls",
+            "name": "question"
+          }
+        }
+      },
+      {
+        "name": "over!: bool",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "voted!: bool",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "abe49cd278064b5ae547f7a84631f8bb9d7f71bc0b98071a9246a02450221020"
+}

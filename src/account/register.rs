@@ -48,6 +48,7 @@ pub async fn confirm(ctx: Ctx, form: Fields) -> Result {
     if !valid_email(email) { return problem(&ctx, t("ERROR: Invalid Email")).await }
     if !auth::valid_username(username) { return problem(&ctx, t("ERROR: Invalid Nickname")).await }
     if reserved(&ctx, username) { return problem(&ctx, t("ERROR: This Name is Reserved")).await }
+    if let Some(text) = crate::forums::refused_account(&ctx.app.db, username, email).await? { return problem(&ctx, text).await }
     if password != again { return problem(&ctx, t("Both passwords are different. They need to be identical.")).await }
     let mut hash = String::new(); // left empty, one is made up in the second step
     if !password.is_empty() {

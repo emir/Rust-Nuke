@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM private_messages WHERE CASE WHEN ?2 = 'outbox' THEN sender_id = ?1 AND box = 'inbox' AND unread ELSE owner_id = ?1 AND box = ?2 END\n           AND (?3 OR id IN (SELECT value FROM json_each(?4)))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "6b4e68722cca36d6ce9c4a8e7e1187ed3fa1c40356c3a7a4c45c871239b76b11"
+}

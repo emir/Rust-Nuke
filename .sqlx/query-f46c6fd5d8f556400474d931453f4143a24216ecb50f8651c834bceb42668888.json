@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO forum_reads (user_id, topic_id, read_at) VALUES (?, ?, ?) ON CONFLICT (user_id, topic_id) DO UPDATE SET read_at = excluded.read_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "f46c6fd5d8f556400474d931453f4143a24216ecb50f8651c834bceb42668888"
+}

@@ -1,0 +1,13 @@
+<form method="post"><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead" colspan="2">{{ "General Forum Settings"|t }}</th></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Forum name"|t }}</td><td class="row2 px-1.5 py-1"><input type="text" class="post field w-[175px] max-w-full" name="forumname" value="{{ f.name }}" maxlength="150" aria-label="{{ "Forum name"|t }}" required></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Description"|t }}</td><td class="row2 px-1.5 py-1"><textarea class="post field !h-auto w-[315px] max-w-full" rows="5" name="forumdesc" aria-label="{{ "Description"|t }}">{{ f.description }}</textarea></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Category"|t }}</td><td class="row2 px-1.5 py-1"><select class="field max-w-full" name="category" aria-label="{{ "Category"|t }}">{% for (value, text) in categories %}<option value="{{ value }}"{% if value.to_string() == f.category_id.to_string() %} selected{% endif %}>{{ text|t }}</option>{% endfor %}</select></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Forum status"|t }}</td><td class="row2 px-1.5 py-1"><select class="field max-w-full" name="locked" aria-label="{{ "Forum status"|t }}"><option value="0">{{ "Unlocked"|t }}</option><option value="1"{% if f.locked %} selected{% endif %}>{{ "Locked"|t }}</option></select></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Auto-pruning"|t }}</td><td class="row2 px-1.5 py-1"><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Enabled"|t }}</td><td class="row2 px-1.5 py-1"><label class="inline-flex items-center gap-1.5"><input type="checkbox" name="prune" value="1"{% if f.prune %} checked{% endif %} aria-label="{{ "Enabled"|t }}"> </label></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Remove topics that have not been posted to in"|t }}</td><td class="row2 px-1.5 py-1"><input type="text" class="post field w-[51px] max-w-full" name="prune_days" value="{{ f.prune_days }}" maxlength="5" aria-label="{{ "Prune days"|t }}">&nbsp;{{ "Days"|t }}</td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Check for topic age every"|t }}</td><td class="row2 px-1.5 py-1"><input type="text" class="post field w-[51px] max-w-full" name="prune_every" value="{{ f.prune_every }}" maxlength="5" aria-label="{{ "Prune frequency"|t }}">&nbsp;{{ "Days"|t }}</td></tr>
+</table></div></td></tr>
+<tr><td class="catBottom px-1.5 py-1 text-center" colspan="2"><button class="mainoption btn">{% if f.id == 0 %}{{ "Create new forum"|t }}{% else %}{{ "Update"|t }}{% endif %}</button></td></tr>
+</table></div></form>

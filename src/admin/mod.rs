@@ -2,6 +2,7 @@
 mod authors;
 mod blocks;
 mod categories;
+mod forums;
 mod groups;
 mod messages;
 mod moderation;
@@ -29,6 +30,7 @@ pub fn router() -> Router {
         .merge(authors::router())
         .merge(blocks::router())
         .merge(categories::router())
+        .merge(forums::router())
         .merge(groups::router())
         .merge(messages::router())
         .merge(moderation::router())

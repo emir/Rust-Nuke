@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id FROM forum_topics t WHERE forum_id = ?1 AND last_at < ?2 AND kind <> 2\n           AND NOT EXISTS (SELECT 1 FROM forum_polls WHERE topic_id = t.id AND (days = 0 OR started + days * 86400 > ?3))",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9856ab4392971016e395be0fe0fcddcaf29df2f25aa08c84a22c4125fb6752b9"
+}

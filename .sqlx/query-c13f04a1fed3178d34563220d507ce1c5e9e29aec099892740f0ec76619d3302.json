@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE usergroup_members SET pending = 0 WHERE group_id = ? AND user_id IN (SELECT value FROM json_each(?))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "c13f04a1fed3178d34563220d507ce1c5e9e29aec099892740f0ec76619d3302"
+}

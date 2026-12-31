@@ -1,0 +1,93 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT u.id, u.username, u.location, u.email, u.show_email, u.url, (SELECT COUNT(*) FROM forum_posts WHERE user_id = u.id) AS \"posts!: i64\" FROM users u\n           WHERE CASE WHEN ?3 IS NULL THEN u.id IN (SELECT user_id FROM usergroup_members WHERE group_id = ?1 AND pending = ?2 AND user_id IS NOT (SELECT moderator_id FROM usergroups WHERE id = ?1)) ELSE u.id = ?3 END\n           ORDER BY u.username LIMIT ?4 OFFSET ?5",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "username",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "location",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "location"
+          }
+        }
+      },
+      {
+        "name": "email",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "name": "show_email",
+        "ordinal": 4,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "show_email"
+          }
+        }
+      },
+      {
+        "name": "url",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "url"
+          }
+        }
+      },
+      {
+        "name": "posts!: i64",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "0e95dbe23fdca9fcbb4896c1c03228fcf20138dfcf5f5fe6dc798521ca478481"
+}

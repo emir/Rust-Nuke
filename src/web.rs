@@ -23,7 +23,9 @@ pub fn router(app: App) -> Router {
         .route("/logout", get(logout))
         .merge(crate::account::router())
         .merge(crate::comments::router())
+        .merge(crate::forums::router())
         .merge(crate::news::router())
+        .merge(crate::private_messages::router())
         .merge(crate::surveys::router())
         .route("/{module}", get(module))
         .nest("/admin", admin::router())
@@ -105,6 +107,7 @@ async fn home(ctx: Ctx) -> Result {
     }
     // Modules join here as they are built.
     body += &match name.as_str() {
+        "Forums" => crate::forums::home(&ctx).await?,
         "News" => crate::news::index(&ctx).await?,
         "Stories_Archive" => crate::news::archive::months(&ctx).await?,
         "Submit_News" => crate::news::submit::form(&ctx).await?,
@@ -152,7 +155,16 @@ async fn module(ctx: Ctx, Path(path): Path<String>) -> Result {
 
 async fn login(ctx: Ctx, form: Fields) -> Result {
     let error = match sign_in(&ctx, form.get("username"), form.raw("user_password"), false).await? {
-        SignIn::Done(r) => return Ok(r),
+        // Forms on other pages say where to go on. Only places on this site.
+        SignIn::Done(r) => {
+            let next = form.get("next");
+            let here = next.starts_with('/') && !next[1..].starts_with(['/', '\\']) && !next.contains(|c: char| c.is_control() || !c.is_ascii());
+            if !here { return Ok(r) }
+            let cookies: Vec<_> = r.headers().get_all(header::SET_COOKIE).iter().cloned().map(|c| (header::SET_COOKIE, c)).collect();
+            let mut answer = Redirect::to(next).into_response();
+            answer.headers_mut().extend(cookies);
+            return Ok(answer);
+        }
         SignIn::Wrong => t("Login Incorrect! Please Try Again..."),
         SignIn::Blocked => t("Too many failed attempts. Please try again in 15 minutes."),
     };

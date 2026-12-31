@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE users SET forum_seen = ?, forum_visit = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "78809830b36a0486b6c427340f981884ccc59c96ded680f3922cc6fd702ff3a5"
+}

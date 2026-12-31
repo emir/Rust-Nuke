@@ -1,0 +1,40 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT forum_id, COUNT(*) AS \"topics!: i64\", SUM(replies + 1) AS \"posts!: i64\" FROM forum_topics WHERE moved_to IS NULL GROUP BY forum_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "forum_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "forum_topics",
+            "name": "forum_id"
+          }
+        }
+      },
+      {
+        "name": "topics!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "posts!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "84ed50dc738a6260065db25b1bd55285e5cc214667a022f1e6ecec2c243c4af5"
+}

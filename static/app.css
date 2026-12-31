@@ -4,3 +4,14 @@ button.icon { background: none; border: 0; padding: 0; cursor: pointer; vertical
 form.inline { display: inline; }
 /* A field for programs only: people never see it. */
 .trap { position: absolute; left: -9999px; }
+/* The forums' own style only knows <input> and no buttons that look like links. */
+.forums button.mainoption, .forums button.liteoption, .forums a.liteoption { border: 1px solid #000; background-color: #FAFAFA; color: #000; font: normal 11px Verdana, Arial, Helvetica, sans-serif; padding: 1px 6px; cursor: pointer; }
+.forums button.mainoption { font-weight: bold; }
+.forums a.liteoption { display: inline-block; text-decoration: none; }
+.forums button.link { color: #006699; text-decoration: none; }
+.forums button.link.gensmall { font-size: 10px; }
+.forums button.link:hover { color: #DD6900; text-decoration: underline; }
+.forums .error { color: #f00; }
+.forums .postbody img { max-width: 100%; }
+.forums a.mainoption { display: inline-block; border: 1px solid #000; background-color: #FAFAFA; color: #000; font: bold 11px Verdana, Arial, Helvetica, sans-serif; padding: 1px 6px; text-decoration: none; }
+.forums .table-box ~ div button.link { text-decoration: underline; }

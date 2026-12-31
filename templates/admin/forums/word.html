@@ -1,0 +1,6 @@
+<form method="post"><div class="overflow-x-auto"><table class="forumline w-full">
+<tr><th class="thHead" colspan="2">{% if w.id == 0 %}{{ "Add new word"|t }}{% else %}{{ "Edit word censor"|t }}{% endif %}</th></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Word"|t }}</td><td class="row2 px-1.5 py-1"><input type="text" class="post field w-[140px] max-w-full" name="word" value="{{ w.word }}" maxlength="100" aria-label="{{ "Word"|t }}" required></td></tr>
+<tr><td class="row1 px-1.5 py-1 w-1/2">{{ "Replacement"|t }}</td><td class="row2 px-1.5 py-1"><input type="text" class="post field w-[140px] max-w-full" name="replacement" value="{{ w.replacement }}" maxlength="100" aria-label="{{ "Replacement"|t }}" required></td></tr>
+<tr><td class="catBottom px-1.5 py-1 text-center" colspan="2"><button class="mainoption btn">{{ "Submit"|t }}</button></td></tr>
+</table></div></form>

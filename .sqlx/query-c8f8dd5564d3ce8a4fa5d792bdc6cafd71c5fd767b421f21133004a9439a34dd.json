@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_ranks SET title = ?, min_posts = ?, special = ?, image = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "c8f8dd5564d3ce8a4fa5d792bdc6cafd71c5fd767b421f21133004a9439a34dd"
+}

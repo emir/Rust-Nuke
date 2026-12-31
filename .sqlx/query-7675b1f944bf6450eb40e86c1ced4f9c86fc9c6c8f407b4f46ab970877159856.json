@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM forum_topics WHERE forum_id = ? AND moved_to IN (SELECT value FROM json_each(?))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "7675b1f944bf6450eb40e86c1ced4f9c86fc9c6c8f407b4f46ab970877159856"
+}

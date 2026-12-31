@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE forum_posts SET topic_id = ?1 WHERE topic_id = ?2 AND CASE WHEN ?3 THEN id >= ?4 ELSE id IN (SELECT value FROM json_each(?5)) END",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "570a564e7b12226d9ddd9b0fbb910b3b5c95ecaa96db96f0f1cce44f24386cc4"
+}
