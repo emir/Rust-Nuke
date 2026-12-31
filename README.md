@@ -99,3 +99,13 @@ SQL is checked while compiling, against the saved answers in `.sqlx`. To change 
 - `frontend/` holds the page designs; `static/theme.css` is their stylesheet. Only classes in it (or in
   `static/app.css`) work. The forums have their own, `static/forums.css`.
 - Texts are in English and translatable; see [locales/README.md](locales/README.md).
+
+## Thanks and license
+
+Rust-Nuke follows PHP-Nuke 7.9 by Francisco Burzi, with forums in the style of phpBB 2 by the phpBB Group. The
+program is written from scratch; most icons, avatars, smilies and theme pictures in `static/` and many of the
+texts come from those two projects, which are under the GNU General Public License as well. Thank you!
+
+Rust-Nuke is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any
+later version. It comes without any warranty. See [LICENSE](LICENSE).
