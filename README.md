@@ -8,6 +8,14 @@ phpBB 2 with private messages and usergroups, downloads, web links, reviews, con
 FAQ, journals, search, Top 10, members list, statistics, feedback, advertising with banners and client
 accounts, newsletter, IP bans, referers, backup and optimization, and the administration of all that.
 
+## Screenshots
+
+| Home page | Forums |
+| --- | --- |
+| [![Home page with news, blocks and a survey](docs/screenshots/home.png)](docs/screenshots/home.png) | [![Forum index](docs/screenshots/forums.png)](docs/screenshots/forums.png) |
+| **Forum topic** | **Administration** |
+| [![Forum topic with avatars and a quote](docs/screenshots/topic.png)](docs/screenshots/topic.png) | [![Administration menu](docs/screenshots/admin.png)](docs/screenshots/admin.png) |
+
 ## Install
 
 You need Docker with Compose. The first start builds the program, which takes a few minutes.
