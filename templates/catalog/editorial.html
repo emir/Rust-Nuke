@@ -1,0 +1,11 @@
+{% import "catalog/parts.html" as p %}<section class="table-box">
+<div class="text-center"><p class="option">{{ k.say("Download Profile:", "Link Profile:") }} {{ i.title }}</p>
+{% call p::menu(k, i.id, member) %}{% endcall %}</div>
+{% if let Some(e) = text %}<div class="mt-6"><section class="table-box mx-auto w-fit max-w-full">
+<p class="option text-center">'{{ e.title }}'</p>
+<p class="tiny text-center">{{ "Editorial by"|t }} {{ e.admin }} - {{ e.when() }}</p>
+<div class="mt-6 max-w-[420px]">{{ e.html()|safe }}</div>
+</section></div>
+{% else %}<p class="option text-center mt-6">{{ "No editorial is currently available for this website."|t }}</p>
+{% endif %}{% call p::foot(k, i.id) %}{% endcall %}
+</section>

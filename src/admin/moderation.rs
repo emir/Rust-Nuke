@@ -1,7 +1,7 @@
 //! Comments waiting for approval, deleting comments, and members marked with a karma.
 use super::{go, need};
 use crate::{
-    comments::Item, ctx::{AdminCtx, Ctx, SuperCtx}, error::Result, i18n::{filters, t}, members::{KARMA, award_to, clean_html}, news, web,
+    comments::Item, ctx::{AdminCtx, Ctx, SuperCtx}, error::Result, i18n::{filters, t}, members::{Activity, KARMA, award_to, clean_html}, news, web,
 };
 use askama::Template;
 use axum::{Router, extract::Path, routing::{get, post}};
@@ -12,6 +12,9 @@ pub fn router() -> Router {
         .route("/moderation/users", get(async |s: SuperCtx| page(s.0, Show::Users).await))
         .route("/moderation/news", get(async |s: SuperCtx| page(s.0, Show::Comments("News")).await))
         .route("/moderation/surveys", get(async |s: SuperCtx| page(s.0, Show::Comments("Surveys")).await))
+        .route("/moderation/reviews", get(async |s: SuperCtx| page(s.0, Show::Reviews).await))
+        .route("/moderation/reviews/{id}/approve", post(approve_review))
+        .route("/moderation/reviews/{id}/delete", post(delete_review))
         .route("/moderation/comments/{id}", get(view))
         .route("/moderation/comments/{id}/approve", post(approve))
         .route("/moderation/comments/{id}/delete", get(ask_delete).post(delete))
@@ -41,17 +44,25 @@ struct Marked { karma: usize, label: &'static str, users: Vec<String> }
 
 #[derive(Template)]
 #[template(path = "admin/moderation.html")]
-struct Page { news: usize, surveys: usize, count: usize, lists: Vec<Marked>, comments: Option<(&'static str, Vec<Comment>)>, one: Option<View> }
+struct Page { news: usize, surveys: usize, reviews: usize, count: usize, lists: Vec<Marked>, comments: Option<(&'static str, Vec<Comment>)>, one: Option<View>, on_reviews: Option<Vec<OnReview>> }
+/// A waiting comment on a review.
+struct OnReview { id: i64, review_id: i64, title: String, name: String, user_id: Option<i64>, body: String }
+impl OnReview { fn html(&self) -> String { clean_html(&self.body) } }
 struct View { c: Comment, story: Option<news::Story>, survey: Option<String>, parent: Option<Comment> }
-enum Show { Nothing, Users, Comments(&'static str), One(Box<View>) }
+enum Show { Nothing, Users, Reviews, Comments(&'static str), One(Box<View>) }
 
 async fn page(ctx: Ctx, show: Show) -> Result {
     let marked = sqlx::query!("SELECT username, karma FROM users WHERE karma > 0 ORDER BY username").fetch_all(&ctx.app.db).await?;
     let mut waiting = waiting(&ctx).await?;
+    let on_reviews = sqlx::query_as!(OnReview,
+        r#"SELECT c.id, review_id, r.title, COALESCE(u.username, c.name) AS "name!: String", c.user_id, c.body
+           FROM review_comments c JOIN reviews r ON r.id = c.review_id LEFT JOIN users u ON u.id = c.user_id WHERE NOT c.approved ORDER BY c.id"#
+    ).fetch_all(&ctx.app.db).await?;
     let count = |module| waiting.iter().filter(|c| c.item().module() == module).count();
-    let mut page = Page { news: count("News"), surveys: count("Surveys"), count: marked.len(), lists: vec![], comments: None, one: None };
+    let mut page = Page { news: count("News"), surveys: count("Surveys"), reviews: on_reviews.len(), count: marked.len(), lists: vec![], comments: None, one: None, on_reviews: None };
     match show {
         Show::Nothing => {}
+        Show::Reviews => page.on_reviews = Some(on_reviews),
         Show::Users => page.lists = (1..=3).map(|k| Marked {
             karma: k, label: KARMA[k].0, users: marked.iter().filter(|m| m.karma == k as i64).map(|m| m.username.clone()).collect(),
         }).collect(),
@@ -81,6 +92,16 @@ async fn approve(SuperCtx(ctx): SuperCtx, Path(id): Path<i64>) -> Result {
     let changed = sqlx::query!("UPDATE comments SET approved = 1 WHERE id = ? AND NOT approved", id).execute(&ctx.app.db).await?.rows_affected() > 0;
     if let (true, Some(user)) = (changed, c.user_id) { award_to(&ctx.app, user, c.item().activity()).await? }
     go(list(&c))
+}
+
+async fn approve_review(SuperCtx(ctx): SuperCtx, Path(id): Path<i64>) -> Result {
+    let user = sqlx::query_scalar!("UPDATE review_comments SET approved = 1 WHERE id = ? AND NOT approved RETURNING user_id", id).fetch_optional(&ctx.app.db).await?.flatten();
+    if let Some(user) = user { award_to(&ctx.app, user, Activity::ReviewComment).await? }
+    go("/admin/moderation/reviews")
+}
+async fn delete_review(SuperCtx(ctx): SuperCtx, Path(id): Path<i64>) -> Result {
+    sqlx::query!("DELETE FROM review_comments WHERE id = ? AND NOT approved", id).execute(&ctx.app.db).await?;
+    go("/admin/moderation/reviews")
 }
 
 #[derive(Template)]

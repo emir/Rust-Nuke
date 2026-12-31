@@ -1,0 +1,12 @@
+{% macro list(pages, admin) %}<ul class="mx-6 sm:mx-10">{% for p in pages %}<li class="py-0.5"><b class="text-[13px]">&middot;</b> <a href="/content/{{ p.id }}">{{ p.title }}</a>{% if !p.subtitle.is_empty() %} ({{ p.subtitle }}){% endif %}{% if admin %} <form method="post" action="/admin/content/{{ p.id }}/toggle" class="inline">[ <a href="/admin/content/{{ p.id }}">{{ "Edit"|t }}</a> | <button class="link">{% if p.active %}{{ "Deactivate"|t }}{% else %}{{ "Activate"|t }}{% endif %}</button> | <a href="/admin/content/{{ p.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</form>{% endif %}</li>{% endfor %}</ul>{% endmacro list %}<section class="table-box text-center">
+<h1 class="title">{{ site }}: {{ "Pages List"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center">{{ "List of available content in"|t }} {{ site }}:</p>
+{% if !categories.is_empty() %}<p class="text-center mt-7">{{ "Available Content Categories"|t }}</p>
+<div class="overflow-x-auto mt-7"><table class="grid-table w-[95%] mx-auto">{% for c in categories %}<tr><td class="align-top whitespace-nowrap">&nbsp;<a href="/content/category/{{ c.id }}">{{ c.title }}</a>&nbsp;</td><td class="text-left">{{ c.html()|safe }}</td></tr>{% endfor %}</table></div>
+<p class="text-center my-7">{{ "Non Categorized Content"|t }}</p>{% call list(active, admin) %}{% endcall %}
+{% else %}<div class="mt-7">{% call list(active, admin) %}{% endcall %}</div>
+{% endif %}{% if !inactive.is_empty() %}<p class="text-center font-bold my-7">{{ "You're Administrator: following is the list of Inactive pages:"|t }}</p>
+{% call list(inactive, admin) %}{% endcall %}{% endif %}{% if back %}<p class="text-center mt-7">[ <a href="/content">{{ "Go Back"|t }}</a>&nbsp;]</p>{% endif %}
+</section>

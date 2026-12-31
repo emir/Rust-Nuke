@@ -1,0 +1,4 @@
+<section class="table-box">
+<p class="option !font-normal text-center mb-7">{{ "FAQ (Frequently Asked Questions)"|t }}</p>
+<table class="w-full"><tr class="bar2"><td class="p-1"><span class="option">{{ "Categories"|t }}</span></td></tr><tr><td class="p-1">{% for c in categories %}<p><b class="text-[13px]">&middot;</b>&nbsp;<a href="/faq/{{ c.id }}">{{ c.title }}</a></p>{% endfor %}</td></tr></table>
+</section>

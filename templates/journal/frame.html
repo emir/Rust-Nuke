@@ -1,0 +1,11 @@
+{% import "macros.html" as m %}<section class="table-box text-center">
+<h1 class="title">{{ site }}: {{ "Users Journal"|t }}</h1>
+</section>
+{% if member %}<section class="table-box">
+{% call m::account_nav() %}{% endcall %}
+<p class="text-center mt-7">[ <a href="/your-account">{{ "Return to Your Account Page"|t }}</a>&nbsp;]</p>
+</section>
+{% endif %}<section class="table-box">
+<div class="text-center"><img src="/static/modules/Journal/images/bgimage.gif" alt="" class="inline-block max-w-full"><br><p class="title">{{ "Users Journal"|t }}</p><p>[ <a href="/journal">{{ "Journal Directory"|t }}</a> | {% if member %}<a href="/journal/mine">{{ "Your Journal"|t }}</a>{% else %}<a href="/your-account/new">{{ "Create an Account"|t }}</a>{% endif %}&nbsp;]</p>{% if !member %}<p class="tiny mt-3">{{ "Site members automatically have the option to create their own journals and post comments."|t }}</p>{% endif %}</div>
+</section>
+{{ body|safe }}

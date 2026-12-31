@@ -1,0 +1,227 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT i.id, category_id, i.title, i.url, description, author, i.email, file_size, version, homepage, submitter_id,\n                 COALESCE(u.username, i.submitter) AS \"submitter!: String\", COALESCE(u.email, '') AS \"submitter_email!: String\", hits, rating, votes, comments,\n                 EXISTS (SELECT 1 FROM catalog_editorials e WHERE e.item_id = i.id) AS \"editorial!: bool\", i.created_at\n               FROM catalog_items i LEFT JOIN users u ON u.id = i.submitter_id WHERE i.approved AND i.kind = ?1 AND category_id = ?2 ORDER BY\n             CASE ?3 WHEN 'dateA' THEN i.created_at WHEN 'ratingA' THEN rating WHEN 'hitsA' THEN hits END,\n             CASE ?3 WHEN 'dateD' THEN i.created_at WHEN 'ratingD' THEN rating WHEN 'hitsD' THEN hits END DESC,\n             CASE WHEN ?3 = 'titleD' THEN i.title END COLLATE NOCASE DESC, i.title COLLATE NOCASE, i.id LIMIT ?4 OFFSET ?5",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "category_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "category_id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "url",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "url"
+          }
+        }
+      },
+      {
+        "name": "description",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "name": "author",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "author"
+          }
+        }
+      },
+      {
+        "name": "email",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "name": "file_size",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "file_size"
+          }
+        }
+      },
+      {
+        "name": "version",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "version"
+          }
+        }
+      },
+      {
+        "name": "homepage",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "homepage"
+          }
+        }
+      },
+      {
+        "name": "submitter_id",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "submitter_id"
+          }
+        }
+      },
+      {
+        "name": "submitter!: String",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "submitter_email!: String",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "hits",
+        "ordinal": 13,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "hits"
+          }
+        }
+      },
+      {
+        "name": "rating",
+        "ordinal": 14,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "rating"
+          }
+        }
+      },
+      {
+        "name": "votes",
+        "ordinal": 15,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "votes"
+          }
+        }
+      },
+      {
+        "name": "comments",
+        "ordinal": 16,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "comments"
+          }
+        }
+      },
+      {
+        "name": "editorial!: bool",
+        "ordinal": 17,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "created_at",
+        "ordinal": 18,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "13d16abd1aba0f7ae5640efb69a042ddbd8152e204b773e1087065d58925cf3f"
+}

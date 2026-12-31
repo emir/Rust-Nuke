@@ -1,0 +1,17 @@
+{% import "macros.html" as m %}{% call m::head("FAQ Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Active FAQs"|t }}</h2>
+<div class="overflow-x-auto">
+<table class="grid-table w-full">
+<tr><th class="bar2 px-1 py-0.5">ID</th><th class="bar2 px-1 py-0.5">{{ "Categories"|t }}</th><th class="bar2 px-1 py-0.5">{{ "Functions"|t }}</th></tr>
+{% for c in categories %}<tr><td class="px-1 py-0.5 text-center">{{ c.id }}</td><td class="px-1 py-0.5 text-center">{{ c.title }}</td><td class="px-1 py-0.5 text-center">[ <a href="/admin/faq/{{ c.id }}">{{ "Content"|t }}</a> | <a href="/admin/faq/{{ c.id }}/edit">{{ "Edit"|t }}</a> | <a href="/admin/faq/{{ c.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</td></tr>
+{% endfor %}</table>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Add a New Category"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+<label>{{ "Categories:"|t }} <input type="text" class="field w-[210px] max-w-full" name="categories" maxlength="255" required></label>
+<p><button class="btn">{{ "Save"|t }}</button></p>
+</form>
+</section>

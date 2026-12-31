@@ -133,7 +133,7 @@ fn same_origin(headers: &HeaderMap) -> bool {
 pub async fn middleware(State(app): State<App>, mut req: Request, next: Next) -> Result {
     let started = Instant::now();
     let headers = req.headers();
-    if !matches!(*req.method(), Method::GET | Method::HEAD) && !same_origin(headers) {
+    if !matches!(*req.method(), Method::GET | Method::HEAD) && !same_origin(headers) && !crate::catalog::is_outside_vote(req.uri().path()) {
         return Ok((StatusCode::FORBIDDEN, "This form was sent from another site.").into_response());
     }
     let get = |name| headers.get(name).and_then(|v: &HeaderValue| v.to_str().ok());

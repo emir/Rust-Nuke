@@ -21,7 +21,8 @@ pub fn router(app: App) -> Router {
         .route("/", get(home))
         .route("/login", post(login))
         .route("/logout", get(logout))
-        .merge(crate::account::router())
+        .merge(crate::account::router()).merge(crate::catalog::router()).merge(crate::content::router()).merge(crate::encyclopedia::router())
+        .merge(crate::faq::router()).merge(crate::journal::router()).merge(crate::reviews::router())
         .merge(crate::comments::router())
         .merge(crate::forums::router())
         .merge(crate::news::router())
@@ -107,12 +108,19 @@ async fn home(ctx: Ctx) -> Result {
     }
     // Modules join here as they are built.
     body += &match name.as_str() {
+        "Content" => crate::content::home(&ctx).await?,
+        "Downloads" => crate::catalog::lists::main(&ctx, crate::catalog::Kind::Downloads).await?,
+        "Encyclopedia" => crate::encyclopedia::home(&ctx).await?,
+        "FAQ" => crate::faq::home(&ctx).await?,
         "Forums" => crate::forums::home(&ctx).await?,
+        "Journal" => crate::journal::home(&ctx).await?,
         "News" => crate::news::index(&ctx).await?,
+        "Reviews" => crate::reviews::home(&ctx).await?,
         "Stories_Archive" => crate::news::archive::months(&ctx).await?,
         "Submit_News" => crate::news::submit::form(&ctx).await?,
         "Surveys" => crate::surveys::list(&ctx).await?,
         "Topics" => crate::news::topics::list(&ctx).await?,
+        "Web_Links" => crate::catalog::lists::main(&ctx, crate::catalog::Kind::Links).await?,
         _ => String::new(),
     };
     ctx.home(&t("Home"), &body).await
@@ -204,6 +212,12 @@ async fn logout(mut ctx: Ctx) -> Result {
 <p class="text-center"><span class="option">{{ "You are now logged out!"|t }}</span></p>
 </section>"#, ext = "html")]
 struct LoggedOut;
+
+pub fn go(to: &str) -> Result { Ok(axum::response::Redirect::to(to).into_response()) }
+/// Leaves the site. A header takes only ASCII, an address may have more.
+pub fn go_away(url: &str) -> Result {
+    go(&url.bytes().map(|b| if (33..127).contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect::<String>())
+}
 
 /// A nickname as part of an address in a header, where only ASCII is allowed.
 pub fn path_part(text: &str) -> String {

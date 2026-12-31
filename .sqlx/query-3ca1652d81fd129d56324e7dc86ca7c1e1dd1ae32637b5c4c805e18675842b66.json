@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT voter, rating FROM catalog_votes WHERE item_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "voter",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_votes",
+            "name": "voter"
+          }
+        }
+      },
+      {
+        "name": "rating",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_votes",
+            "name": "rating"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "3ca1652d81fd129d56324e7dc86ca7c1e1dd1ae32637b5c4c805e18675842b66"
+}

@@ -1,0 +1,8 @@
+{% import "macros.html" as m %}<section class="table-box">
+<h1 class="option text-center mb-7">{{ "Comment on the Review:"|t }} {{ r.title }}</h1>
+<form method="post"><p><b>{{ "Your Nickname:"|t }}</b> {% if let Some(name) = user %}{{ name }}{% if anon_post %}<br><label class="inline-flex items-center gap-1"><input type="checkbox" name="xanonpost"> {{ "Post Anonymously"|t }}</label>{% endif %}{% else %}{{ anonymous }} [ <a href="/your-account">{{ "Create"|t }}</a> {{ "an account"|t }} ]{% endif %}</p>
+<p class="my-7"><label><b>{{ "This Product Score"|t }}</b> <select class="field" name="score">{% for n in (1..=10).rev() %}<option>{{ n }}</option>{% endfor %}</select></label></p>
+<label><b>{{ "Your Comment:"|t }}</b><br><textarea rows="10" class="field !h-auto w-[490px] max-w-full" name="comments"></textarea></label>
+<p>{{ "Allowed HTML:"|t }}<br>{{ allowed }}</p>
+{% call m::trap() %}{% endcall %}<button class="btn mt-7">{{ "Submit"|t }}</button></form>
+</section>

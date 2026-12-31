@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO catalog_items (kind, category_id, title, url, description, author, email, file_size, version, homepage, submitter_id, submitter, approved, created_at)\n         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 13
+    },
+    "nullable": []
+  },
+  "hash": "bfa7fdb3ef0cfd245f3f27d3667e30297e443e5dfd4b3f016ac3d884284366d8"
+}

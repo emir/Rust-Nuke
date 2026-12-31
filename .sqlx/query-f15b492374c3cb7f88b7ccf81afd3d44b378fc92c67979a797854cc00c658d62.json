@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE faq_questions SET question = ?, answer = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "f15b492374c3cb7f88b7ccf81afd3d44b378fc92c67979a797854cc00c658d62"
+}

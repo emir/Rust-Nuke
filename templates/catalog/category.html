@@ -1,0 +1,9 @@
+{% import "catalog/parts.html" as p %}<section class="table-box">
+<p class="option text-center mb-3">{{ "Category:"|t }} <a href="{{ k.path() }}">{{ "Main"|t }}</a>{% for step in tree.path_of(c) %}/{% if loop.last %}{{ step.title }}{% else %}<a href="{{ k.path() }}/category/{{ step.id }}">{{ step.title }}</a>{% endif %}{% endfor %}</p>
+{% let below = tree.below_of(c) %}{% if !below.is_empty() %}<div class="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 w-fit max-w-full mx-auto">
+{% for s in below %}<div><span class="option"><strong class="text-[13px]">&middot;</strong> <a href="{{ k.path() }}/category/{{ s.id }}"><b>{{ s.title }}</b></a></span>{% if k.files() %} ({{ s.items }}){% endif %}{% call p::new(k.new_category(s)) %}{% endcall %} {{ s.html()|safe }}<br>{% for n in tree.below_of(s) %}{% if !loop.first %},&nbsp;{% endif %}<a href="{{ k.path() }}/category/{{ n.id }}">{{ n.title }}</a>{% if k.files() %} ({{ n.items }}){% endif %}{% endfor %}</div>
+{% endfor %}</div>
+{% endif %}<hr class="border-t border-[#888] my-3">
+<p class="text-center">{% call p::sorts(k, l, sorts) %}{% endcall %}<b>{{ k.say("Resources currently sorted by:", "Sites currently sorted by:") }} {{ l.sorted_by() }}</b></p>
+{{ entries|safe }}{% call p::pages(l) %}{% endcall %}
+</section>

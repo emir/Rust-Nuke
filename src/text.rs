@@ -17,6 +17,23 @@ pub fn prepare(site: &Settings, text: &str, format: &str) -> String {
     }
 }
 
+/// A text with several pages; administrators separate them with this mark.
+pub fn page_of(text: &str, page: i64) -> (&str, i64, i64) {
+    let parts: Vec<&str> = text.split("<!--pagebreak-->").collect();
+    let pages = parts.len() as i64;
+    let page = page.clamp(1, pages);
+    (parts[page as usize - 1], page, pages)
+}
+/// What titles can start with, in two rows.
+pub fn letters(first_row: usize) -> [Vec<char>; 2] {
+    let all: Vec<char> = ('A'..='Z').chain('1'..='9').chain(['0']).collect();
+    [all[..first_row].to_vec(), all[first_row..].to_vec()]
+}
+/// A date as administrators type it.
+pub fn read_date(text: &str) -> Option<i64> {
+    Some(chrono::NaiveDate::parse_from_str(text.trim(), "%Y-%m-%d").ok()?.and_time(chrono::NaiveTime::MIN).and_utc().timestamp())
+}
+
 /// The words PHP-Nuke masked.
 const CENSORED: [&str; 14] =
     ["motherfucker", "fucker", "fucking", "fuking", "fuck", "fuk", "cunt", "pussy", "cock", "c0ck", "cum", "twat", "clit", "bitch"];
@@ -52,6 +69,17 @@ pub fn long_date(time: i64) -> String {
 }
 /// "Tuesday, March 04"
 pub fn day(time: i64) -> String { format!("{}, {} {}", named(time, "%A"), named(time, "%B"), date(time).format("%d")) }
+/// "December 28, 2003"
+pub fn plain_date(time: i64) -> String { format!("{} {}", named(time, "%B"), date(time).format("%d, %Y")) }
+/// Makes every place where a word appears bold, but never inside a tag or a character like `&amp;`.
+pub fn highlight(html: &str, word: &str) -> String {
+    let word = word.trim().replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
+    if word.is_empty() { return html.to_owned() }
+    let find = regex::Regex::new(&format!("(?i)<[^>]*>|({})|&#?[a-z0-9]+;", regex::escape(&word))).expect("escaped");
+    find.replace_all(html, |c: &regex::Captures| match c.get(1) { Some(w) => format!("<b>{}</b>", w.as_str()), None => c[0].to_owned() }).into_owned()
+}
+/// For LIKE … ESCAPE '\\': contains this text.
+pub fn contains(text: &str) -> String { format!("%{}%", text.replace('\\', r"\\").replace('%', r"\%").replace('_', r"\_")) }
 /// Any other chrono format, for digits only.
 pub fn short_date(time: i64, format: &str) -> String { date(time).format(format).to_string() }
 pub fn month_name(month: u32) -> String {

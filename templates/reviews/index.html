@@ -1,0 +1,8 @@
+<section class="table-box">
+<h1 class="title text-center">{{ "Welcome to Reviews Section"|t }}</h1>
+<div class="text-center mt-10"><b>{{ title }}</b><br><br>{{ html|safe }}</div>
+<div class="mt-10"><p class="text-center">{% for row in rows %}{% if !loop.first %}<br>{% endif %}[ {% for c in row %}{% if !loop.first %} | {% endif %}<a href="/reviews/letter/{{ c }}">{{ c }}</a>{% endfor %}&nbsp;]{% endfor %}</p>
+<p class="text-center mt-7">[ <a href="/reviews/write">{{ "Write a Review"|t }}</a>&nbsp;]</p></div>
+<table class="w-[95%] mx-auto mt-10 border-separate border-spacing-1"><tr class="bar2 font-bold"><td class="p-0.5">{{ "10 most popular reviews"|t }}</td><td class="p-0.5">{{ "10 most recent reviews"|t }}</td></tr>{% for (n, p, r) in both %}<tr><td class="p-0.5 w-1/2">{{ n }}) <a href="/reviews/{{ p.id }}">{{ p.title }}</a></td><td class="p-0.5 w-1/2">{{ n }}) <a href="/reviews/{{ r.id }}">{{ r.title }}</a></td></tr>{% endfor %}</table>
+<p class="text-center mt-10">{{ "There are {n} Reviews in the Database"|t|replace("{n}", total.to_string().as_str()) }}</p>
+</section>

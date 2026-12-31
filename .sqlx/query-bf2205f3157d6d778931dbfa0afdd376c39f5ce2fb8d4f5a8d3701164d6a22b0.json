@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO journal_comments (entry_id, user_id, name, body, created_at) VALUES (?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "bf2205f3157d6d778931dbfa0afdd376c39f5ce2fb8d4f5a8d3701164d6a22b0"
+}

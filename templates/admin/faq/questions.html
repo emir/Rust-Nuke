@@ -1,0 +1,17 @@
+{% import "macros.html" as m %}{% call m::head("FAQ Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Questions and Answers"|t }}</h2>
+<div class="overflow-x-auto">
+<table class="grid-table w-full">
+<tr><th class="bar2 px-1 py-0.5">{{ "Content"|t }}</th><th class="bar2 px-1 py-0.5">{{ "Functions"|t }}</th></tr>
+{% for q in questions %}<tr><td class="px-1 py-0.5"><i>{{ q.question }}</i><br><br>{{ q.html()|safe }}</td><td class="px-1 py-0.5 text-center whitespace-nowrap">[ <a href="/admin/faq/questions/{{ q.id }}">{{ "Edit"|t }}</a> | <a href="/admin/faq/questions/{{ q.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</td></tr>
+{% endfor %}</table>
+</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Add a New Question"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+<div class="grid grid-cols-[auto_1fr] gap-2 items-center justify-items-start w-full"><label for="question">{{ "Question:"|t }}</label><input type="text" class="field w-[280px] max-w-full" name="question" id="question" maxlength="255" required><label for="answer">{{ "Answer"|t }}</label><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="answer" id="answer" required></textarea></div>
+<p><button class="btn">{{ "Save"|t }}</button> [ <a href="/admin/faq">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</form>
+</section>

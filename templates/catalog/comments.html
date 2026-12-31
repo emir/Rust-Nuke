@@ -1,0 +1,11 @@
+{% import "catalog/parts.html" as p %}<section class="table-box">
+<div class="text-center"><p class="option">{{ k.say("Download Profile:", "Link Profile:") }} {{ i.title }}</p>
+<div class="mt-6">{% call p::menu(k, i.id, member) %}{% endcall %}</div>
+<p class="mt-9">{{ "Total of {n} comments"|t|replace("{n}", list.len().to_string().as_str()) }}</p></div>
+{% if !list.is_empty() %}<div class="overflow-x-auto mt-3"><table class="w-full max-w-[450px] mx-auto">
+{% for c in list %}<tr class="bar2"><td><b> {{ "User:"|t }} </b>{% if c.known %}<a href="/your-account/user/{{ c.name }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</td><td><b>{{ "Rating:"|t }} </b>{{ c.rating }}</td><td class="text-right">{{ c.when() }}</td></tr>
+<tr><td class="tiny align-top">{{ "User's Average Rating:"|t }} {{ c.average() }}</td><td colspan="2" class="tiny align-top"># {{ "of Ratings:"|t }} {{ c.ratings }}</td></tr>
+<tr><td colspan="3" class="pb-8">{% if admin %}<a href="{{ k.admin() }}/{{ i.id }}"><img src="/static/modules/{{ k.module() }}/images/editicon.gif" alt="{{ k.say("Edit This Download", "Edit This Link") }}" class="inline"></a>{% endif %} {{ c.html()|safe }}</td></tr>
+{% endfor %}</table></div>
+{% endif %}{% call p::foot(k, i.id) %}{% endcall %}
+</section>

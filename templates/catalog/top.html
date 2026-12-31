@@ -1,0 +1,5 @@
+<section class="table-box">
+<p class="option text-center mb-3">{{ title }}</p>
+{% if let Some(n) = votes %}<p class="text-center">{{ "Note: {n} minimum votes required"|t|replace("{n}", n.to_string().as_str()) }}</p>
+{% endif %}<p class="text-center mb-3">{{ "Show Top:"|t }} [ {% for n in [10, 25, 50] %}{% if !loop.first %} - {% endif %}<a href="{{ base }}?top={{ n }}">{{ n }}</a>{% endfor %} | {% for n in [1, 5, 10] %}{% if !loop.first %} - {% endif %}<a href="{{ base }}?percent={{ n }}">{{ n }}%</a>{% endfor %}&nbsp;]</p>
+{{ entries|safe }}</section>

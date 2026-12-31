@@ -1,0 +1,35 @@
+{% match self %}{% when Self::Guest %}<section class="table-box">
+<div class="text-center">{{ "You must be a registered"|t }} <a href="/your-account">{{ "member"|t }}</a> {{ "of this site before you can add a journal entry."|t }}</div>
+</section>
+{% when Self::Missing %}<section class="table-box">
+<div class="text-center">{{ "An error occured. Please return to the"|t }} <a href="/journal">{{ "Journal Homepage"|t }}</a>.</div>
+</section>
+{% when Self::Private %}<section class="table-box">
+<div class="text-center">{{ "This is a private journal entry, you do not have the proper authority to view it."|t }}</div>
+</section>
+{% when Self::NotYours(name) %}<section class="table-box">
+<div class="text-center">{{ "This Journal entry does not belong to user"|t }} <b>{{ name }}</b>.<br>{{ "You"|t }} <b>{{ "can not"|t }}</b> {{ "update this journal entry."|t }}</div>
+</section>
+{% when Self::Added %}<section class="table-box">
+<p class="title text-center mb-7">{{ "Journal Entry Added!"|t }}</p>
+<p class="text-center">[ <a href="/journal/mine">{{ "Return to Your Journal Entry"|t }}</a>&nbsp;]</p>
+</section>
+{% when Self::Deleted %}<section class="table-box">
+<div class="text-center">{{ "Journal entry has been removed from the database"|t }}<br><br><a href="/journal/mine">{{ "Return to Your Journal Entry"|t }}</a></div>
+</section>
+{% when Self::CommentSaved { id } %}<section class="table-box">
+<div class="text-center">{{ "Your comment has been posted to the bottom of the journal entry"|t }}<br><br><a href="/journal/{{ id }}">{{ "Return to the journal entry"|t }}</a><br><br><p class="title">{{ "THANK YOU!"|t }}</p></div>
+</section>
+{% when Self::CommentDeleted { id } %}<section class="table-box">
+<div class="text-center">{{ "The comment has been removed from the database"|t }}<br><br>[ <a href="/journal/{{ id }}">{{ "Return to Your Journal Entry"|t }}</a>&nbsp;]</div>
+</section>
+{% when Self::Sent { id } %}<section class="table-box text-center">
+<h1 class="title">{{ "Send this Journal to a Friend"|t }}</h1>
+</section>
+<section class="table-box">
+<div class="text-center">{{ "The message has been sent. Thank you!"|t }}<br><br>[ <a href="/journal/{{ id }}">{{ "Return to the journal entry"|t }}</a>&nbsp;]</div>
+</section>
+{% when Self::AskDelete %}<section class="table-box">
+<div class="text-center"><p class="title">{{ "You are about to delete a journal entry!"|t }}<br><br>{% for _ in 0..3 %}<img src="/static/modules/Journal/images/trash.gif" alt="" class="inline-block">{% if !loop.last %}&nbsp;&nbsp;&nbsp;{% endif %}{% endfor %}</p><form method="post" class="mt-3">{{ "Are you sure you want to delete this journal entry?"|t }}<br><br>[ <button class="link">{{ "Yes"|t }}</button> | <a href="/journal/mine">{{ "No"|t }}</a>&nbsp;]</form><p class="mt-7">{{ "You can"|t }} <b>{{ "not"|t }}</b> {{ "recall an entry once it is removed! All posted comments will be removed as well!"|t }}</p></div>
+</section>
+{% endmatch %}

@@ -1,0 +1,8 @@
+{% import "macros.html" as m %}{% macro fields(p, categories) %}<label><b>{{ "Title:"|t }}</b><br><input type="text" class="field w-[350px] max-w-full" name="title" value="{{ p.title }}" maxlength="255" required></label>
+<label><b>{{ "Category:"|t }}&nbsp;</b> <select class="field max-w-full" name="cid"><option value="0">{{ "None"|t }}</option>{% for c in categories %}<option value="{{ c.id }}"{% if p.is_in(c.id) %} selected{% endif %}>{{ c.title }}</option>{% endfor %}</select></label>
+<label><b>{{ "Sub-Title:"|t }}</b><br><input type="text" class="field w-[350px] max-w-full" name="subtitle" value="{{ p.subtitle }}" maxlength="255"></label>
+<label><b>{{ "Header Text:"|t }}</b><br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="page_header">{{ p.header }}</textarea></label>
+<label><b>{{ "Page Text:"|t }}</b><br><span class="tiny">{{ "If you want multiple pages you can write"|t }} <b>&lt;!--pagebreak--&gt;</b> {{ "where you want to cut."|t }}</span><br><textarea class="field !h-auto w-[420px] max-w-full" rows="40" name="text">{{ p.body }}</textarea></label>
+<label><b>{{ "Footer Text:"|t }}</b><br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="page_footer">{{ p.footer }}</textarea></label>
+<label><b>{{ "Signature:"|t }}</b><br><textarea class="field !h-auto w-[420px] max-w-full" rows="5" name="signature">{{ p.signature }}</textarea></label>
+<div><b>{{ "Activate This Page?"|t }}</b><br>{% call m::yesno("active", p.active, "Activate This Page?") %}{% endcall %}</div>{% endmacro fields %}

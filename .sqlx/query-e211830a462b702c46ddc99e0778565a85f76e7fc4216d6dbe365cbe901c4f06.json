@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT EXISTS (SELECT 1 FROM journal_entries WHERE user_id = ? AND public) AS \"n!: bool\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "n!: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e211830a462b702c46ddc99e0778565a85f76e7fc4216d6dbe365cbe901c4f06"
+}

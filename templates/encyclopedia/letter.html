@@ -1,0 +1,9 @@
+<section class="table-box text-center">
+<h1 class="title">{{ e.title }}</h1>
+</section>
+<section class="table-box">
+{% if !e.active %}<p class="text-center mb-7">{{ "You're Administrator, this encyclopedia isn't active!"|t }}</p>
+{% endif %}<p class="text-center mb-7">{{ "Please select one term from the following list:"|t }}</p>
+{% if terms.is_empty() %}<p class="text-center"><i>{{ "Sorry, there isn't any content for the letter"|t }} {{ letter }}.</i></p>
+{% else %}<table class="mx-auto">{% for (id, title) in terms %}<tr><td class="py-px"><a href="/encyclopedia/term/{{ id }}">{{ title }}</a></td></tr>{% endfor %}</table>
+{% endif %}</section>

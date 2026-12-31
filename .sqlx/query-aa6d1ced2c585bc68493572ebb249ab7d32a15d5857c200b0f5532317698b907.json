@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE catalog_items SET\n           votes = (SELECT COUNT(*) FROM catalog_votes WHERE item_id = ?1), comments = (SELECT COUNT(*) FROM catalog_votes WHERE item_id = ?1 AND comment <> ''),\n           rating = COALESCE((SELECT 1.0 * SUM(rating * w) / SUM(w) FROM (SELECT rating, CASE voter WHEN 'member' THEN 20 WHEN 'guest' THEN 2 ELSE 1 END AS w FROM catalog_votes WHERE item_id = ?1)), 0)\n         WHERE id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "aa6d1ced2c585bc68493572ebb249ab7d32a15d5857c200b0f5532317698b907"
+}

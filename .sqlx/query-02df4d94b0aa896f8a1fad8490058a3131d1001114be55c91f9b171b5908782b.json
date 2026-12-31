@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE encyclopedias SET title = ?, description = ?, active = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "02df4d94b0aa896f8a1fad8490058a3131d1001114be55c91f9b171b5908782b"
+}

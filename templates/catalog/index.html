@@ -1,0 +1,7 @@
+{% import "catalog/parts.html" as p %}<section class="table-box">
+<h1 class="title text-center mb-3">{{ k.say("Downloads Main Categories", "Links Main Categories") }}</h1>
+{% if !tree.all().is_empty() %}<div class="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 w-fit max-w-full mx-auto">
+{% for c in tree.children(None) %}<div><span class="option"><strong class="text-[13px]">&middot;</strong> <a href="{{ k.path() }}/category/{{ c.id }}"><b>{{ c.title }}</b></a></span>{% call p::new(k.new_category(c)) %}{% endcall %}<br>{% if !c.description.is_empty() %}{{ c.html()|safe }}<br>{% endif %}{% for s in tree.below_of(c) %}{% if !loop.first %},&nbsp;{% endif %}<a href="{{ k.path() }}/category/{{ s.id }}">{{ s.title }}</a>{% endfor %}</div>
+{% endfor %}</div>
+{% endif %}<p class="text-center mt-3">{{ "There are"|t }} <b>{{ items }}</b> {{ k.say("Downloads", "Links") }} {{ "and"|t }} <b>{{ tree.all().len() }}</b> {{ "Categories in our database"|t }}</p>
+</section>

@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT username FROM users u WHERE EXISTS (SELECT 1 FROM journal_entries WHERE user_id = u.id AND public) ORDER BY username",
+  "describe": {
+    "columns": [
+      {
+        "name": "username",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a6cd15be511bd22aecb0d111a0e734717542d2263e361178e4c16d29f6b8caf6"
+}

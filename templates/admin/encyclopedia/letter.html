@@ -1,0 +1,10 @@
+{% import "macros.html" as m %}{% call m::head("Encyclopedia Manager") %}{% endcall %}
+<section class="table-box">
+<h2 class="title text-center">{{ e.title }}</h2>
+</section>
+<section class="table-box">
+<p class="text-center mb-6">{{ "Please select one term from the following list:"|t }}</p>
+{% if terms.is_empty() %}<p class="text-center mb-6"><i>{{ "Sorry, there isn't any content for the letter"|t }} {{ letter }}.</i></p>
+{% else %}<ul class="w-fit mx-auto mb-6">{% for (id, title) in terms %}<li class="py-px"><a href="/admin/encyclopedia/terms/{{ id }}">{{ title }}</a></li>{% endfor %}</ul>
+{% endif %}<p class="text-center">[ <a href="/admin/encyclopedia/{{ e.id }}">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</section>

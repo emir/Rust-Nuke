@@ -6,7 +6,8 @@ use std::net::IpAddr;
 /// Built-in blocks an administrator can place.
 pub const FILES: &[(&str, &str)] = &[
     ("big_story", "Today's Big Story"), ("categories", "Categories Menu"), ("last_articles", "Last 5 Articles"), ("old_articles", "Past Articles"),
-    ("random_headlines", "Random Headlines"), ("survey", "Survey"), ("forums", "Forums"),
+    ("random_headlines", "Random Headlines"), ("survey", "Survey"), ("forums", "Forums"), ("top10_downloads", "Top 10 Downloads"), ("top10_links", "Top 10 Links"),
+    ("reviews", "Reviews"), ("content", "Content"), ("encyclopedia", "Encyclopedia"),
     ("languages", "Languages"), ("login", "Login"), ("modules", "Modules"), ("search", "Search"), ("user_info", "User Info"), ("online", "Who's Online"),
 ];
 
@@ -149,6 +150,14 @@ async fn modules_block(ctx: &Ctx) -> Result<String> {
     Ok(b.render()?)
 }
 
+#[derive(Template)]
+#[template(path = "blocks/links.html")]
+struct LinksBlock { links: Vec<(String, String)>, numbers: bool }
+/// Address and title of each entry; nothing at all for an empty list.
+fn links(links: Vec<(String, String)>, numbers: bool) -> Result<Option<String>> {
+    Ok(if links.is_empty() { None } else { Some(LinksBlock { links, numbers }.render()?) })
+}
+
 pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
     let mut title = t(&b.title);
     let user = ctx.user.as_ref().map(|u| u.username.as_str());
@@ -208,6 +217,20 @@ pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
                 match days.last_mut() { Some((d, list)) if *d == day => list.push(s), _ => days.push((day, vec![s])) }
             }
             if !days.is_empty() { html = Some(OldArticlesBlock { days, comments: ctx.settings.article_comm }.render()?) }
+        }
+        (_, "top10_downloads") => html = links(crate::catalog::top_ten(ctx, crate::catalog::Kind::Downloads).await?, true)?,
+        (_, "top10_links") => html = links(crate::catalog::top_ten(ctx, crate::catalog::Kind::Links).await?, true)?,
+        (_, "reviews") => {
+            let list = sqlx::query!("SELECT id, title FROM reviews WHERE approved ORDER BY id DESC LIMIT 10").fetch_all(&ctx.app.db).await?;
+            html = links(list.into_iter().map(|r| (format!("/reviews/{}", r.id), r.title)).collect(), false)?;
+        }
+        (_, "content") => {
+            let list = sqlx::query!("SELECT id, title FROM pages WHERE active ORDER BY id").fetch_all(&ctx.app.db).await?;
+            html = links(list.into_iter().map(|r| (format!("/content/{}", r.id), r.title)).collect(), false)?;
+        }
+        (_, "encyclopedia") => {
+            let list = sqlx::query!("SELECT id, title FROM encyclopedias WHERE active ORDER BY id").fetch_all(&ctx.app.db).await?;
+            html = links(list.into_iter().map(|r| (format!("/encyclopedia/{}", r.id), r.title)).collect(), false)?;
         }
         (_, "categories") => {
             let list = sqlx::query!("SELECT id, title FROM categories c WHERE EXISTS (SELECT 1 FROM stories WHERE category_id = c.id AND live) ORDER BY title").fetch_all(&ctx.app.db).await?;

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO catalog_editorials (item_id, admin, title, body, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (item_id) DO UPDATE SET title = excluded.title, body = excluded.body",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "0b8914ff57ea03867ddb5b9c6617586a0b3abb2d08ed1b9617e2514565752d6d"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM catalog_editorials WHERE item_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "65ade3da83a758a0bffc1c4e40dc577cd07d0ebb5b0c053b0c9c82bbd194c0f9"
+}

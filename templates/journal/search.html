@@ -1,0 +1,4 @@
+<section class="table-box">
+<div class="text-center"><p class="title">{{ "Journal Search"|t }}</p>
+<form action="/journal/search" class="mt-7 flex flex-wrap justify-center items-center gap-1"><input class="field w-[210px]" name="forwhat" maxlength="150" aria-label="{{ "Search for"|t }}"> {{ "in"|t }} <select class="field" name="bywhat" aria-label="{{ "Search in"|t }}">{% for (key, name) in places %}<option value="{{ key }}">{{ name|t }}</option>{% endfor %}</select>&nbsp;&nbsp;<button class="btn">{{ "Search"|t }}</button></form></div>
+</section>

@@ -1,0 +1,5 @@
+<section class="table-box">
+{% if thanks %}<div class="text-center"><p class="py-3">{{ "Thanks for the information."|t }}<br><br>{{ "We'll look into your request shortly."|t }}</p></div>
+{% else %}<div class="text-center"><p class="option text-center mb-9">{{ "Report Broken Link"|t }}</p>
+<form method="post"><p>{{ "Thank you for helping to maintain this directory's integrity."|t }}{% if k.files() %}<br>{{ "Your user name will also be temporarily recorded."|t }}{% endif %}</p><p class="mt-6"><button class="btn">{{ "Report Broken Link"|t }}</button></p></form></div>
+{% endif %}</section>

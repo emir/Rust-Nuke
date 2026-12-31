@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE encyclopedia_terms SET reads = reads + 1 WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "faa9e6fbbf6c17a2fb270c2c57b8090822e7aa7666240f0d36bb3bb2fe1e9b47"
+}

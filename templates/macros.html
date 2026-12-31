@@ -69,3 +69,12 @@
 
 {% macro dot() %}<b class="text-[13px] leading-3">&middot;</b>&nbsp;{% endmacro dot %}
 {% macro arrow() %}<img src="/static/images/arrow.gif" width="9" height="9" alt="" class="inline-block">{% endmacro arrow %}
+
+{# 1 - 10 as five stars #}
+{% macro stars(score) %}{% if score == 10 %}{% for _ in 0..5 %}<img src="/static/images/star.gif" alt="*" class="inline-block">{% endfor %}{% else %}{% for _ in 0..score / 2 %}<img src="/static/images/blue.gif" alt="*" class="inline-block">{% endfor %}{% if score % 2 == 1 %}<img src="/static/images/bluehalf.gif" alt="{{ "half"|t }}" class="inline-block">{% endif %}{% endif %}{% endmacro stars %}
+
+{# base: address up to the page number #}
+{% macro pager(base, page, pages) %}{% if page > 1 %}<a href="{{ base }}{{ page - 1 }}"><img src="/static/images/left.gif" alt="{{ "Previous Page"|t }}" class="inline-block"></a> <a href="{{ base }}{{ page - 1 }}">{{ "Previous Page"|t }} ({{ page - 1 }}/{{ pages }})</a>{% endif %} &nbsp;&nbsp; {% if page < pages %}<a href="{{ base }}{{ page + 1 }}">{{ "Next Page"|t }} ({{ page + 1 }}/{{ pages }})</a> <a href="{{ base }}{{ page + 1 }}"><img src="/static/images/right.gif" alt="{{ "Next Page"|t }}" class="inline-block"></a>{% endif %}{% endmacro pager %}
+
+{# lists of letters; `used` says which ones are links #}
+{% macro letters(rows, base, used) %}{% for row in rows %}{% if !loop.first %}<br>{% endif %}[ {% for c in row %}{% if !loop.first %} | {% endif %}{% if used.contains(c) %}<a href="{{ base }}/{{ c }}">{{ c }}</a>{% else %}{{ c }}{% endif %}{% endfor %}&nbsp;]{% endfor %}{% endmacro letters %}

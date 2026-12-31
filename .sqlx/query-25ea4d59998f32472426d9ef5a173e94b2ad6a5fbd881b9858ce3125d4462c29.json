@@ -1,0 +1,52 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT t.id, t.title, t.title LIKE ?1 ESCAPE '\\' AS \"in_title!: bool\", t.body LIKE ?1 ESCAPE '\\' AS \"in_text!: bool\"\n               FROM encyclopedia_terms t JOIN encyclopedias e ON e.id = t.encyclopedia_id\n               WHERE (?2 IS NULL OR e.id = ?2) AND (e.active OR ?3) AND (t.title LIKE ?1 ESCAPE '\\' OR t.body LIKE ?1 ESCAPE '\\') ORDER BY t.title COLLATE NOCASE LIMIT 500",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "encyclopedia_terms",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "encyclopedia_terms",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "in_title!: bool",
+        "ordinal": 2,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "in_text!: bool",
+        "ordinal": 3,
+        "type_info": "Null",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "25ea4d59998f32472426d9ef5a173e94b2ad6a5fbd881b9858ce3125d4462c29"
+}

@@ -1,0 +1,3 @@
+{% import "admin/catalog/parts.html" as p %}{% call p::head(k) %}{% endcall %}<section class="table-box text-center flex flex-col items-center gap-3">
+<p>{% if bold %}<b>{{ text }}</b>{% else %}{{ text }}{% endif %}</p><p>[ <a href="{{ k.admin() }}">{% if bold %}{{ "Go Back"|t }}{% else %}{{ k.say("Web Downloads Administration", "Web Links Administration") }}{% endif %}</a>&nbsp;]</p>
+</section>

@@ -1,0 +1,8 @@
+{% import "macros.html" as m %}{% call m::head("FAQ Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Edit Category"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+<label>{{ "Categories:"|t }} <input type="text" class="field w-[217px] max-w-full" name="categories" value="{{ c.title }}" maxlength="255" required></label>
+<p><button class="btn">{{ "Save"|t }}</button> [ <a href="/admin/faq">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</form>
+</section>

@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT admin, title, body, created_at FROM catalog_editorials WHERE item_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "admin",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_editorials",
+            "name": "admin"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_editorials",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_editorials",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_editorials",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "601b5fcb3960d878ab3de820cc8a987462bbb27d2a500d89d143329e59551f1a"
+}

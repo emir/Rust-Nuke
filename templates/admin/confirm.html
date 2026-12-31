@@ -1,0 +1,6 @@
+{% import "macros.html" as m %}{% call m::head(head) %}{% endcall %}
+<section class="table-box text-center flex flex-col gap-3">
+<p><b>{{ title }}</b></p>
+{% if !text.is_empty() %}<p>{{ text }}</p>
+{% endif %}<form method="post">[ {% if yes_first %}<button class="link">{{ "Yes"|t }}</button> | <a href="{{ no }}">{{ "No"|t }}</a>{% else %}<a href="{{ no }}">{{ "No"|t }}</a> | <button class="link">{{ "Yes"|t }}</button>{% endif %}&nbsp;]</form>
+</section>

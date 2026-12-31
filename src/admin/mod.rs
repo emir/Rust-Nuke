@@ -1,13 +1,18 @@
 //! Administration: entry, menu and rights. Each panel has its own file.
 mod authors;
 mod blocks;
+mod catalog;
 mod categories;
+mod content;
+mod encyclopedia;
+mod faq;
 mod forums;
 mod groups;
 mod messages;
 mod moderation;
 mod modules;
 mod preferences;
+mod reviews;
 mod stories;
 mod submissions;
 mod surveys;
@@ -29,13 +34,18 @@ pub fn router() -> Router {
         .route("/first", axum::routing::post(create_first))
         .merge(authors::router())
         .merge(blocks::router())
+        .merge(catalog::router())
         .merge(categories::router())
+        .merge(content::router())
+        .merge(encyclopedia::router())
+        .merge(faq::router())
         .merge(forums::router())
         .merge(groups::router())
         .merge(messages::router())
         .merge(moderation::router())
         .merge(modules::router())
         .merge(preferences::router())
+        .merge(reviews::router())
         .merge(stories::router())
         .merge(submissions::router())
         .merge(surveys::router())
@@ -188,3 +198,13 @@ async fn need(ctx: &Ctx, module: &str) -> Result<()> {
 }
 
 fn go(to: &str) -> Result<Response> { Ok(Redirect::to(to).into_response()) }
+
+/// "Are you sure?": Yes is sent to the address of the page itself.
+#[derive(Template)]
+#[template(path = "admin/confirm.html")]
+struct Confirm<'a> { head: &'a str, title: String, text: String, no: &'a str, yes_first: bool }
+
+async fn incomplete(ctx: &Ctx, title: &str, back: &str) -> Result {
+    let title = t(title);
+    ctx.page(&title, Notice { title: &title, text: t("You must complete all compulsory fields"), back }).await
+}

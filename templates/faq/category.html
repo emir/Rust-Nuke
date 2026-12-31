@@ -1,0 +1,7 @@
+<section class="table-box">
+<p class="text-center font-bold">{{ site }} {{ "FAQ (Frequently Asked Questions)"|t }}</p>
+<p id="top" class="mt-10">{{ "Category:"|t }} <a href="/faq">{{ "Main"|t }}</a> -&gt; {{ c.title }}</p>
+<div class="mt-7"><table class="w-full"><tr class="bar2"><td class="p-1"><span class="option">{{ "Question"|t }}</span></td></tr><tr><td class="p-1">{% for q in questions %}<p><b class="text-[13px]">&middot;</b>&nbsp;&nbsp;<a href="#q{{ q.id }}">{{ q.question }}</a></p>{% endfor %}</td></tr></table></div>
+<table class="w-full mt-3"><tr class="bar2"><td class="p-1"><span class="option">{{ "Answer"|t }}</span></td></tr>{% for q in questions %}<tr><td class="p-1 pb-5" id="q{{ q.id }}"><b class="text-[13px]">&middot;</b>&nbsp;&nbsp;<b>{{ q.question }}</b><div class="text-justify my-3">{{ q.html()|safe }}</div>[ <a href="#top">{{ "Back to Top"|t }}</a>&nbsp;]</td></tr>{% endfor %}</table>
+<p class="text-center font-bold mt-7">[ <a href="/faq">{{ "Back to FAQ Index"|t }}</a>&nbsp;]</p>
+</section>

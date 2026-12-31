@@ -1,0 +1,129 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT e.id, e.user_id, u.username AS author, title, e.body, mood, public, e.created_at, e.updated_at,\n                      (SELECT COUNT(*) FROM journal_comments c WHERE c.entry_id = e.id) AS \"comments!: i64\"\n               FROM journal_entries e JOIN users u ON u.id = e.user_id WHERE public AND CASE ?1 WHEN 'aid' THEN u.username LIKE ?2 ESCAPE '\\' WHEN 'title' THEN title LIKE ?2 ESCAPE '\\' WHEN 'bodytext' THEN e.body LIKE ?2 ESCAPE '\\'\n          ELSE EXISTS (SELECT 1 FROM journal_comments c WHERE c.entry_id = e.id AND c.body LIKE ?2 ESCAPE '\\') END ORDER BY e.created_at DESC, e.id DESC LIMIT 200",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "journal_entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "user_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "journal_entries",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "author",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "journal_entries",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "journal_entries",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "mood",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "journal_entries",
+            "name": "mood"
+          }
+        }
+      },
+      {
+        "name": "public",
+        "ordinal": 6,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "journal_entries",
+            "name": "public"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "journal_entries",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "updated_at",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "journal_entries",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "name": "comments!: i64",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "501b9466e81c41469706df3f20d751c6a76eaeb4bbea9d6638f28d531396a6ec"
+}

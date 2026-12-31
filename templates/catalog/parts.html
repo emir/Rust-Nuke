@@ -1,0 +1,14 @@
+{% macro new(mark) %}{% if let Some((image, text)) = mark %} <img src="/static/modules/{{ image }}.gif" alt="{{ text }}" class="inline">{% endif %}{% endmacro new %}
+
+{% macro menu(k, id, member) %}<p>[ <a href="{{ k.path() }}/{{ id }}/comments">{{ k.say("Download Comments", "Link Comments") }}</a> | <a href="{{ k.path() }}/{{ id }}">{{ "Additional Details"|t }}</a> | <a href="{{ k.path() }}/{{ id }}/editorial">{{ "Editor Review"|t }}</a> | <a href="{{ k.path() }}/{{ id }}/modify">{{ "Modify"|t }}</a>{% if member %} | <a href="{{ k.path() }}/{{ id }}/broken">{{ "Report Broken Link"|t }}</a>{% endif %}&nbsp;]</p>{% endmacro menu %}
+
+{% macro outside(k, id) %}<p class="mt-3">{{ "Is this your resource?"|t }} <a href="{{ k.path() }}/{{ id }}/outside">{{ "Allow other users to rate it from your web site!"|t }}</a></p>{% endmacro outside %}
+
+{% macro foot(k, id) %}<div class="text-center mt-6"><p>[ <a href="{{ k.path() }}/{{ id }}/visit" target="_blank" rel="noopener">{{ k.say("Download this file Now!", "Visit this Website") }}</a> | <a href="{{ k.path() }}/{{ id }}/rate">{{ "Rate this Resource"|t }}</a>&nbsp;]</p>
+{% call outside(k, id) %}{% endcall %}</div>{% endmacro foot %}
+
+{% macro sorts(k, l, sorts) %}{{ k.say("Sort Downloads by:", "Sort Links by:") }}{% for s in sorts %} {{ s.0|t }} (<a href="{{ l.base }}sort={{ s.1 }}A">A</a>\<a href="{{ l.base }}sort={{ s.1 }}D">D</a>){% endfor %}<br>{% endmacro sorts %}
+
+{% macro pages(l) %}{% if l.pages > 1 %}<p class="px-2.5 mt-3">{{ "Select Page:"|t }} {% if l.page > 1 %}&nbsp;&nbsp;<b>[ <a href="{{ l.link(l.page - 1) }}">&lt;&lt; {{ "Previous Page"|t }}</a>&nbsp;]</b> {% endif %}{% for n in 1..=l.pages %}{% if n == l.page %}<b>{{ n }}</b> {% else %}<a href="{{ l.link(n) }}">{{ n }}</a> {% endif %}{% endfor %}{% if l.page < l.pages %}&nbsp;&nbsp;<b>[ <a href="{{ l.link(l.page + 1) }}">{{ "Next Page"|t }} &gt;&gt;</a>&nbsp;]</b>{% endif %}</p>{% endif %}{% endmacro pages %}
+
+{% macro ratings() %}<select class="field" name="rating" aria-label="{{ "Rating"|t }}"><option selected>--</option>{% for n in (1..=10).rev() %}<option>{{ n }}</option>{% endfor %}</select>{% endmacro ratings %}

@@ -1,0 +1,5 @@
+{% import "macros.html" as m %}<section class="table-box">
+<p class="title text-center mb-7">{{ "Leave a comment on Journal Entry"|t }}</p>
+<form method="post" class="text-center"><label>{{ "Comment Box:"|t }}<br><textarea rows="10" class="field !h-auto w-[385px] max-w-full" name="comment" required></textarea></label>{% call m::trap() %}{% endcall %}<br><br><button class="btn">{{ "Post Comment"|t }}</button></form>
+<p class="text-center mt-7">{{ "Note: Your name will appear next to your comments. This is"|t }} <i>{{ "not"|t }}</i> {{ "anonymous! The journal owner also has the capability to delete your comment."|t }}</p>
+</section>

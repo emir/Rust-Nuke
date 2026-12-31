@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE journal_entries SET title = ?, body = ?, mood = ?, public = ?, updated_at = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "b179afd06e3a5df0d8db25bca937813b98a4075c484adb8259d645ade54cd2fb"
+}

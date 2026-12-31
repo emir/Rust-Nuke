@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM catalog_votes WHERE id = ? AND item_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "579b4e9ea4cfa5fb63281698f32f0738a24eff7c66b333e73e1af76f8b0dd23b"
+}

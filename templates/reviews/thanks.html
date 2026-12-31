@@ -1,0 +1,3 @@
+<section class="table-box">
+<p class="text-center mt-3">{% if let Some(name) = name %}{{ "Thanks for submitting this review"|t }}, {{ name }}!{% else %}{{ "Thanks for submitting this review modification!"|t }}{% endif %}<br>{% if live %}{{ "It is now available in the reviews database."|t }}{% else %}{{ "The editors will look at your submission. It should be available soon!"|t }}{% endif %}<br><br>[ <a href="/reviews">{{ "Back to Reviews Index"|t }}</a>&nbsp;]</p>
+</section>

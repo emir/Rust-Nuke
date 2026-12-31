@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, encyclopedia_id, title, body, reads FROM encyclopedia_terms WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "encyclopedia_terms",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "encyclopedia_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "encyclopedia_terms",
+            "name": "encyclopedia_id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "encyclopedia_terms",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "encyclopedia_terms",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "reads",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "encyclopedia_terms",
+            "name": "reads"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "b6bfff3aa658ab4aed57986990f5f71d0c690ea3eed1c1fd518b20ea543897be"
+}

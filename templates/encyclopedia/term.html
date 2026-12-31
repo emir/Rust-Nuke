@@ -1,0 +1,6 @@
+{% import "macros.html" as m %}<section class="table-box">
+<h1 class="title">{{ w.title }}</h1>
+<div class="mt-7">{% if pages > 1 %}<p>{{ "Page:"|t }} {{ page }}/{{ pages }}</p>{% endif %}<div class="text-justify mt-3">{{ html|safe }}</div></div>
+<p class="text-center mt-10">{% call m::pager(base, page, pages) %}{% endcall %}<br><br>[ <a href="{{ back }}">{{ "Go Back"|t }}</a>&nbsp;]</p>
+<div class="mt-5 text-right flex flex-col gap-3">{% if admin %}<p>[ <a href="/admin/encyclopedia/terms/{{ w.id }}">{{ "Edit"|t }}</a>&nbsp;]</p>{% endif %}<p><a href="/encyclopedia/{{ e.id }}">{{ e.title }}</a></p>{% if page == pages %}<p>{{ "Copyright © by"|t }} {{ site }} - ({{ w.reads }} {{ "reads"|t }})</p>{% endif %}</div>
+</section>

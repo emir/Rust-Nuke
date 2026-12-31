@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT u.username AS \"username!\" FROM journal_entries e JOIN users u ON u.id = e.user_id WHERE public GROUP BY u.id ORDER BY MAX(e.created_at) DESC, MAX(e.id) DESC LIMIT 20",
+  "describe": {
+    "columns": [
+      {
+        "name": "username!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "b6af7f54e61fb816a0485f9ab76d70bcc9a049f13d90b6f657984a7b97d78e3b"
+}

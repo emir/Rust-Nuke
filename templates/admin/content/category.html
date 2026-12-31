@@ -1,0 +1,9 @@
+{% import "macros.html" as m %}{% call m::head("Content Manager") %}{% endcall %}
+<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Edit Category"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+<label><b>{{ "Title"|t }}</b><br><input type="text" class="field w-[350px] max-w-full" name="cat_title" value="{{ c.title }}" maxlength="255" required></label>
+<label><b>{{ "Description:"|t }}</b><br><textarea class="field !h-auto w-[350px] max-w-full" rows="10" name="description">{{ c.description }}</textarea></label>
+<p><button class="btn">{{ "Save Changes"|t }}</button>&nbsp;&nbsp;[ <a href="/admin/content/category/{{ c.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</p>
+</form>
+</section>

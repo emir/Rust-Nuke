@@ -1,0 +1,8 @@
+{% import "macros.html" as m %}{% call m::head("FAQ Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Edit Questions and Answers"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+<div class="grid grid-cols-[auto_1fr] gap-2 items-center justify-items-start w-full"><label for="question">{{ "Question:"|t }}</label><input type="text" class="field w-[217px] max-w-full" name="question" id="question" value="{{ q.question }}" maxlength="255" required><label for="answer">{{ "Answer:"|t }}</label><textarea class="field !h-auto w-[420px] max-w-full" rows="5" name="answer" id="answer" required>{{ q.answer }}</textarea></div>
+<p><button class="btn">{{ "Save"|t }}</button> [ <a href="{{ back }}">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</form>
+</section>

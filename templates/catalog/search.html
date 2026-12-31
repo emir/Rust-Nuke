@@ -1,0 +1,13 @@
+{% import "catalog/parts.html" as p %}<section class="table-box">
+{% if query.is_empty() %}<p class="option text-center mb-6">{{ "No matches found to your query"|t }}</p>
+{% else %}{% if l.total == 0 && categories.is_empty() %}<div class="text-center"><p class="option text-center mt-6 mb-3">{{ "No matches found to your query"|t }}</p><p>[ <a href="{{ k.path() }}">{{ "Go Back"|t }}</a>&nbsp;]</p></div>
+{% else %}<p class="option mb-3">{{ "Search Results for:"|t }} <b>{{ query }}</b></p>
+{% if !categories.is_empty() %}<p class="option bar2 px-1 py-0.5">{{ "Sub-Categories"|t }}</p>
+<p class="my-1">
+{% for (id, name, count) in categories %}<strong class="text-[13px]">&middot;</strong>&nbsp;<a href="{{ k.path() }}/category/{{ id }}">{{ name|safe }}</a> ({{ count }})<br>
+{% endfor %}</p>
+{% endif %}<div class="mt-3"><p class="option bar2 px-1 py-0.5">{{ k.say("Downloads", "Links") }}</p></div>
+{% if l.total == 0 %}<p class="my-3">{{ "No matches found to your query"|t }}</p>{% else %}<p class="my-3{% if k.files() %} text-center{% endif %}">{% call p::sorts(k, l, sorts) %}{% endcall %}{{ k.say("Resources currently sorted by:", "Sites currently sorted by:") }} {{ l.sorted_by() }}</p>
+{% endif %}{{ entries|safe }}{% call p::pages(l) %}{% endcall %}
+{% endif %}<p class="text-center mt-6">{{ "Try to search \"{word}\" in others Search Engines"|t|replace("{word}", query) }}<br>{% for row in engines %}{% if !loop.first %}<br>{% endif %}{% for (name, url) in *row %}{% if !loop.first %} - {% endif %}<a href="{{ url }}{{ encoded }}" target="_blank" rel="noopener">{{ name }}</a>{% endfor %}{% endfor %}</p>
+{% endif %}</section>

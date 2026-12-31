@@ -1,0 +1,9 @@
+<section class="table-box">
+<p class="title text-center mb-3">{{ "Journal for"|t }} {{ name }}</p>
+{% include "journal/nav.html" %}{% if updated %}<p class="text-center font-bold mt-7">--- {{ "Journal entry Updated!"|t }} ---</p>
+{% endif %}</section>
+<section class="table-box">
+<p class="title text-center mb-3">{% if all %}{{ "Complete List for"|t }}{% else %}{{ "Last 20 Journal Entries for"|t }}{% endif %} {{ name }}</p>
+<div class="overflow-x-auto"><table class="grid-table mx-auto w-[90%]"><tr><td class="font-bold text-center w-[70px]">{{ "Date"|t }}</td><td class="font-bold text-center w-[70px]">{{ "Time"|t }}</td><td class="text-center"><b>{{ "Title"|t }}</b>{% if !all %} {{ "(click to view)"|t }}{% endif %}</td><td class="font-bold text-center">{{ "Public"|t }}</td><td class="font-bold text-center">{{ "Edit"|t }}</td><td class="font-bold text-center">{{ "Delete"|t }}</td></tr>{% for e in list %}<tr class="bar2"><td class="text-center">{{ e.date() }}</td><td class="text-center">{{ e.time() }}</td><td class="text-left">&nbsp;<a href="/journal/{{ e.id }}">{{ e.title }}</a>{% if e.comments == 1 %} &mdash;&mdash; 1 {{ "comment"|t }}{% else if e.comments > 1 %} &mdash;&mdash; {{ e.comments }} {{ "comments"|t }}{% endif %}</td><td class="text-center">{% if e.public %}{{ "yes"|t }}{% else %}{{ "no"|t }}{% endif %}</td><td class="text-center"><a href="/journal/{{ e.id }}/edit"><img src="/static/modules/Journal/images/edit.gif" alt="{{ "Edit"|t }}" title="{{ "Edit"|t }}" class="inline-block"></a></td><td class="text-center"><a href="/journal/{{ e.id }}/delete"><img src="/static/modules/Journal/images/trash.gif" alt="{{ "Delete"|t }}" title="{{ "Delete"|t }}" class="inline-block"></a></td></tr>{% endfor %}</table></div>
+{% if all %}<p class="text-center mt-3">{{ public }} {{ "Public Entries"|t }} - {{ list.len() - public }} {{ "Private Entries"|t }} - {{ list.len() }} {{ "Total Entries"|t }}</p>
+{% endif %}</section>

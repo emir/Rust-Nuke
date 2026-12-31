@@ -1,0 +1,182 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT c.*, u.username, u.email AS user_email FROM catalog_changes c JOIN catalog_items i ON i.id = c.item_id JOIN users u ON u.id = c.user_id WHERE i.kind = ? ORDER BY c.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "item_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "item_id"
+          }
+        }
+      },
+      {
+        "name": "user_id",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "category_id",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "category_id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "url",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "url"
+          }
+        }
+      },
+      {
+        "name": "description",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "name": "author",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "author"
+          }
+        }
+      },
+      {
+        "name": "email",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "name": "file_size",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "file_size"
+          }
+        }
+      },
+      {
+        "name": "version",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "version"
+          }
+        }
+      },
+      {
+        "name": "homepage",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_changes",
+            "name": "homepage"
+          }
+        }
+      },
+      {
+        "name": "username",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "name": "user_email",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "email"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "cbb3062fbabb87e8c30c06c030072df80d1383e65eb3f7e5120c404cf89ecaee"
+}

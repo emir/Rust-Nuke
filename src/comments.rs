@@ -258,7 +258,7 @@ async fn target(ctx: &Ctx, item: Item, id: i64) -> Result<Option<Comment>> {
 
 #[derive(Template)]
 #[template(path = "comments/not_allowed.html")]
-struct NotAllowed { back: String }
+pub struct NotAllowed { pub back: String }
 async fn check_writer(ctx: &Ctx, item: Item) -> Result<()> {
     if may_post(ctx) { return Ok(()) }
     let page = ctx.page(&t("Comment Post"), NotAllowed { back: item.page() }).await?;
@@ -271,6 +271,12 @@ async fn write(ctx: Ctx, item: Item, q: Vec<(String, String)>) -> Result {
     let form = Fields::from(q);
     let to = target(&ctx, item, form.int("to")).await?;
     reply_page(&ctx, item, &s, to.as_ref(), &form, false).await
+}
+
+/// Tells a member with bad karma that the comment has to be approved.
+pub async fn pending(ctx: &Ctx, back: &str) -> Result {
+    let text = t("Your comments has been submitted, but since you have been marked by the administrator of this site as an user with Bad Karma, your comment is subject to prior approval by our staff. Please don't submit your comment twice or your Karma may fall to the next level. Our staff reserves the right to approve or delete your comment at their sole discretion.");
+    ctx.page(&t("Comments"), Notice { title: &t("Comment Submitted - Approval Pending"), text, back }).await
 }
 
 async fn send(ctx: Ctx, item: Item, form: Fields) -> Result {
@@ -297,10 +303,7 @@ async fn send(ctx: Ctx, item: Item, form: Fields) -> Result {
         "INSERT INTO comments (story_id, poll_id, parent_id, user_id, name, ip, subject, body, score, approved, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         story, poll, parent, user_id, name, ctx.ip, title, body, score, approved, now
     ).execute(&ctx.app.db).await?.last_insert_rowid();
-    if !approved {
-        let text = t("Your comments has been submitted, but since you have been marked by the administrator of this site as an user with Bad Karma, your comment is subject to prior approval by our staff. Please don't submit your comment twice or your Karma may fall to the next level. Our staff reserves the right to approve or delete your comment at their sole discretion.");
-        return ctx.page(&t("Comments"), Notice { title: &t("Comment Submitted - Approval Pending"), text, back: &item.page() }).await;
-    }
+    if !approved { return pending(&ctx, &item.page()).await }
     if writer.is_some() { members::award(&ctx, item.activity()).await? }
     Ok(Redirect::to(&format!("{}#c{id}", item.page())).into_response())
 }

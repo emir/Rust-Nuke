@@ -1,0 +1,13 @@
+{% macro head(k) %}<section class="table-box text-center">
+<h1 class="title">{{ k.say("Web Downloads Administration", "Web Links Administration") }}</h1>
+<p class="mt-1">[ <a href="/admin">{{ "Administration Menu"|t }}</a>&nbsp;]</p>
+</section>
+{% endmacro head %}
+
+{% macro field(label, name, value, width, max) %}<label>{{ label }} <input type="text" class="field {{ width }} max-w-full" name="{{ name }}" value="{{ value }}" maxlength="{{ max }}"></label>{% endmacro field %}
+
+{% macro category(categories, name, current) %}<select name="{{ name }}" class="field max-w-full" aria-label="{{ "Category:"|t }}">{% for (id, label) in categories %}<option value="{{ id }}"{% if id.to_string() == current.to_string() %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>{% endmacro category %}
+
+{% macro person(p) %}{% if p.name.is_empty() %}{{ "Anonymous"|t }}{% else if p.email.is_empty() %}{{ p.name }}{% else %}<a href="mailto:{{ p.email }}">{{ p.name }}</a>{% endif %}{% endmacro person %}
+
+{% macro heading(k, text) %}<b{% if !k.files() %} class="option"{% endif %}>{{ text }}</b>{% endmacro heading %}

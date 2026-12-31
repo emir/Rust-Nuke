@@ -1,0 +1,10 @@
+<section class="table-box">
+<div class="text-center">
+<p class="option text-center mb-3">{{ k.say("New Downloads", "New Links") }}</p>
+<p><b>{{ k.say("Total New Downloads:", "Total New Links:") }}</b> {{ "Last Week"|t }} - {{ week }} \ {{ "Last 30 Days"|t }} - {{ month }}<br>{{ "Show:"|t }} <a href="{{ k.path() }}/new?days=7">{{ "1 Week"|t }}</a> - <a href="{{ k.path() }}/new?days=14">{{ "2 Weeks"|t }}</a> - <a href="{{ k.path() }}/new?days=30">{{ "30 Days"|t }}</a></p>
+<p class="mt-6 mb-3"><b>{{ k.say("Total new downloads for last {n} days:", "Total new links for last {n} days:")|replace("{n}", days.to_string().as_str()) }}</b></p>
+<p>
+{% for (date, day, count) in list %}<strong class="text-[13px]">&middot;</strong> <a href="{{ k.path() }}/new/{{ date }}">{{ day }}</a>&nbsp;({{ count }})<br>
+{% endfor %}</p>
+</div>
+</section>

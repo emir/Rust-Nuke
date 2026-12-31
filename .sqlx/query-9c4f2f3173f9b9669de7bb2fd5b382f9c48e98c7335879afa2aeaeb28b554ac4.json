@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO catalog_categories (kind, parent_id, title, description) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "9c4f2f3173f9b9669de7bb2fd5b382f9c48e98c7335879afa2aeaeb28b554ac4"
+}

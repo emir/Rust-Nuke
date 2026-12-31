@@ -1,0 +1,81 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT c.id, review_id, r.title, COALESCE(u.username, c.name) AS \"name!: String\", c.user_id, c.body\n           FROM review_comments c JOIN reviews r ON r.id = c.review_id LEFT JOIN users u ON u.id = c.user_id WHERE NOT c.approved ORDER BY c.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "review_comments",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "review_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "review_comments",
+            "name": "review_id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "reviews",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "name!: String",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "user_id",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "review_comments",
+            "name": "user_id"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "review_comments",
+            "name": "body"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "a551a5335c6fc4e06e1a15b27d212f0755bd63fc9a0d97ee4db1890732522854"
+}

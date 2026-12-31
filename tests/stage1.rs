@@ -263,7 +263,36 @@ async fn pages_are_sound() {
         "/admin/forums/manage/1/delete", "/admin/forums/manage/category/1", "/admin/forums/manage/category/1/delete", "/admin/forums/permissions", "/admin/forums/permissions/1", "/admin/forums/permissions/1?mode=advanced",
         "/admin/forums/prune", "/admin/forums/prune/1", "/admin/forums/groups", "/admin/forums/groups/new", "/admin/forums/groups/1", "/admin/forums/groupperms", "/admin/forums/groupperms/1", "/admin/forums/groupperms/1?mode=advanced",
         "/admin/forums/userperms", "/admin/forums/userperms/1", "/admin/forums/ranks", "/admin/forums/ranks/1", "/admin/forums/smilies", "/admin/forums/smilies/1", "/admin/forums/smilies/import", "/admin/forums/words", "/admin/forums/words/1",
-        "/admin/forums/disallow", "/admin/forums/ban"];
+        "/admin/forums/disallow", "/admin/forums/ban",
+        "/downloads", "/downloads/category/1", "/downloads/new", "/downloads/popular", "/downloads/top-rated", "/downloads/search?query=one", "/downloads/add", "/downloads/1", "/downloads/1/comments", "/downloads/1/editorial", "/downloads/1/rate",
+        "/downloads/1/outside", "/downloads/1/broken", "/downloads/1/modify", "/web-links", "/web-links/category/2", "/web-links/add", "/web-links/2", "/web-links/2/modify",
+        "/admin/downloads", "/admin/downloads/1", "/admin/downloads/category/1", "/admin/downloads/category/1/delete", "/admin/downloads/broken", "/admin/downloads/requests", "/admin/downloads/check", "/admin/web-links", "/admin/web-links/2",
+        "/reviews", "/reviews/letter/G", "/reviews/letter/Q", "/reviews/write", "/reviews/1", "/reviews/1/comment", "/admin/reviews", "/admin/reviews/1", "/admin/reviews/1/delete", "/admin/moderation/reviews",
+        "/content", "/content/1", "/content/category/1", "/admin/content", "/admin/content/1", "/admin/content/1/delete", "/admin/content/category/1", "/admin/content/category/1/delete",
+        "/encyclopedia", "/encyclopedia/1", "/encyclopedia/1/letter/T", "/encyclopedia/term/1", "/encyclopedia/search?query=t", "/encyclopedia/search", "/admin/encyclopedia", "/admin/encyclopedia/1", "/admin/encyclopedia/1/delete", "/admin/encyclopedia/1/letter/T",
+        "/admin/encyclopedia/terms/1", "/admin/encyclopedia/terms/1/delete", "/faq/1", "/admin/faq", "/admin/faq/1", "/admin/faq/1/edit", "/admin/faq/1/delete", "/admin/faq/questions/1", "/admin/faq/questions/1/delete",
+        "/journal", "/journal/all", "/journal/search", "/journal/search?forwhat=e&bywhat=title", "/journal/user/Boss", "/journal/mine", "/journal/mine?all=1", "/journal/add", "/journal/1", "/journal/1/edit", "/journal/1/delete", "/journal/1/comment", "/journal/1/friend"];
+    for module in ["Content", "Encyclopedia", "Reviews"] { s.post(&format!("/admin/modules/{module}/status"), &owner, "active=1").await; }
+    s.post("/admin/downloads/category", &owner, "title=Files&cdescription=About").await;
+    s.post("/admin/web-links/category", &owner, "title=Sites&cdescription=About").await;
+    s.post("/admin/downloads/add", &owner, "title=One&url=https://example.com/a&cat=1&description=x&auth_name=A&email=a@b.example&version=1&homepage=https://example.com&filesize=9").await;
+    s.post("/admin/web-links/add", &owner, "title=Two&url=https://example.com/b&cat=2&description=x&auth_name=A&email=a@b.example").await;
+    s.post("/downloads/1/rate", &owner, "rating=9&ratingcomments=Fine").await;
+    s.post("/downloads/1/broken", &owner, "").await;
+    s.post("/downloads/1/modify", &owner, "title=Other&url=https://example.com/a&cat=1&description=x").await;
+    s.post("/admin/downloads/1/editorial", &owner, "editorialtitle=View&editorialtext=Text").await;
+    s.post("/reviews/write", &owner, "title=Game&text=a%3C!--pagebreak--%3Eb&reviewer=A&email=a@b.example&score=7&url=https://example.com&url_title=x&op=ok").await;
+    s.post("/reviews/write", "", "title=Wait&text=a&reviewer=A&email=a@b.example&score=7&op=ok").await;
+    s.post("/reviews/1/comment", &owner, "comments=Text&score=10").await;
+    s.post("/admin/content/category", &owner, "cat_title=Guides&description=x").await;
+    s.post("/admin/content", &owner, "title=Page&cid=1&text=a%3C!--pagebreak--%3Eb&active=1").await;
+    s.post("/admin/content", &owner, "title=Off&text=a&active=0").await;
+    for on in [1, 0] { s.post("/admin/encyclopedia", &owner, &format!("title=Words&description=x&active={on}")).await; }
+    s.post("/admin/encyclopedia/terms", &owner, "eid=1&title=Term&text=Text").await;
+    s.post("/admin/faq", &owner, "categories=General").await;
+    s.post("/admin/faq/1", &owner, "question=Q&answer=A").await;
+    s.post("/journal/add", &owner, "title=Entry&bodytext=Text&mood=Happy&status=yes").await;
+    s.post("/journal/1/comment", &owner, "comment=Text").await;
     s.post("/admin/modules/Forums/status", &owner, "active=1").await;
     s.post("/admin/forums/manage", &owner, "op=add&title=General").await;
     s.post("/admin/forums/manage/new", &owner, "forumname=Talk&category=1&locked=0").await;
@@ -285,7 +314,7 @@ async fn pages_are_sound() {
     s.post("/surveys/1/vote", &owner, "voteID=1").await;
     s.post("/submit-news", "", "subject=Sent&story=Text&op=ok").await;
     sqlx::query("INSERT INTO comments (story_id, parent_id, name, ip, subject, body, approved, created_at) VALUES (1, 1, '', '', 'Wait', 'x', 0, 1)").execute(&s.app.db).await.unwrap();
-    let guest = ["/forums", "/forums/1", "/forums/topic/1", "/forums/groups/1", "/forums/login", "/news/1", "/surveys/1/results", "/stories-archive/all", "/submit-news", "/", "/your-account", "/your-account/new", "/your-account/lost-password", "/your-account/activate/x"];
+    let guest = ["/downloads/1", "/downloads/add", "/downloads/1/rate", "/web-links/category/2", "/reviews/1", "/content/1", "/encyclopedia/1", "/faq", "/journal", "/journal/1", "/forums", "/forums/1", "/forums/topic/1", "/forums/groups/1", "/forums/login", "/news/1", "/surveys/1/results", "/stories-archive/all", "/submit-news", "/", "/your-account", "/your-account/new", "/your-account/lost-password", "/your-account/activate/x"];
     for (path, who) in SUPER_PAGES.iter().chain(&more).map(|p| (p, owner.as_str())).chain(guest.iter().map(|p| (p, ""))) {
         let Page { body, status, .. } = s.get(path, who).await;
         assert!(status == StatusCode::OK || path.ends_with("/x"), "{path}: {status}");
@@ -297,13 +326,14 @@ async fn pages_are_sound() {
     // There are hundreds of them: several at a time.
     let site = std::sync::Arc::new(s);
     let mut visits = tokio::task::JoinSet::new();
-    for (link, who) in seen.into_iter().filter(|l| !l.0.ends_with("/logout") && !l.0.ends_with("/your-account/activate/x")) {
+    for (link, who) in seen.into_iter().filter(|l| !["/logout", "/visit", "/random"].iter().any(|e| l.0.ends_with(e)) && !l.0.ends_with("/your-account/activate/x")) {
         let (s, who) = (site.clone(), who.to_owned());
         visits.spawn(async move {
             let mut page = s.get(&link, &who).await;
-            if page.status == StatusCode::SEE_OTHER { page = s.get(page.location.split('#').next().unwrap(), &who).await }
+            // Some lead to a post first and from there to its topic.
+            for _ in 0..2 { if page.status == StatusCode::SEE_OTHER { page = s.get(page.location.split('#').next().unwrap(), &who).await } }
             // Guests also see links to places that ask them to sign in.
-            assert!(page.status == StatusCode::OK || who.is_empty() && page.status == StatusCode::UNAUTHORIZED, "{link}: {}", page.status);
+            assert!(page.status == StatusCode::OK || who.is_empty() && matches!(page.status, StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN), "{link}: {}", page.status);
         });
     }
     while let Some(done) = visits.join_next().await { done.unwrap() }

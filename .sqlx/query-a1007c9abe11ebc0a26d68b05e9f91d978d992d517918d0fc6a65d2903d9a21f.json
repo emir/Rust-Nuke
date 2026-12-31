@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE catalog_votes SET comment = '' WHERE id = ? AND item_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "a1007c9abe11ebc0a26d68b05e9f91d978d992d517918d0fc6a65d2903d9a21f"
+}

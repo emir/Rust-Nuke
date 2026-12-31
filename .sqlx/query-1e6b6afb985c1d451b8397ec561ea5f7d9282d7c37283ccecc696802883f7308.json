@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE pages SET category_id = (SELECT id FROM page_categories WHERE id = ?), title = ?, subtitle = ?, header = ?, body = ?, footer = ?, signature = ?, active = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "1e6b6afb985c1d451b8397ec561ea5f7d9282d7c37283ccecc696802883f7308"
+}

@@ -1,0 +1,10 @@
+{% import "admin/catalog/parts.html" as p %}{% call p::head(k) %}{% endcall %}<section class="table-box">
+<p class="text-center mb-4">{% call p::heading(k, k.say("Modify a Category", "Modify a Category")) %}{% endcall %}</p>
+<form method="post" class="flex flex-col items-start gap-2">
+{% if let Some(place) = place %}<p>{{ "Category:"|t }} {{ place }}</p>
+{% call p::field(k.say("Sub-Category:", "Sub-Category:"), "title", c.title, "w-[357px]", 100) %}{% endcall %}
+{% else %}{% call p::field(k.say("Name:", "Name:"), "title", c.title, "w-[357px]", 100) %}{% endcall %}
+{% endif %}<label>{{ "Description:"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="cdescription" maxlength="2000">{{ c.description }}</textarea></label>
+<div class="flex gap-2 mt-2"><button class="btn">{{ "Save Changes"|t }}</button><button class="btn" formmethod="get" formaction="{{ k.admin() }}/category/{{ c.id }}/delete">{{ "Delete"|t }}</button></div>
+</form>
+</section>

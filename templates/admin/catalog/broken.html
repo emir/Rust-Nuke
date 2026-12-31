@@ -1,0 +1,10 @@
+{% import "admin/catalog/parts.html" as p %}{% call p::head(k) %}{% endcall %}<section class="table-box">
+<p class="text-center mb-4">{% call p::heading(k, self.title()) %}{% endcall %}</p><div class="text-center mb-6"><p>{{ k.say("Ignore (Deletes all requests for a given download)", "Ignore (Deletes all requests for a given link)") }}<br>{{ k.say("Delete (Deletes broken download and requests for a given download)", "Delete (Deletes broken link and requests for a given link)") }}</p></div>
+{% if list.is_empty() %}<p class="text-center mb-6">{{ k.say("No reported broken downloads.", "No reported broken links.") }}</p>
+{% else %}<div class="overflow-x-auto">
+<table class="mx-auto w-full max-w-[450px]">
+<tr><th class="px-1 text-left">{{ k.say("Downloads", "Link") }}</th><th class="px-1 text-left">{{ "Submitter"|t }}</th><th class="px-1 text-left">{{ k.say("Download Owner", "Link Owner") }}</th><th class="px-1 text-left">{{ "Ignore"|t }}</th><th class="px-1 text-left">{{ "Delete"|t }}</th><th class="px-1 text-left">{{ "Edit"|t }}</th></tr>
+{% for r in list %}<tr{% if loop.index0 % 2 == 0 %} class="bar2"{% endif %}><td class="px-1 py-0.5"><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a></td><td class="px-1 py-0.5">{% call p::person(r.by) %}{% endcall %}</td><td class="px-1 py-0.5">{% call p::person(r.owner) %}{% endcall %}</td><td class="px-1 py-0.5 text-center"><form method="post" action="{{ k.admin() }}/{{ r.id }}/ignore"><button class="link" aria-label="{{ "Ignore"|t }}">X</button></form></td><td class="px-1 py-0.5 text-center"><form method="post" action="{{ k.admin() }}/{{ r.id }}/delete"><button class="link" name="back" value="broken" aria-label="{{ "Delete"|t }}">X</button></form></td><td class="px-1 py-0.5 text-center"><a href="{{ k.admin() }}/{{ r.id }}" aria-label="{{ "Edit"|t }}">X</a></td></tr>
+{% endfor %}</table>
+</div>
+{% endif %}</section>

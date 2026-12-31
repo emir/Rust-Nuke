@@ -1,0 +1,17 @@
+{% import "macros.html" as m %}<section class="table-box">
+<h1 class="title text-center mb-6">{{ k.say("Add a New Download", "Add a New Link") }}</h1>
+{% if member %}<p><b>{{ "Instructions:"|t }}</b><br><strong class="text-[13px]">&middot;</strong> {{ k.say("Submit a unique download only once.", "Submit a unique link only once.") }}<br><strong class="text-[13px]">&middot;</strong> {{ k.say("All downloads are posted pending verification.", "All links are posted pending verification.") }}<br><strong class="text-[13px]">&middot;</strong> {{ "Username and IP are recorded, so please don't abuse the system."|t }}<br></p>
+<form method="post" class="flex flex-col gap-1 mt-2">
+<label class="block">{{ k.say("Program Name:", "Page Title:") }} <input class="field {% if k.files() %}w-[280px]{% else %}w-[350px]{% endif %} max-w-full" name="title" maxlength="100"></label>
+<label class="block">{{ k.say("File Link:", "Page URL:") }} <input class="field w-[350px] max-w-full" name="url" maxlength="255" value="https://"></label>
+<label class="block">{{ "Category:"|t }} {% call m::select("cat", categories, 0) %}{% endcall %}</label>
+<label class="block pt-3 {% if k.files() %}pb-3{% else %}pb-6{% endif %}">{{ "Description:"|t }} {{ "(255 characters max)"|t }}<br><textarea class="field w-[420px] max-w-full {% if k.files() %}h-[112px]{% else %}h-[74px]{% endif %}" name="description" maxlength="255"></textarea></label>
+<label class="block">{{ k.say("Author's Name:", "Your Name:") }} <input class="field w-[210px] max-w-full" name="auth_name" maxlength="60"></label>
+<label class="block">{{ k.say("Author's Email:", "Your Email:") }} <input class="field w-[210px] max-w-full" name="email" maxlength="60"></label>
+{% if k.files() %}<label class="block">{{ "Filesize:"|t }} <input class="field w-[84px] max-w-full" name="filesize" maxlength="11"> ({{ "in bytes"|t }})</label>
+<label class="block">{{ "Version:"|t }} <input class="field w-[77px] max-w-full" name="version" maxlength="10"></label>
+<label class="block">{{ "HomePage:"|t }} <input class="field w-[350px] max-w-full" name="homepage" maxlength="200" value="https://"></label>
+{% endif %}<p class="my-3"><button class="btn">{{ k.say("Add this file", "Add this URL") }}</button> [ <a href="{{ k.path() }}">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</form>
+{% else %}<p class="text-center">{{ "You are not a registered user or you have not logged in."|t }}<br>{{ k.say("If you were registered you could add downloads on this website.", "If you were registered you could add links on this website.") }}<br><br>{{ "Becoming a registered user is a quick and easy process."|t }}<br>{{ "Why do we require registration for access to certain features?"|t }}<br>{{ "So we can offer you only the highest quality content,"|t }}<br>{{ "each item is individually reviewed and approved by our staff."|t }}<br>{{ "We hope to offer you only valuable information."|t }}<br><br><a href="/your-account/new">{{ "Register for an Account"|t }}</a></p>
+{% endif %}</section>

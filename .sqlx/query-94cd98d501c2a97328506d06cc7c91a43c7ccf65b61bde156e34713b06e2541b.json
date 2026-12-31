@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO catalog_votes (item_id, voter, user_id, name, ip, rating, comment, created_at) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8\n             WHERE ?3 IS NOT NULL OR NOT EXISTS (SELECT 1 FROM catalog_votes WHERE item_id = ?1 AND voter = ?2 AND ip = ?5 AND created_at > ?9)\n             ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "94cd98d501c2a97328506d06cc7c91a43c7ccf65b61bde156e34713b06e2541b"
+}

@@ -109,17 +109,18 @@ async fn home(ctx: Ctx, Query(q): Query<HashMap<String, String>>) -> Result {
 
 #[derive(Template)]
 #[template(path = "account/userinfo.html")]
-struct UserInfo<'a> { username: &'a str, info: Option<String>, lists: String }
+struct UserInfo<'a> { username: &'a str, info: Option<String>, journal: bool, lists: String }
 
 async fn userinfo(ctx: Ctx, Path(name): Path<String>) -> Result {
     web::enter(&ctx, MODULE).await?;
     let title = t("Personal Information");
     let Some(m) = Member::find(&ctx.app.db, &name).await? else {
-        let page = ctx.page(&title, UserInfo { username: &name, info: None, lists: String::new() }).await?;
+        let page = ctx.page(&title, UserInfo { username: &name, info: None, journal: false, lists: String::new() }).await?;
         return Ok((StatusCode::NOT_FOUND, page).into_response());
     };
     let info = info(&ctx, &m, false).await?;
-    ctx.page(&title, UserInfo { username: &m.username, info: Some(info), lists: written(&ctx, &m).await? }).await
+    let journal = ctx.user.as_ref().is_none_or(|u| u.id != m.id) && crate::journal::has_entries(&ctx, m.id).await?;
+    ctx.page(&title, UserInfo { username: &m.username, info: Some(info), journal, lists: written(&ctx, &m).await? }).await
 }
 
 /// A public message to everybody online. One per member in 10 minutes.

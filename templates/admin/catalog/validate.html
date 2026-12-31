@@ -1,0 +1,9 @@
+{% import "admin/catalog/parts.html" as p %}{% call p::head(k) %}{% endcall %}<section class="table-box">
+<p class="text-center mb-6"><b>{% if let Some(name) = category %}{{ "Validating Category (and all subcategories):"|t }} {{ name }}{% else %}{{ k.say("Check ALL Downloads", "Check ALL Links") }}{% endif %}</b></p>
+<div class="overflow-x-auto">
+<table class="w-full">
+<tr><th class="bar2 px-1 py-0.5">{{ "Status"|t }}</th><th class="bar2 px-1 py-0.5 text-left">{{ k.say("Download Title", "Link Title") }}</th><th class="bar2 px-1 py-0.5">{{ "Functions"|t }}</th></tr>
+{% for (i, ok) in list %}<tr><td class="px-1 py-0.5 text-center whitespace-nowrap">{% if *ok %}{{ "Ok!"|t }}{% else %}<b>{{ "Failed!"|t }}</b>{% endif %}</td><td class="px-1 py-0.5 w-full"><a href="{{ i.url }}" target="_blank" rel="noopener">{{ i.title }}</a></td><td class="px-1 py-0.5 text-center whitespace-nowrap">{% if *ok %}{{ "None"|t }}{% else %}<form method="post" action="{{ k.admin() }}/{{ i.id }}/delete">[ <a href="{{ k.admin() }}/{{ i.id }}">{{ "Edit"|t }}</a> | <button class="link">{{ "Delete"|t }}</button>&nbsp;]</form>{% endif %}</td></tr>
+{% endfor %}</table>
+</div>
+</section>

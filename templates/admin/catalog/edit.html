@@ -1,0 +1,57 @@
+{% import "admin/catalog/parts.html" as p %}{% macro x(k, id, what, vote) %}<td class="px-1 py-0.5 text-center"><form method="post" action="{{ k.admin() }}/{{ id }}/{{ what }}/{{ vote }}/delete"><button class="link font-bold" aria-label="{{ "Delete"|t }}">X</button></form></td>{% endmacro x %}{% macro guests(k, id, title, list, none) %}<p class="font-bold mt-4 mb-2">{{ title|t }} ({{ "total votes:"|t }} {{ list.len() }})</p>
+<div class="overflow-x-auto">
+<table class="w-full">
+<tr><th class="px-1 text-left">{{ "IP Address"|t }}</th><th class="px-1 text-left">{{ "Rating"|t }}</th><th class="px-1 text-left">{{ "Date"|t }}</th><th class="px-1 text-left">{{ "Delete"|t }}</th></tr>
+{% for v in list %}<tr{% if loop.index0 % 2 == 0 %} class="bg-[#ddd]"{% endif %}><td class="px-1 py-0.5">{{ v.ip }}</td><td class="px-1 py-0.5">{{ v.rating }}</td><td class="px-1 py-0.5">{{ v.when() }}</td>{% call x(k, id, "votes", v.id) %}{% endcall %}</tr>
+{% else %}<tr><td colspan="4" class="text-center text-[#999]">{{ none }}</td></tr>
+{% endfor %}</table>
+</div>
+{% endmacro guests %}{% call p::head(k) %}{% endcall %}<section class="table-box">
+<p class="text-center mb-4">{% call p::heading(k, k.say("Modify a Download", "Modify a Link")) %}{% endcall %}</p>
+<form method="post" class="flex flex-col items-start gap-2">
+<p>{{ k.say("Download ID:", "Link ID:") }} <b>{{ i.id }}</b></p>
+{% call p::field(k.say("Page Title:", "Page Title:"), "title", i.title, "w-[350px]", 100) %}{% endcall %}
+<p>{% call p::field(k.say("Page URL:", "Page URL:"), "url", i.url, "w-[350px]", 255) %}{% endcall %}&nbsp;[ <a href="{{ i.url }}" target="_blank" rel="noopener">{{ k.say("Check", "Visit") }}</a>&nbsp;]</p>
+<label>{{ "Description:"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="description" maxlength="2000">{{ i.description }}</textarea></label>
+{% call p::field(k.say("Author's Name:", "Name:"), "auth_name", i.author, "w-[350px]", 60) %}{% endcall %}
+{% call p::field(k.say("Author's Email:", "Email:"), "email", i.email, "w-[350px]", 60) %}{% endcall %}
+{% if k.files() %}{% call p::field(k.say("Filesize:", ""), "filesize", i.file_size, "w-[84px]", 11) %}{% endcall %}
+{% call p::field(k.say("Version:", ""), "version", i.version, "w-[77px]", 10) %}{% endcall %}
+<p>{% call p::field(k.say("HomePage:", ""), "homepage", i.homepage, "w-[350px]", 200) %}{% endcall %}{% if !i.homepage.is_empty() %}&nbsp;[ <a href="{{ i.homepage }}" target="_blank" rel="noopener">{{ "Visit"|t }}</a>&nbsp;]{% endif %}</p>
+{% endif %}{% call p::field(k.say("Hits:", "Hits:"), "hits", i.hits, "w-[84px]", 11) %}{% endcall %}
+<p><label>{{ "Category:"|t }} {% call p::category(categories, "cat", i.category_id) %}{% endcall %}</label> <button class="btn">{{ "Modify"|t }}</button> [ <button class="link" formaction="{{ k.admin() }}/{{ i.id }}/delete">{{ "Delete"|t }}</button>&nbsp;]</p>
+</form>
+</section>
+<section class="table-box">
+{% if let Some(e) = text %}<p class="text-center mb-4">{% call p::heading(k, k.say("Modify Editorial", "Modify Editorial")) %}{% endcall %}</p>
+<form method="post" action="{{ k.admin() }}/{{ i.id }}/editorial" class="flex flex-col items-start gap-2">
+<p>{{ "Author:"|t }} {{ e.admin }}<br>{{ "Date Written:"|t }} {{ e.when() }}</p>
+<label>{{ "Editorial Title:"|t }}<br><input type="text" class="field w-[350px] max-w-full" name="editorialtitle" value="{{ e.title }}" maxlength="100"></label>
+<label>{{ "Editorial Text:"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="editorialtext">{{ e.body }}</textarea></label>
+<p><button class="btn">{{ "Modify"|t }}</button> [ <button class="link" formaction="{{ k.admin() }}/{{ i.id }}/editorial/delete">{{ "Delete"|t }}</button>&nbsp;]</p>
+</form>
+{% else %}<p class="text-center mb-4">{% call p::heading(k, k.say("Add Editorial", "Add Editorial")) %}{% endcall %}</p>
+<form method="post" action="{{ k.admin() }}/{{ i.id }}/editorial" class="flex flex-col items-start gap-2">
+<label>{{ "Editorial Title:"|t }}<br><input type="text" class="field w-[350px] max-w-full" name="editorialtitle" maxlength="100"></label>
+<label>{{ "Editorial Text:"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="editorialtext"></textarea></label>
+<button class="btn">{{ "Add"|t }}</button>
+</form>
+{% endif %}</section>
+<section class="table-box">
+{% let comments = self.comments() %}<p class="font-bold mt-4 mb-2">{{ k.say("Download Comments", "Link Comments") }} ({{ "total comments:"|t }} {{ comments.len() }})</p>
+<div class="overflow-x-auto">
+<table class="w-full">
+<tr><th class="px-1 text-left">{{ "User"|t }}</th><th class="px-1 text-left">{{ "Comment"|t }}</th><th class="px-1 text-left">{{ "Delete"|t }}</th></tr>
+{% for v in comments %}<tr{% if loop.index0 % 2 == 0 %} class="bg-[#ddd]"{% endif %}><td class="px-1 py-0.5">{{ v.name }}</td><td class="px-1 py-0.5">{{ v.html()|safe }}</td>{% call x(k, i.id, "comments", v.id) %}{% endcall %}</tr>
+{% else %}<tr><td colspan="3" class="text-center text-[#999]">{{ "No Comments"|t }}</td></tr>
+{% endfor %}</table>
+</div>
+{% let members = self.of("member") %}<p class="font-bold mt-4 mb-2">{{ "Registered User Votes"|t }} ({{ "total votes:"|t }} {{ members.len() }})</p>
+<div class="overflow-x-auto">
+<table class="w-full">
+<tr><th class="px-1 text-left">{{ "User"|t }}</th><th class="px-1 text-left">{{ "IP Address"|t }}</th><th class="px-1 text-left">{{ "Rating"|t }}</th><th class="px-1 text-left">{{ "User AVG Rating"|t }}</th><th class="px-1 text-left">{{ "Total Ratings"|t }}</th><th class="px-1 text-left">{{ "Date"|t }}</th><th class="px-1 text-left">{{ "Delete"|t }}</th></tr>
+{% for v in members %}<tr{% if loop.index0 % 2 == 0 %} class="bg-[#ddd]"{% endif %}><td class="px-1 py-0.5">{% if v.known %}<a href="/your-account/user/{{ v.name }}">{{ v.name }}</a>{% else %}{{ v.name }}{% endif %}</td><td class="px-1 py-0.5">{{ v.ip }}</td><td class="px-1 py-0.5">{{ v.rating }}</td><td class="px-1 py-0.5">{{ v.average() }}</td><td class="px-1 py-0.5">{{ v.ratings }}</td><td class="px-1 py-0.5">{{ v.when() }}</td>{% call x(k, i.id, "votes", v.id) %}{% endcall %}</tr>
+{% else %}<tr><td colspan="7" class="text-center text-[#999]">{{ "No Registered User Votes"|t }}</td></tr>
+{% endfor %}</table>
+</div>
+{% let list = self.of("guest") %}{% call guests(k, i.id, "Unregistered User Votes", list, k.say("No Unregistered User Votes", "No Unregistered User Votes")) %}{% endcall %}{% let list = self.of("outside") %}{% call guests(k, i.id, "Outside User Votes", list, k.say("No Votes from Outside {site}", "No Votes from Outside {site}")|replace("{site}", site.as_str())) %}{% endcall %}</section>

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO review_covers (review_id, mime, image, changed_at) VALUES (?, ?, ?, ?) ON CONFLICT (review_id) DO UPDATE SET mime = excluded.mime, image = excluded.image, changed_at = excluded.changed_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "3661511339d1f62f657c7c8e2124dd9330ba07c26ff808c03f45809b2fcf8609"
+}

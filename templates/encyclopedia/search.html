@@ -1,0 +1,16 @@
+{% macro found(list, encoded, none) %}{% for (id, title) in list %}<p><b class="text-[13px]">&middot;</b>&nbsp;&nbsp;<a href="/encyclopedia/term/{{ id }}?query={{ encoded }}">{{ title }}</a></p>{% else %}<p>{{ none|t }}</p>{% endfor %}{% endmacro found %}{% macro form(e) %}<form action="/encyclopedia/search" class="flex justify-center gap-3 items-center">{% if let Some(e) = e %}<input type="hidden" name="eid" value="{{ e.id }}">{% endif %}<input class="field w-[140px]" name="query" maxlength="100" aria-label="{{ "Search term"|t }}"><button class="btn">{{ "Search"|t }}</button></form>{% endmacro form %}{% if query.is_empty() %}<section class="table-box">
+<p class="text-center">{{ "Search options aren't complete. Please try again."|t }}</p>
+<div class="text-center mt-10">{% call form(e) %}{% endcall %}<p class="mt-7">[ <a href="/encyclopedia">{{ "Go Back"|t }}</a>&nbsp;]</p></div>
+</section>
+{% else %}<section class="table-box text-center">
+<h1 class="title">{% if let Some(e) = e %}{{ e.title }}{% else %}{{ "Encyclopedia"|t }}{% endif %}: {{ "Search Results"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center font-bold">{{ "Search Results for:"|t }} <i>{{ query }}</i></p>
+<p class="mt-10 mb-3 font-bold italic">{{ "Results in the term's title:"|t }}</p>
+{% call found(titles, encoded, "No Results in Term's Title...") %}{% endcall %}
+<p class="mt-7 mb-3 font-bold italic">{{ "Results in the term's text:"|t }}</p>
+{% call found(texts, encoded, "No Results in Term's Text...") %}{% endcall %}
+<div class="text-center mt-7">{% call form(e) %}{% endcall %}<p class="mt-7">[ {% if let Some(e) = e %}<a href="/encyclopedia/{{ e.id }}">{{ "Return to"|t }} {{ e.title }}</a>{% else %}<a href="/encyclopedia">{{ "Return to"|t }} {{ "Encyclopedia"|t }}</a>{% endif %}&nbsp;]</p></div>
+</section>
+{% endif %}

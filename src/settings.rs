@@ -43,6 +43,8 @@ macro_rules! settings {
 settings! {
     home_module: String = "News";
     site_name: String = "Rust-Nuke Powered Site";
+    reviews_title: String = "Reviews Section Title";
+    reviews_text: String = "Reviews Section Long Description";
     site_url: String = "http://localhost:8080";
     slogan: String = "Your slogan here";
     start_date: String = chrono::Utc::now().format("%B %Y").to_string();

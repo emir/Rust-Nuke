@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM review_comments WHERE id = ? AND NOT approved",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "26ed29f91e02f6d5c2055c0427ec78abf111ffb6382fb28a9231a75445ab0050"
+}

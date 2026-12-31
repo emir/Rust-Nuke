@@ -1,0 +1,30 @@
+{% import "macros.html" as m %}{% import "admin/content/fields.html" as f %}{% call m::head("Content Manager") %}{% endcall %}
+<section class="table-box">
+<div class="overflow-x-auto">
+<table class="w-full">
+<tr><th class="bar2 px-1 py-0.5 text-left">{{ "Title"|t }}</th><th class="bar2 px-1 py-0.5">{{ "Current Status"|t }}</th><th class="bar2 px-1 py-0.5">{{ "Category"|t }}</th><th class="bar2 px-1 py-0.5">{{ "Functions"|t }}</th></tr>
+{% for p in pages %}<tr><td class="px-1 py-0.5"><a href="/content/{{ p.id }}">{{ p.title }}</a></td><td class="px-1 py-0.5 text-center">{% if p.active %}{{ "Active"|t }}{% else %}<i>{{ "Inactive"|t }}</i>{% endif %}</td><td class="px-1 py-0.5 text-center">{% if let Some(c) = &p.category %}{{ c }}{% else %}{{ "None"|t }}{% endif %}</td><td class="px-1 py-0.5 text-center"><form method="post" action="/admin/content/{{ p.id }}/toggle">[ <a href="/admin/content/{{ p.id }}">{{ "Edit"|t }}</a> | <button class="link">{% if p.active %}{{ "Deactivate"|t }}{% else %}{{ "Activate"|t }}{% endif %}</button> | <a href="/admin/content/{{ p.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</form></td></tr>
+{% endfor %}</table>
+</div>
+</section>
+<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Add a New Category"|t }}</h2>
+<form method="post" action="/admin/content/category" class="flex flex-col items-start gap-3">
+<label><b>{{ "Title:"|t }}</b><br><input type="text" class="field w-[350px] max-w-full" name="cat_title" maxlength="255" required></label>
+<label><b>{{ "Description:"|t }}</b><br><textarea class="field !h-auto w-[350px] max-w-full" rows="10" name="description"></textarea></label>
+<button class="btn">{{ "Add"|t }}</button>
+</form>
+</section>
+{% if !categories.is_empty() %}<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Edit Category"|t }}</h2>
+<form action="/admin/content/category" class="flex flex-col items-start gap-3">
+<p><label><b>{{ "Category:"|t }}</b> <select class="field max-w-full" name="cid">{% for c in categories %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}</select></label> &nbsp;<button class="btn">{{ "Edit"|t }}</button></p>
+</form>
+</section>
+{% endif %}<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Add a New Page"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+{% call f::fields(new, categories) %}{% endcall %}
+<button class="btn">{{ "Send"|t }}</button>
+</form>
+</section>

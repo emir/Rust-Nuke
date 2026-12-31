@@ -1,0 +1,9 @@
+{% import "catalog/parts.html" as p %}{% import "macros.html" as m %}<section class="table-box">
+<p><b>{{ i.title }}</b></p>
+<ul class="list-disc pl-10 my-3"><li>{{ "Please do not vote for the same resource more than once."|t }}</li><li>{{ "The scale is 1 - 10, with 1 being poor and 10 being excellent."|t }}</li><li>{{ "Please be objective in your vote, if everyone receives a 1 or a 10, the ratings aren't very useful."|t }}</li><li>{{ "You can view a list of the"|t }} <a href="{{ k.path() }}/top-rated">{{ "Top Rated Resources"|t }}</a>.</li><li>{{ "Do not vote for your own resource or a competitor's."|t }}</li>{% if member %}<li>{{ "You are a registered user and are logged in."|t }}</li><li>{{ "Feel free to add a comment about this site."|t }}</li>{% else %}<li>{{ "You are not a registered user or you have not logged in."|t }}</li><li>{{ "If you were registered you could make comments on this website."|t }}</li>{% endif %}</ul>
+<form method="post" class="pl-6">
+<label>{{ "Rate this Resource"|t }} {% call p::ratings() %}{% endcall %}</label> <button class="btn">{{ "Rate this Resource"|t }}</button>
+{% if member %}<label class="block mt-6"><b>{{ "Comments:"|t }}</b><br><textarea class="field w-[350px] max-w-full h-[134px]" name="ratingcomments" maxlength="2000"></textarea></label>
+{% endif %}{% call m::trap() %}{% endcall %}</form>
+<div class="text-center mt-6">{% call p::outside(k, i.id) %}{% endcall %}</div>
+</section>

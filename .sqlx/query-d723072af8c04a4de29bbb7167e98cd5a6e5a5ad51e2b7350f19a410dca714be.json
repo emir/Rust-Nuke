@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE catalog_items SET category_id = c.category_id, title = c.title, url = c.url, description = c.description, author = c.author, email = c.email,\n               file_size = c.file_size, version = c.version, homepage = c.homepage\n             FROM catalog_changes c WHERE c.item_id = catalog_items.id AND c.id = ? AND catalog_items.kind = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "d723072af8c04a4de29bbb7167e98cd5a6e5a5ad51e2b7350f19a410dca714be"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE catalog_items SET hits = hits + 1 WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "e2345c7a5ead1b1bba8964de8f5e08bb2b3f21455ca376d18647b05f8ec947e6"
+}

@@ -1,0 +1,30 @@
+{% import "catalog/parts.html" as p %}<section class="table-box">
+<p class="option text-center mb-6">{{ "Promote Your Website"|t }}</p>
+<p>{{ "Maybe you can be interested in several of the remote 'Rate a Website' options we have available. These allow you to place an image (or even a rating form) on your web site in order to increase the number of votes your resource receive. Please choose from one of the options listed below:"|t }}</p>
+<h2 class="font-bold my-4">1) {{ "Text Link"|t }}</h2>
+<p>{{ "One way to link to the rating form is through a simple text link:"|t }}</p>
+<p class="text-center my-4"><a href="{{ k.path() }}/{{ i.id }}/rate">{{ "Rate this Resource"|t }} @ {{ site }}</a></p>
+<p class="text-center mb-3">{{ "The HTML code you should use in this case, is the following:"|t }}</p>
+<p class="text-center italic break-words">&lt;a href="{{ url }}"&gt;{{ "Rate this Resource"|t }}&lt;/a&gt;</p>
+<p class="mt-4">{{ "The Number \"{id}\" in the HTML source references your site's ID number in {site} database. Be sure this number is present."|t|replace("{id}", i.id.to_string().as_str())|replace("{site}", site) }}</p>
+<h2 class="font-bold my-4">2) {{ "Button Link"|t }}</h2>
+<p>{{ "If you're looking for a little more than a basic text link, you may wish to use a small button link:"|t }}</p>
+<form action="{{ k.path() }}/{{ i.id }}/rate" class="text-center my-4"><button class="btn">{{ "Rate this Site!"|t }}</button></form>
+<p class="text-center mb-6">{{ "The source code for the above button is:"|t }}</p>
+<div class="overflow-x-auto"><pre class="font-nuke italic w-fit mx-auto text-left">&lt;form action="{{ url }}"&gt;
+  &lt;input type="submit" value="{{ "Rate this Site!"|t }}"&gt;
+&lt;/form&gt;</pre></div>
+<h2 class="font-bold mt-8 mb-4">3) {{ "Remote Rating Form"|t }}</h2>
+<p>{{ "If you cheat on this, we'll remove your link. Having said that, here is what the current remote rating form looks like."|t }}</p>
+<div class="text-center my-3 w-[175px] mx-auto"><p class="font-bold">{{ "Vote for this Site!"|t }}</p>{% call p::ratings() %}{% endcall %} <button type="button" class="btn">{{ "Vote!"|t }}</button></div>
+<p class="text-center my-4">{{ "Using this form will allow users to rate your resource directly from your site and the rating will be recorded here. The above form is disabled, but the following source code will work if you simply cut and paste it into your web page. The source code is shown below:"|t }}</p>
+<div class="overflow-x-auto px-8"><pre class="font-nuke italic w-fit mx-auto text-left">&lt;form method="post" action="{{ url }}/outside"&gt;
+&lt;b&gt;{{ "Vote for this Site!"|t }}&lt;/b&gt;&lt;br&gt;
+&lt;select name="rating"&gt;
+&lt;option selected&gt;--&lt;/option&gt;
+{% for n in (1..=10).rev() %}&lt;option&gt;{{ n }}&lt;/option&gt;
+{% endfor %}&lt;/select&gt;
+&lt;input type="submit" value="{{ "Vote!"|t }}"&gt;
+&lt;/form&gt;</pre></div>
+<p class="text-center mt-8 mb-6">{{ "Thanks! and good luck with your ratings!"|t }}<br><br>- {{ site }} {{ "Staff"|t }}</p>
+</section>

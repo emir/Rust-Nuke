@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE catalog_items SET approved = 1, created_at = ? WHERE id = ? AND NOT approved",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "3e727480b2228d5fb667e8181f7fe8b569246143127e083cd7c1543e0bbf7d1f"
+}

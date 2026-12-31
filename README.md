@@ -4,8 +4,9 @@ The classic PHP-Nuke 7.9 portal, reimagined in today's Rust. One program, one da
 
 **Work in progress.** Working now: page layout and blocks, module access rules, membership (registration,
 profiles, points, groups, subscriptions, karma), news with topics, submissions, archive and comments,
-surveys, forums in the style of phpBB 2 with private messages and usergroups, and the administration of all
-that. Downloads, web links and the other modules come next; see [PLAN.md](PLAN.md).
+surveys, forums in the style of phpBB 2 with private messages and usergroups, downloads, web links, reviews,
+content pages, encyclopedias, FAQ and journals, and the administration of all that. Search, statistics and
+the other modules come next; see [PLAN.md](PLAN.md).
 
 ## Run it
 
@@ -17,7 +18,8 @@ opens the page first can do it.
 News can be read as RSS at `/backend.xml`. All times are UTC; in the forums every member has a time zone.
 
 The forums are switched off at first. Create a category and a forum in *Administration → Forums →
-Management*, then activate the module in *Modules*.
+Management*, then activate the module in *Modules*. Content, Encyclopedia and Reviews are switched off at first
+as well.
 
 Without Docker, with a current Rust toolchain: `cargo run --release`.
 

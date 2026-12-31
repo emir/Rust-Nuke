@@ -1,0 +1,6 @@
+{% macro list(all, admin) %}<ul class="mx-6 sm:mx-10">{% for e in all %}<li class="mb-3"><b class="text-[13px]">&middot;</b> <a href="/encyclopedia/{{ e.id }}">{{ e.title }}</a><br>{{ e.html()|safe }}{% if admin %}<form method="post" action="/admin/encyclopedia/{{ e.id }}/toggle">[ <a href="/admin/encyclopedia/{{ e.id }}">{{ "Edit"|t }}</a> | <button class="link">{% if e.active %}{{ "Deactivate"|t }}{% else %}{{ "Activate"|t }}{% endif %}</button> | <a href="/admin/encyclopedia/{{ e.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</form>{% endif %}</li>{% endfor %}</ul>{% endmacro list %}<section class="table-box text-center">
+<h1 class="title">{{ site }}: {{ "Encyclopedia"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center mb-7">{{ "List of available Encyclopedias in"|t }} {{ site }}:</p>{% if !active.is_empty() %}{% call list(active, admin) %}{% endcall %}{% endif %}{% if !inactive.is_empty() %}<p class="text-center font-bold my-7">{{ "You're Administrator: following is the list of Inactive Encyclopedias:"|t }}</p>{% call list(inactive, admin) %}{% endcall %}{% endif %}
+</section>

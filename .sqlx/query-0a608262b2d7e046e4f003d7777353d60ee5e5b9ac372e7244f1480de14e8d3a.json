@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO encyclopedia_terms (encyclopedia_id, title, body) VALUES (?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "0a608262b2d7e046e4f003d7777353d60ee5e5b9ac372e7244f1480de14e8d3a"
+}

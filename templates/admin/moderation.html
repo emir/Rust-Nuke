@@ -1,7 +1,7 @@
-{% import "macros.html" as ui %}{% macro decide(id) %}<form method="post" class="inline"><button class="icon" formaction="/admin/moderation/comments/{{ id }}/approve"><img src="/static/images/karma/approve.gif" alt="{{ "Approve"|t }}" title="{{ "Approve"|t }}" class="inline align-middle"></button> &nbsp; <button class="icon" formaction="/admin/moderation/comments/{{ id }}/delete"><img src="/static/images/karma/reject.gif" alt="{{ "Reject"|t }}" title="{{ "Reject"|t }}" class="inline align-middle"></button></form>{% endmacro decide %}{% call ui::head("Moderation - Users Karma System") %}{% endcall %}
+{% import "macros.html" as ui %}{% macro decide(list, id) %}<form method="post" class="inline"><button class="icon" formaction="/admin/moderation/{{ list }}/{{ id }}/approve"><img src="/static/images/karma/approve.gif" alt="{{ "Approve"|t }}" title="{{ "Approve"|t }}" class="inline align-middle"></button> &nbsp; <button class="icon" formaction="/admin/moderation/{{ list }}/{{ id }}/delete"><img src="/static/images/karma/reject.gif" alt="{{ "Reject"|t }}" title="{{ "Reject"|t }}" class="inline align-middle"></button></form>{% endmacro decide %}{% call ui::head("Moderation - Users Karma System") %}{% endcall %}
 <section class="table-box">
 <div class="text-center">
-<b>{{ "Content Moderation - Karma System"|t }}</b><br>{{ "Please select an option from the following list:"|t }}<br><br>[ <a href="/admin/moderation/news">{{ "News Comments"|t }}</a> (<b>{{ news }}</b>) | <a href="/admin/moderation/surveys">{{ "Surveys Comments"|t }}</a> (<b>{{ surveys }}</b>) | {{ "Reviews Comments"|t }} (<b>0</b>) | <a href="/admin/moderation/users">{{ "All Marked Users"|t }}</a> (<b>{{ count }}</b>) ]</div>
+<b>{{ "Content Moderation - Karma System"|t }}</b><br>{{ "Please select an option from the following list:"|t }}<br><br>[ <a href="/admin/moderation/news">{{ "News Comments"|t }}</a> (<b>{{ news }}</b>) | <a href="/admin/moderation/surveys">{{ "Surveys Comments"|t }}</a> (<b>{{ surveys }}</b>) | <a href="/admin/moderation/reviews">{{ "Reviews Comments"|t }}</a> (<b>{{ reviews }}</b>) | <a href="/admin/moderation/users">{{ "All Marked Users"|t }}</a> (<b>{{ count }}</b>) ]</div>
 </section>
 {% if !lists.is_empty() %}<section class="table-box">
 {% for l in lists %}{% if !loop.first %}<br><br>{% endif %}<div class="text-center">
@@ -26,7 +26,21 @@
 <tr>
 <td class="px-1 bar2">&nbsp;<b>{{ "Comment Title"|t }}</b></td><td class="px-1 bar2 text-center">&nbsp;<b>{{ "User"|t }}</b>&nbsp;</td><td class="px-1 bar2 text-center">&nbsp;<b>{{ "Functions"|t }}</b>&nbsp;</td></tr>
 {% for c in list %}<tr>
-<td class="px-1">&nbsp;<a href="/admin/moderation/comments/{{ c.id }}">{{ c.subject }}</a>&nbsp;</td><td class="px-1">&nbsp;{% if c.user_id.is_some() %}<a href="/your-account/user/{{ c.name }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}&nbsp;</td><td class="px-1 text-center">&nbsp;{% call decide(c.id) %}{% endcall %}&nbsp;</td></tr>
+<td class="px-1">&nbsp;<a href="/admin/moderation/comments/{{ c.id }}">{{ c.subject }}</a>&nbsp;</td><td class="px-1">&nbsp;{% if c.user_id.is_some() %}<a href="/your-account/user/{{ c.name }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}&nbsp;</td><td class="px-1 text-center">&nbsp;{% call decide("comments", c.id) %}{% endcall %}&nbsp;</td></tr>
+{% else %}<tr>
+<td class="px-1 text-center" colspan="3">&nbsp;<i>{{ "There is no content here at this time..."|t }}</i>&nbsp;</td></tr>
+{% endfor %}</table>
+</div>
+</section>
+{% endif %}{% if let Some(list) = on_reviews %}<section class="table-box">
+<div class="text-center">
+<span class="title"><b>{{ "Reviews Comments"|t }} - {{ "Approval Pending"|t }}</b></span></div>
+<br><div class="overflow-x-auto">
+<table class="text-left grid-table w-full mx-auto">
+<tr>
+<td class="px-1 bar2">&nbsp;<b>{{ "Comment"|t }}</b></td><td class="px-1 bar2 text-center">&nbsp;<b>{{ "User"|t }}</b>&nbsp;</td><td class="px-1 bar2 text-center">&nbsp;<b>{{ "Functions"|t }}</b>&nbsp;</td></tr>
+{% for c in list %}<tr>
+<td class="px-1"><a href="/reviews/{{ c.review_id }}">{{ c.title }}</a><br><br>{{ c.html()|safe }}</td><td class="px-1">&nbsp;{% if c.user_id.is_some() %}<a href="/your-account/user/{{ c.name }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}&nbsp;</td><td class="px-1 text-center">&nbsp;{% call decide("reviews", c.id) %}{% endcall %}&nbsp;</td></tr>
 {% else %}<tr>
 <td class="px-1 text-center" colspan="3">&nbsp;<i>{{ "There is no content here at this time..."|t }}</i>&nbsp;</td></tr>
 {% endfor %}</table>
@@ -48,7 +62,7 @@
 <b>{{ "Comment with Approval Pending:"|t }}</b></div>
 <br><div class="table-box mx-auto w-fit text-left my-1">
 <b>{{ v.c.subject }}</b><br>{{ "by"|t }} {{ v.c.name }}<br><br>{{ v.c.html()|safe }}<br><br><div class="text-center">
-<hr class="my-2 border-[#aaa]">{% call decide(v.c.id) %}{% endcall %}</div>
+<hr class="my-2 border-[#aaa]">{% call decide("comments", v.c.id) %}{% endcall %}</div>
 </div>
 </section>
 {% endif %}

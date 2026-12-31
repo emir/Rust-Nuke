@@ -146,6 +146,18 @@ pub fn clean_html(text: &str) -> String {
     CLEANER.clean(text).to_string().replace('\n', "<br>\n")
 }
 
+/// Longer texts by administrators: also headings, pictures and tables, but no scripts.
+pub fn page_html(text: &str) -> String {
+    static CLEANER: LazyLock<ammonia::Builder<'static>> = LazyLock::new(|| {
+        let mut b = ammonia::Builder::default();
+        b.link_rel(Some("noopener")).add_generic_attributes(["align"]);
+        b
+    });
+    let html = CLEANER.clean(text).to_string();
+    // Somebody who writes paragraphs does not want more line breaks.
+    if ["<p", "<br", "<div", "<table", "<ul", "<ol", "<h"].iter().any(|tag| html.contains(tag)) { html } else { html.replace('\n', "<br>\n") }
+}
+
 // ---- points
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

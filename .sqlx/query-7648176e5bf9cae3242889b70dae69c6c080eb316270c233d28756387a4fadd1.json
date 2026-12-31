@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO pages (category_id, title, subtitle, header, body, footer, signature, active, created_at) VALUES ((SELECT id FROM page_categories WHERE id = ?), ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "7648176e5bf9cae3242889b70dae69c6c080eb316270c233d28756387a4fadd1"
+}

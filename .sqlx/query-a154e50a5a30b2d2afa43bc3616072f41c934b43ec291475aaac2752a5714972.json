@@ -1,0 +1,76 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT c.id AS \"id!\", c.parent_id, c.title AS \"title!\", c.description AS \"description!\", COUNT(i.id) AS \"items!: i64\", COALESCE(MAX(i.created_at), 0) AS \"latest!: i64\"\n               FROM catalog_categories c LEFT JOIN catalog_items i ON i.category_id = c.id AND i.approved WHERE c.kind = ? GROUP BY c.id ORDER BY c.title COLLATE NOCASE",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_categories",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "parent_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "catalog_categories",
+            "name": "parent_id"
+          }
+        }
+      },
+      {
+        "name": "title!",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_categories",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "description!",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "catalog_categories",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "name": "items!: i64",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "latest!: i64",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "a154e50a5a30b2d2afa43bc3616072f41c934b43ec291475aaac2752a5714972"
+}

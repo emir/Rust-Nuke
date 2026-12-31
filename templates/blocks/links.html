@@ -1,0 +1,1 @@
+{% for (url, title) in links %}<b class="text-[13px]">&middot;</b>{% if numbers %}&nbsp;{{ loop.index }}:{% else %}&nbsp;{% endif %} <a href="{{ url }}">{{ title }}</a>{% if !loop.last %}<br>{% endif %}{% endfor %}

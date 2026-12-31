@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM encyclopedia_terms WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "ea26d3dc0d3c35314e6e9329f03d36b8880e525c0c4ba57f67d2fc3835faf449"
+}

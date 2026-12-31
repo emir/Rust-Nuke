@@ -1,0 +1,34 @@
+{% import "macros.html" as m %}{% macro row(label, name, value, width, max) %}<tr><td class="px-1 py-0.5"><label>{{ label|t }}</label></td><td class="px-1 py-0.5"><input type="text" class="field {{ width }} max-w-full" name="{{ name }}" value="{{ value }}" maxlength="{{ max }}" aria-label="{{ label|t }}"></td></tr>{% endmacro row %}{% call m::head("Reviews Administration") %}{% endcall %}
+<section class="table-box">
+<form method="post" class="flex flex-col items-center gap-3 text-center">
+<label>{{ "Reviews Page Title"|t }}<br><input type="text" class="field w-[350px] max-w-full" name="title" value="{{ title }}" maxlength="100"></label>
+<label>{{ "Reviews Page Description"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="15" name="description">{{ text }}</textarea></label>
+<button class="btn">{{ "Save Changes"|t }}</button>
+</form>
+</section>
+<section class="table-box text-center">
+<h2 class="option mb-2">{{ "Reviews Waiting for Validation"|t }}</h2>
+{% for r in waiting %}<form method="post" action="/admin/reviews/{{ r.id }}/add" class="flex flex-col items-center gap-2">
+<hr class="w-full border-t border-[#888]">
+<div class="overflow-x-auto">
+<table class="text-left">
+<tr><td class="px-1 py-0.5"><b>{{ "Review ID:"|t }}</b></td><td class="px-1 py-0.5"><b>{{ r.id }}</b></td></tr>
+{% call row("Date:", "date", r.date(), "w-[77px]", 10) %}{% endcall %}
+{% call row("Product Title:", "title", r.title, "w-[175px]", 150) %}{% endcall %}
+<tr><td class="px-1 py-0.5">{{ "Text:"|t }}</td><td class="px-1 py-0.5"><textarea class="field !h-auto w-[280px] max-w-full" rows="6" name="text" aria-label="{{ "Text:"|t }}">{{ r.body }}</textarea></td></tr>
+{% call row("Reviewer:", "reviewer", r.reviewer, "w-[287px]", 40) %}{% endcall %}
+{% call row("Email:", "email", r.email, "w-[287px]", 80) %}{% endcall %}
+{% call row("Score:", "score", r.score, "w-[21px]", 2) %}{% endcall %}
+{% call row("Related Link:", "url", r.url, "w-[175px]", 100) %}{% endcall %}
+{% call row("Link Title:", "url_title", r.url_title, "w-[175px]", 50) %}{% endcall %}
+</table>
+</div>
+<p><button class="btn">{{ "Add Review"|t }}</button> - [ <a href="/admin/reviews/{{ r.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</p>
+</form>
+{% else %}<p class="my-6"><i>{{ "No reviews to add"|t }}</i></p>
+{% endfor %}<p class="mt-2"><a href="/reviews/write">{{ "Click here to write a review"|t }}</a></p>
+</section>
+<section class="table-box text-center">
+<h2 class="option mb-3">{{ "Delete / Modify a review"|t }}</h2>
+<p>{{ "You can simply delete/modify reviews by browsing"|t }} <a href="/reviews">{{ "Reviews"|t }}</a> {{ "as Admin."|t }}</p>
+</section>

@@ -1,0 +1,64 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT c.id, COALESCE(u.username, c.name) AS \"name!: String\", u.id IS NOT NULL AS \"known!: bool\", body, c.created_at\n           FROM journal_comments c LEFT JOIN users u ON u.id = c.user_id WHERE entry_id = ? ORDER BY c.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "journal_comments",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "name!: String",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "known!: bool",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "body",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "journal_comments",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "journal_comments",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "1b06c485131cf536a3db508dd2c1634bc8a87f401e5c3c21f657d41d4f9750a3"
+}

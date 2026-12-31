@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT review_id FROM review_comments WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "review_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "review_comments",
+            "name": "review_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0fb9239853b17f6410c0e25f7b1dfc7d6393352dc7fbf2bb8a95c7e743a33e9a"
+}

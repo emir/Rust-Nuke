@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE pages SET active = NOT active WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "6dbad28511a4386fb26cfc974bcf8da9a7ad145d7e79363a18e00c37a8f71ebe"
+}

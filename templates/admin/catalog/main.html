@@ -1,0 +1,76 @@
+{% import "admin/catalog/parts.html" as p %}{% macro waits(k, list, categories) %}{% if !list.is_empty() %}<section class="table-box">
+{% if k.files() %}<p class="text-center mb-4"><b>{{ "Downloads Waiting for Validation"|t }}</b></p>{% else %}<h2 class="option text-center mb-3">{{ "Links Waiting for Validation"|t }}</h2>{% endif %}
+{% for i in list %}<form method="post" action="{{ k.admin() }}/{{ i.id }}" class="flex flex-col items-start gap-2">
+<b>{{ k.say("Download ID:", "Link ID:") }} {{ i.id }}</b>
+<p>{{ "Submitter:"|t }} {% if k.files() %}<b>{{ i.submitter }}</b>{% else %}{{ i.submitter }}{% endif %}</p>
+{% call p::field(k.say("Program Name:", "Page Title:"), "title", i.title, "w-[350px]", 100) %}{% endcall %}
+<p>{% call p::field(k.say("File Link:", "Page URL:"), "url", i.url, "w-[350px]", 255) %}{% endcall %}&nbsp;[ <a href="{{ i.url }}" target="_blank" rel="noopener">{{ k.say("Check", "Visit") }}</a>&nbsp;]</p>
+<label>{{ "Description:"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="description" maxlength="2000">{{ i.description }}</textarea></label>
+<p class="flex flex-wrap gap-2">{% call p::field(k.say("Author's Name:", "Name:"), "auth_name", i.author, "w-[140px]", 60) %}{% endcall %} {% call p::field(k.say("Author's Email:", "Email:"), "email", i.email, "w-[140px]", 60) %}{% endcall %}</p>
+{% if k.files() %}{% call p::field(k.say("Filesize:", ""), "filesize", i.file_size, "w-[84px]", 11) %}{% endcall %}
+{% call p::field(k.say("Version:", ""), "version", i.version, "w-[77px]", 10) %}{% endcall %}
+<p>{% call p::field(k.say("HomePage:", ""), "homepage", i.homepage, "w-[210px]", 200) %}{% endcall %}{% if !i.homepage.is_empty() %} [ <a href="{{ i.homepage }}" target="_blank" rel="noopener">{{ "Visit"|t }}</a>&nbsp;]{% endif %}</p>
+{% endif %}<p><label>{{ "Category:"|t }} {% call p::category(categories, "cat", i.category_id) %}{% endcall %}</label> <button class="btn">{{ "Add"|t }}</button> [ <button class="link" formaction="{{ k.admin() }}/{{ i.id }}/delete">{{ "Delete"|t }}</button>&nbsp;]</p>
+</form>
+<hr class="my-3 border-t border-[#888]">
+{% endfor %}</section>
+{% endif %}{% endmacro waits %}<section class="table-box text-center">
+<a href="{{ k.path() }}"><span class="inline-flex items-center gap-2 text-2xl font-light tracking-widest text-[#444]"><img src="/static/images/admin/{% if k.files() %}downloads{% else %}weblinks{% endif %}.gif" alt="" class="[clip-path:inset(3px)]">{{ k.say("DOWNLOADS", "WEB LINKS") }}</span></a><p>{{ "There are"|t }} <b>{{ count }}</b> {{ k.say("Downloads in our Database", "Links in our Database") }}</p>
+<p class="mt-1">[ <a href="/admin">{{ "Administration Menu"|t }}</a>&nbsp;]</p>
+</section>
+{% if k.files() %}{% call waits(k, waiting, categories) %}{% endcall %}{% endif %}<section class="table-box">
+<form method="post" action="{{ k.admin() }}/clean"><p class="text-center">[ <button class="link">{{ k.say("Clean Downloads Votes", "Clean Links Votes") }}</button> | <a href="{{ k.admin() }}/broken">{{ k.say("Broken Downloads Reports", "Broken Links Reports") }} ({{ broken }})</a> | <a href="{{ k.admin() }}/requests">{{ k.say("Download Modification Requests", "Link Modification Requests") }} ({{ requests }})</a> | <a href="{{ k.admin() }}/check">{{ k.say("Validate Downloads", "Validate Links") }}</a>&nbsp;]</p></form>
+</section>
+{% if !k.files() %}{% call waits(k, waiting, categories) %}{% endcall %}{% endif %}<section class="table-box">
+<form method="post" action="{{ k.admin() }}/category" class="flex flex-col items-start gap-2">
+{% call p::heading(k, k.say("Add a MAIN Category", "Add a MAIN Category")) %}{% endcall %}
+{% call p::field(k.say("Name:", "Name:"), "title", "", "w-[210px]", 100) %}{% endcall %}
+<label>{{ "Description:"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="cdescription" maxlength="2000"></textarea></label>
+<button class="btn">{{ "Add"|t }}</button>
+</form>
+</section>
+{% if !categories.is_empty() %}<section class="table-box">
+<form method="post" action="{{ k.admin() }}/category" class="flex flex-col items-start gap-2">
+{% call p::heading(k, k.say("Add a SUB-Category", "Add a SUB-Category")) %}{% endcall %}
+<p>{% call p::field(k.say("Name:", "Name:"), "title", "", "w-[210px]", 100) %}{% endcall %} <label>{{ "in"|t }} {% call p::category(categories, "parent", 0) %}{% endcall %}</label></p>
+<label>{{ "Description:"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="cdescription" maxlength="2000"></textarea></label>
+<button class="btn">{{ "Add"|t }}</button>
+</form>
+</section>
+<section class="table-box">
+<form method="post" action="{{ k.admin() }}/add" class="flex flex-col items-start gap-3">
+{% call p::heading(k, k.say("Add a New Download", "Add a New Link")) %}{% endcall %}
+{% call p::field(k.say("Program Name:", "Page Title:"), "title", "", "w-[350px]", 100) %}{% endcall %}
+{% call p::field(k.say("File Link:", "Page URL:"), "url", "https://", "w-[350px]", 255) %}{% endcall %}
+<label>{{ "Category:"|t }} {% call p::category(categories, "cat", 0) %}{% endcall %}</label>
+<label>{{ "Description:"|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="5" name="description" maxlength="2000"></textarea></label>
+{% call p::field(k.say("Author's Name:", "Name:"), "auth_name", "", "w-[210px]", 60) %}{% endcall %}
+{% call p::field(k.say("Author's Email:", "Email:"), "email", "", "w-[210px]", 60) %}{% endcall %}
+{% if k.files() %}<p>{% call p::field(k.say("Filesize:", ""), "filesize", "", "w-[84px]", 11) %}{% endcall %} ({{ "in bytes"|t }})</p>
+{% call p::field(k.say("Version:", ""), "version", "", "w-[77px]", 10) %}{% endcall %}
+{% call p::field(k.say("HomePage:", ""), "homepage", "https://", "w-[210px]", 200) %}{% endcall %}
+{% call p::field(k.say("Hits:", ""), "hits", "", "w-[84px]", 11) %}{% endcall %}
+{% endif %}<p class="self-center"><button class="btn">{{ "Add this URL"|t }}</button></p>
+</form>
+</section>
+<section class="table-box">
+<form action="{{ k.admin() }}/category" class="flex flex-col items-start gap-2">
+{% call p::heading(k, k.say("Modify a Category", "Modify a Category")) %}{% endcall %}
+<p><label>{{ "Category:"|t }} {% call p::category(categories, "cat", 0) %}{% endcall %}</label> <button class="btn">{{ "Modify"|t }}</button></p>
+</form>
+</section>
+<section class="table-box">
+<form action="{{ k.admin() }}/find" class="flex flex-col items-start gap-2">
+{% call p::heading(k, k.say("Modify a Download", "Modify a Link")) %}{% endcall %}
+<p>{% call p::field(k.say("Download ID:", "Link ID:"), "lid", "", "w-[84px]", 11) %}{% endcall %} &nbsp;<button class="btn">{{ "Modify"|t }}</button></p>
+</form>
+</section>
+<section class="table-box">
+<form method="post" action="{{ k.admin() }}/transfer" class="flex flex-col items-start gap-2">
+<b class="option">{{ k.say("Transfer all downloads from category", "Transfer all links from category") }}</b>
+<label>{{ "Category:"|t }} {% call p::category(categories, "from", 0) %}{% endcall %}</label>
+<label>{{ "in"|t }}&nbsp;{{ "Category:"|t }} {% call p::category(categories, "to", 0) %}{% endcall %}</label>
+<button class="btn">{{ "Transfer"|t }}</button>
+</form>
+</section>
+{% endif %}

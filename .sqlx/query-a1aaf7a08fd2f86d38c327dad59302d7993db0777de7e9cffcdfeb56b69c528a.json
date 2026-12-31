@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO review_comments (review_id, user_id, name, ip, body, score, approved, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "a1aaf7a08fd2f86d38c327dad59302d7993db0777de7e9cffcdfeb56b69c528a"
+}

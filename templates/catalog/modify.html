@@ -1,0 +1,16 @@
+{% import "macros.html" as m %}<section class="table-box">
+{% if member %}<div class="text-center"><p class="option text-center">{{ k.say("Request Download Modification", "Request Link Modification") }}</p><p>{{ k.say("Download ID:", "Link ID:") }} <b>{{ i.id }}</b></p></div>
+<form method="post" class="flex flex-col gap-3 mt-9">
+<label class="block">{{ k.say("Program Name:", "Link Title:") }}<br><input class="field w-[350px] max-w-full" name="title" maxlength="100" value="{{ i.title }}"></label>
+<label class="block">URL:<br><input class="field w-[350px] max-w-full" name="url" maxlength="255" value="{{ i.url }}"></label>
+<label class="block">{{ "Description:"|t }} <br><textarea class="field w-[420px] max-w-full h-[134px]" name="description" maxlength="2000">{{ i.description }}</textarea></label>
+<label class="block">{{ "Category:"|t }} {% call m::select("cat", categories, i.category_id) %}{% endcall %}</label>
+{% if k.files() %}<label class="block">{{ "Author's Name:"|t }}<br><input class="field w-[210px] max-w-full" name="auth_name" maxlength="60" value="{{ i.author }}"></label>
+<label class="block">{{ "Author's Email:"|t }}<br><input class="field w-[210px] max-w-full" name="email" maxlength="60" value="{{ i.email }}"></label>
+<label class="block">{{ "Filesize:"|t }} ({{ "in bytes"|t }})<br><input class="field w-[84px] max-w-full" name="filesize" maxlength="11" value="{{ i.file_size }}"></label>
+<label class="block">{{ "Version:"|t }}<br><input class="field w-[77px] max-w-full" name="version" maxlength="10" value="{{ i.version }}"></label>
+<label class="block">{{ "HomePage:"|t }}<br><input class="field w-[350px] max-w-full" name="homepage" maxlength="200" value="{{ i.homepage }}"></label>
+{% endif %}<p><button class="btn">{{ "Send Request"|t }}</button></p>
+</form>
+{% else %}<div class="text-center"><p class="pt-6">{{ k.say("Only registered users can suggest downloads modifications. Please", "Only registered users can suggest links modifications. Please") }} <a href="/your-account">{{ "register or login"|t }}</a>.</p></div>
+{% endif %}</section>

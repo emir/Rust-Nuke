@@ -1,0 +1,7 @@
+{% import "macros.html" as m %}<section class="table-box">
+<div class="text-center"><p><b>{{ site }} {{ "Reviews"|t }}</b></p><p><i>{{ "Reviews for letter"|t }} "{{ letter }}"</i></p></div>
+{% if list.is_empty() %}<div class="mt-7"><p class="text-center font-bold italic">{{ "There isn't any Review for letter"|t }} "{{ letter }}"</p></div>
+{% else %}<div class="mt-7"><div class="overflow-x-auto"><table class="w-full border-separate border-spacing-1"><tr>{% for (key, name) in columns %}<th class="bg-navy text-white p-0.5 {% if loop.first %}text-left{% else %}text-center{% endif %}"><a href="?sort={{ key }}&amp;order=asc"><img src="/static/images/up.gif" alt="{{ "Sort Ascending"|t }}" class="inline-block"></a><b> {{ name|t }} </b><a href="?sort={{ key }}&amp;order=desc"><img src="/static/images/down.gif" alt="{{ "Sort Descending"|t }}" class="inline-block"></a></th>{% endfor %}</tr>{% for r in list %}<tr class="bg-[#eee]"><td class="p-0.5 w-1/2"><a href="/reviews/{{ r.id }}">{{ r.title }}</a></td><td class="p-0.5 text-center">{{ r.reviewer }}</td><td class="p-0.5 text-center whitespace-nowrap">{% call m::stars(r.score) %}{% endcall %}</td><td class="p-0.5 text-center">{{ r.hits }}</td></tr>{% endfor %}</table></div>
+<p class="mt-3">{{ "{n} Total Review(s) found."|t|replace("{n}", list.len().to_string().as_str()) }}</p></div>
+{% endif %}<p class="text-center mt-7">[ <a href="/reviews">{{ "Return to Main Menu"|t }}</a>&nbsp;]</p>
+</section>

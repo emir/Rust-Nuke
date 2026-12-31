@@ -1,0 +1,7 @@
+{% import "catalog/parts.html" as p %}<section class="table-box">
+{% if let Some(text) = problem %}<p class="option text-center mb-3">{{ text }}{% if logged %}<br>{{ "All votes are logged and reviewed."|t }}{% endif %}</p>
+{% else %}<p class="text-center"><b>{{ "Your vote is appreciated."|t }}</b></p>
+{% endif %}<p class="mb-9">{{ k.say("Thank you for taking the time to rate a site here at {site}. Input from users such as yourself will help other visitors better decide which downloads to click on.", "Thank you for taking the time to rate a site here at {site}. Input from users such as yourself will help other visitors better decide which links to click on.")|replace("{site}", site) }}</p>
+{% if outside %}<p class="text-center mb-6">{{ "We appreciate your visit to {site}!"|t|replace("{site}", site) }}<br><a href="{{ i.url }}" target="_blank" rel="noopener">{{ "Return to"|t }} {{ i.title }}</a></p>
+{% endif %}<div class="text-center">{% call p::menu(k, i.id, member) %}{% endcall %}</div>
+</section>

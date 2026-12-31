@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO faq_categories (title) VALUES (?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "90808c51ca14a5a2d8cfb6f894b9d2617b4f80b0fc93d30ba7e6dd7de1fa6682"
+}

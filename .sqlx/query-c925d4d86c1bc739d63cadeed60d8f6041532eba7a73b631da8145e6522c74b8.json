@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM catalog_changes WHERE id = ? AND item_id IN (SELECT id FROM catalog_items WHERE kind = ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "c925d4d86c1bc739d63cadeed60d8f6041532eba7a73b631da8145e6522c74b8"
+}

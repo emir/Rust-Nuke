@@ -1,5 +1,5 @@
 <section class="table-box">
 <p class="title text-center mb-6">{{ "Personal Information:"|t }} {{ username }}</p>
-{% if let Some(info) = info %}{{ info|safe }}{% else %}<p class="text-center">{{ "There is no available info for"|t }} {{ username }}</p>{% endif %}
+{% if let Some(info) = info %}{{ info|safe }}{% if journal %}<p class="text-center mt-3">[ <a href="/journal/user/{{ username }}">{{ "Read My Journal"|t }}</a>&nbsp;]</p>{% endif %}{% else %}<p class="text-center">{{ "There is no available info for"|t }} {{ username }}</p>{% endif %}
 </section>
 {{ lists|safe }}

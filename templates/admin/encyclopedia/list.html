@@ -1,0 +1,36 @@
+{% import "macros.html" as m %}{% macro choose(name, all) %}<select class="field max-w-full" name="{{ name }}">{% for e in all %}<option value="{{ e.id }}">{{ e.title }}</option>{% endfor %}</select>{% endmacro choose %}{% call m::head("Encyclopedia Manager") %}{% endcall %}
+<section class="table-box">
+<div class="overflow-x-auto">
+<table class="w-full">
+<tr><th class="bar2 px-1 py-0.5 text-left">{{ "Title"|t }}</th><th class="bar2 px-1 py-0.5">{{ "Terms"|t }}</th><th class="bar2 px-1 py-0.5">{{ "Current Status"|t }}</th><th class="bar2 px-1 py-0.5">{{ "Functions"|t }}</th></tr>
+{% for e in all %}<tr><td class="px-1 py-0.5"><a href="/encyclopedia/{{ e.id }}">{{ e.title }}</a></td><td class="px-1 py-0.5 text-center">{{ e.terms }}</td><td class="px-1 py-0.5 text-center">{% if e.active %}{{ "Active"|t }}{% else %}<i>{{ "Inactive"|t }}</i>{% endif %}</td><td class="px-1 py-0.5 text-center"><form method="post" action="/admin/encyclopedia/{{ e.id }}/toggle">[ <a href="/admin/encyclopedia/{{ e.id }}">{{ "Edit"|t }}</a> | <button class="link">{% if e.active %}{{ "Deactivate"|t }}{% else %}{{ "Activate"|t }}{% endif %}</button> | <a href="/admin/encyclopedia/{{ e.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</form></td></tr>
+{% endfor %}</table>
+</div>
+</section>
+<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Add a New Encyclopedia"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+<label><b>{{ "Title:"|t }}</b><br><input type="text" class="field w-[350px] max-w-full" name="title" maxlength="255" required></label>
+<label><b>{{ "Description:"|t }}</b><br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="description"></textarea></label>
+<div><b>{{ "Activate This Page?"|t }}</b><br>{% call m::yesno("active", true, "Activate This Page?") %}{% endcall %}</div>
+<button class="btn">{{ "Send"|t }}</button>
+</form>
+</section>
+{% if !all.is_empty() %}<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Add a New Encyclopedia Term"|t }}</h2>
+<form method="post" action="/admin/encyclopedia/terms" class="flex flex-col items-start gap-3">
+<label><b>{{ "Title:"|t }}</b><br><input type="text" class="field w-[350px] max-w-full" name="title" maxlength="255" required></label>
+<label><b>{{ "Term Text:"|t }}</b><br>{{ "If you want multiple pages you can write"|t }} <b>&lt;!--pagebreak--&gt;</b> {{ "where you want to cut."|t }}<br><textarea class="field !h-auto w-[420px] max-w-full" rows="20" name="text" required></textarea></label>
+<label><b>{{ "Encyclopedia:"|t }}</b><br>{% call choose("eid", all) %}{% endcall %}</label>
+<button class="btn">{{ "Add"|t }}</button>
+</form>
+</section>
+<section class="table-box text-center">
+<h2 class="font-bold mb-6">{{ "Move Terms"|t }}</h2>
+<form method="post" action="/admin/encyclopedia/move" class="flex flex-wrap items-center justify-center gap-2">
+<label>{{ "Move ALL Terms From:"|t }} {% call choose("eid", all) %}{% endcall %}</label>
+<label>{{ "To:"|t }} {% call choose("new_eid", all) %}{% endcall %}</label>
+<button class="btn">{{ "Save Changes"|t }}</button>
+</form>
+</section>
+{% endif %}

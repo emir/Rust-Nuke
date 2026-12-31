@@ -1,0 +1,14 @@
+{% import "macros.html" as m %}{% call m::head("Encyclopedia Manager") %}{% endcall %}
+<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Edit Encyclopedia"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+<label><b>{{ "Title:"|t }}</b><br><input type="text" class="field w-[350px] max-w-full" name="title" value="{{ e.title }}" maxlength="255" required></label>
+<label><b>{{ "Description:"|t }}</b><br><textarea class="field !h-auto w-[420px] max-w-full" rows="10" name="description">{{ e.description }}</textarea></label>
+<div><b>{{ "Activate This Page?"|t }}</b><br>{% call m::yesno("active", e.active, "Activate This Page?") %}{% endcall %}</div>
+<button class="btn">{{ "Save Changes"|t }}</button>
+</form>
+</section>
+<section class="table-box">
+<h2 class="text-center font-bold mb-6">{{ "Encyclopedia Terms Edit"|t }}</h2>
+<p class="text-center leading-5">{% call m::letters(rows, base, used) %}{% endcall %}</p>
+</section>
