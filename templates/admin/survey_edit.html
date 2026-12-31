@@ -1,0 +1,13 @@
+{% import "macros.html" as m %}{% call m::head("Polls/Surveys Administration") %}{% endcall %}
+<section class="table-box">
+<p class="text-center mb-6"><b>{{ "Edit Poll:"|t }} {{ p.title }}</b>{% if let Some(e) = error %}<br><br><b>{{ e }}</b>{% endif %}</p>
+<form method="post">
+<div class="overflow-x-auto">
+<table class="mx-auto">
+<tr><td class="px-1 py-0.5"><b>{{ "Title:"|t }}</b></td><td class="px-1 py-0.5"><div class="mb-3"><input type="text" name="pollTitle" class="field w-[280px] max-w-full" value="{{ p.title }}" maxlength="100" aria-label="{{ "Title"|t }}"></div></td><td class="px-1 py-0.5"></td></tr>
+{% for r in rows %}<tr><td class="px-1 py-0.5 text-center"><b>{{ r.number }}</b></td><td class="px-1 py-0.5"><input type="text" name="option{{ r.number }}" class="field w-[280px] max-w-full" value="{{ r.text }}" maxlength="50" aria-label="{{ "Option"|t }} {{ r.number }}"></td><td class="px-1 py-0.5 text-right whitespace-nowrap">{{ r.votes }} {{ "Votes"|t }}</td></tr>
+{% endfor %}</table>
+</div>
+<div class="text-center mt-6 mb-3"><p class="tiny mb-3">{{ "(Clearing an option also removes its votes)"|t }}</p><button class="btn">{{ "Save Changes"|t }}</button><br>[ <a href="/admin/surveys/edit">{{ "Go Back"|t }}</a>&nbsp;]</div>
+</form>
+</section>

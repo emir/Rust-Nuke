@@ -1,0 +1,1 @@
+{% if s.author_id.is_some() %}<a href="/your-account/user/{{ s.author }}">{{ s.author }}</a>{% else %}{{ s.author_name(anonymous) }}{% endif %}

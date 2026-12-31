@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE topics SET name = ?, title = ?, image = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "7bc4933ba6434c3eaa9383bf9e665510bab6a02f478636bd0456b2f3445c7a3f"
+}

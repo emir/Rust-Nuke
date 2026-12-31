@@ -1,0 +1,1 @@
+{{ "Posted by"|t }} {% if s.admin_id.is_some() %}<a href="/your-account/user/{{ s.admin }}">{{ s.admin }}</a>{% else %}{{ s.admin }}{% endif %} {{ "on"|t }} {{ s.when() }} ({{ s.reads }} {{ "Reads"|t }})

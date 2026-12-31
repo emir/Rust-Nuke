@@ -1,0 +1,1 @@
+<li><a href="{{ base }}/comments/{{ c.id }}">{{ c.title() }}</a> {{ "by"|t }} {% if c.name.is_empty() %}{{ anonymous }}{% else %}{{ c.name }}{% endif %} {{ "on"|t }} {{ c.when() }}<br>

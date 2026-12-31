@@ -1,0 +1,20 @@
+{% import "macros.html" as m %}<section class="table-box">
+<h1 class="title text-center">{{ "Current Poll Results"|t }}</h1>
+</section>
+<div class="flex flex-col sm:flex-row gap-2 items-start">
+<div class="grow min-w-0 w-full">
+<section class="table-box">
+<p class="mb-3"><b>{{ p.title }}</b></p>
+<div class="overflow-x-auto"><table>{% for b in bars %}<tr><td class="pr-2 py-px">{{ b.text }}</td><td class="whitespace-nowrap"><span class="inline-flex align-middle shrink-0" title="{{ b.percent }} %"><img src="/static/themes/DeepBlue/images/leftbar.gif" width="7" height="15" alt="">{% if b.width > 0 %}<img src="/static/themes/DeepBlue/images/mainbar.gif" width="{{ b.width }}" height="15" alt="" class="h-[15px]" style="width:{{ b.width }}px">{% endif %}<img src="/static/themes/DeepBlue/images/rightbar.gif" width="7" height="15" alt=""></span> {{ b.percent }}% ({{ b.votes }})</td></tr>{% endfor %}</table></div>
+<div class="text-center mt-3"><b>{{ "Total Votes:"|t }} {{ p.votes }}</b><br><br><br>[ <a href="/surveys/{{ p.id }}">{{ "Voting Booth"|t }}</a> | <a href="/surveys">{{ "Other Polls"|t }}</a>&nbsp;]{% if let Some(id) = p.story_id %}<br><br>[ <a href="/news/{{ id }}">{{ "Go Back"|t }}</a>&nbsp;]{% endif %}</div>
+{% if admin %}<p class="text-center mt-3">[ <a href="/admin/surveys">{{ "Add"|t }}</a> | <a href="/admin/surveys/{{ p.id }}">{{ "Edit"|t }}</a>&nbsp;]</p>
+{% endif %}</section>
+</div>
+<div class="w-full sm:w-[30%] shrink-0">
+<section class="table-box">
+<p class="mb-3"><b>{{ "Last 5 Surveys at"|t }} {{ site }}</b></p>
+{% for o in last %}<p class="mb-3">{% call m::arrow() %}{% endcall %}&nbsp;<a href="/surveys/{{ o.id }}/results">{{ o.title }}</a> ({{ o.votes }} {{ "votes"|t }})</p>{% endfor %}
+<p><a href="/surveys"><b>...{{ "more polls"|t }}</b></a></p>
+</section>
+</div>
+</div>

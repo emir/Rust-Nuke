@@ -1,0 +1,4 @@
+{% import "macros.html" as m %}{% call m::head("Topics Manager") %}{% endcall %}
+<section class="table-box text-center">
+<img src="{{ topic.image_url() }}" alt="{{ topic.title }}" class="mx-auto mb-3"><p><b>{{ "Delete Topic"|t }} {{ topic.title }}</b></p><p class="mt-3">{{ "Are you sure you want to delete Topic"|t }} <i>{{ topic.title }}</i>?<br>{{ "This will delete ALL it's stories and it's comments!"|t }}</p>{% call m::confirm("/admin/topics") %}{% endcall %}
+</section>

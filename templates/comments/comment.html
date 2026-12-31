@@ -1,0 +1,9 @@
+{% import "macros.html" as m %}<div id="c{{ c.id }}"><p><b>{{ c.title() }}</b>{% if score %} ({{ "Score:"|t }} {{ c.score }}{% if c.reason > 0 %}, {{ c.reason_name()|t }}{% endif %}){% endif %}<br>{{ "by"|t }} {% if c.name.is_empty() %}{{ anonymous }}{% else if c.email.is_empty() %}{{ c.name }}{% else %}<a href="mailto:{{ c.email }}">{{ c.name }}</a> <b>({{ c.email }})</b>{% endif %} {{ "on"|t }} {{ c.when() }}
+{%- if c.user_id.is_some() %}<br>(<a href="/your-account/user/{{ c.name }}">{{ "User Info"|t }}</a> | <a href="/private-messages">{{ "Send a Message"|t }}</a>){% if !c.url.is_empty() %} <a href="{{ c.url }}" rel="nofollow noopener">{{ c.url }}</a>{% endif %}{% endif %}
+{%- if admin %}<br><b>(IP: {{ c.ip }})</b>{% if c.karma > 0 %} {% call m::karma(c.karma, "") %}{% endcall %}{% endif %}{% endif %}</p><div class="mt-1">{{ html|safe }}{% if cut %}<br><br><b><a href="{{ base }}/comments/{{ c.id }}">{{ "Read the rest of this comment..."|t }}</a></b>{% endif %}</div></div>
+{% if may_post || root || moderate || admin %}<p class="my-3">[ {% if may_post %}<a href="{{ base }}/reply?to={{ c.id }}">{{ "Reply"|t }}</a>{% endif %}
+{%- if let Some(id) = parent %}{% if may_post %} | {% endif %}<a href="{{ base }}/comments/{{ id }}">{{ "Parent"|t }}</a>{% endif %}
+{%- if root %}{% if may_post || parent.is_some() %} | {% endif %}<a href="{{ page }}">{{ "Root"|t }}</a>{% endif %}
+{%- if moderate %}{% if may_post || root %} | {% endif %}<select name="dkn{{ c.id }}" class="field" aria-label="{{ "Moderate comment"|t }} {{ c.id }}">{% for r in reasons %}<option value="{{ loop.index0 }}">{{ r|t }}</option>{% endfor %}</select>{% endif %}
+{%- if admin %}{% if may_post || root || moderate %} | {% endif %}<a href="/admin/moderation/comments/{{ c.id }}/delete">{{ "Delete"|t }}</a>{% endif %}&nbsp;]</p>
+{% endif %}

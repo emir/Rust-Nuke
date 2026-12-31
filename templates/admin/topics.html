@@ -1,0 +1,13 @@
+{% import "macros.html" as m %}{% call m::head("Topics Manager") %}{% endcall %}
+<section class="table-box">
+<div class="text-center mb-3"><h2 class="option">{{ "Current Active Topics"|t }}</h2><p>{{ "Click on Topic to Edit"|t }}</p></div>
+<div class="grid grid-cols-3 sm:grid-cols-5 gap-2">{% for t in topics %}<a href="/admin/topics/{{ t.id }}" class="flex flex-col items-center gap-1 no-underline"><img src="{{ t.image_url() }}" alt="" class="max-w-full"><b>{{ t.title }}</b></a>{% endfor %}</div>
+</section>
+<section class="table-box">
+<h2 class="option text-center mb-3" id="Add">{{ "Add a New Topic"|t }}</h2>
+<form method="post" class="flex flex-col items-start gap-3">
+{% include "admin/topic_fields.html" %}
+<label><b>{{ "Topic Image:"|t }}</b><br>{% call m::select("topicimage", images, "AllTopics.gif") %}{% endcall %}</label>
+<button class="btn">{{ "Add Topic"|t }}</button>
+</form>
+</section>

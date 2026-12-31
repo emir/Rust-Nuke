@@ -1,0 +1,10 @@
+<section class="table-box">
+<h1 class="title text-center">{{ "Stories Archive"|t }}</h1>
+</section>
+<section class="table-box">
+<div class="text-center">{{ "Please select the month you want to see:"|t }}<br><br></div>
+<br><br><ul>{% for m in months %}<li class="ml-5 list-disc"><a href="/stories-archive/{{ m.year }}/{{ m.month }}">{{ m.name() }}, {{ m.year }}</a></li>{% endfor %}</ul><br><br><div class="text-center">
+<form action="/search">
+<input type="text" name="query" class="field w-[210px] max-w-full" aria-label="{{ "Search"|t }}">&nbsp;<button class="btn">{{ "Search"|t }}</button></form>
+<br><br>[ <a href="/stories-archive/all">{{ "Show ALL Stories"|t }}</a> ]</div>
+</section>

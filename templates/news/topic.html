@@ -1,0 +1,10 @@
+<section class="table-box">
+<div class="text-center">
+{% if let Some((id, title)) = topic %}<p class="title">{{ site }}: {{ title }}</p>
+<form action="/search" class="my-4"><input type="hidden" name="topic" value="{{ id }}"><label>{{ "Search on This Topic:"|t }} <input name="query" class="field w-[210px] max-w-full"></label>&nbsp;&nbsp;<button class="btn">{{ "Search"|t }}</button></form>
+<p>[ <a href="/">{{ "Go to Home"|t }}</a> | <a href="/topics">{{ "Select a New Topic"|t }}</a>&nbsp;]</p>
+{% else %}<p class="title">{{ site }}</p>
+<p class="my-4">{{ "Sorry, there isn't information for the selected topic."|t }}</p>
+<p>[ <a href="/news">{{ "Go to News Index"|t }}</a> | <a href="/topics">{{ "Select a New Topic"|t }}</a>&nbsp;]</p>
+{% endif %}</div>
+</section>

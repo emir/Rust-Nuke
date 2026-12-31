@@ -1,0 +1,97 @@
+//! What people write, and how dates are shown.
+use crate::{i18n::t, settings::Settings};
+use chrono::{DateTime, Utc};
+
+/// How the writer meant the text: HTML tags shown as they are, HTML only, or plain text with a few tags.
+pub const FORMATS: &[(&str, &str)] = &[("exttrans", "Extrans (html tags to text)"), ("html", "HTML Formated"), ("plaintext", "Plain Old Text")];
+pub const ALLOWED: &str = "<b> <i> <a> <em> <br> <strong> <blockquote> <tt> <li> <ol> <ul>";
+const LONGEST: usize = 65_000;
+
+/// Text ready to be stored. `members::clean_html` still has to be used when it is shown.
+pub fn prepare(site: &Settings, text: &str, format: &str) -> String {
+    let text = censor(site, &crate::members::cut(text.trim(), LONGEST).replace("\r\n", "\n"));
+    match format {
+        "exttrans" => text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;"),
+        "html" => text.replace('\n', " "),
+        _ => text,
+    }
+}
+
+/// The words PHP-Nuke masked.
+const CENSORED: [&str; 14] =
+    ["motherfucker", "fucker", "fucking", "fuking", "fuck", "fuk", "cunt", "pussy", "cock", "c0ck", "cum", "twat", "clit", "bitch"];
+
+pub fn censor(site: &Settings, text: &str) -> String {
+    if site.censor_mode == 0 { return text.to_owned() }
+    let mut out = String::with_capacity(text.len());
+    let (mut rest, mut inside) = (text, false); // inside: the character before `rest` belongs to a word
+    while let Some(c) = rest.chars().next() {
+        let hit = CENSORED.iter().find(|w| {
+            rest.get(..w.len()).is_some_and(|r| r.eq_ignore_ascii_case(w)) && match site.censor_mode {
+                1 => !inside && !rest[w.len()..].starts_with(char::is_alphanumeric),
+                2 => !inside,
+                _ => true,
+            }
+        });
+        let len = match hit {
+            Some(word) => { out.push_str(&site.censor_replace); word.len() }
+            None => { out.push(c); c.len_utf8() }
+        };
+        inside = hit.is_some() || c.is_alphanumeric();
+        rest = &rest[len..];
+    }
+    out
+}
+
+fn date(time: i64) -> DateTime<Utc> { DateTime::from_timestamp(time, 0).unwrap_or_default() }
+fn named(time: i64, name: &str) -> String { t(&date(time).format(name).to_string()) }
+
+/// "Thursday, May 22 @ 14:05:12 UTC"
+pub fn long_date(time: i64) -> String {
+    format!("{}, {} {}", named(time, "%A"), named(time, "%B"), date(time).format("%d @ %H:%M:%S UTC"))
+}
+/// "Tuesday, March 04"
+pub fn day(time: i64) -> String { format!("{}, {} {}", named(time, "%A"), named(time, "%B"), date(time).format("%d")) }
+/// Any other chrono format, for digits only.
+pub fn short_date(time: i64, format: &str) -> String { date(time).format(format).to_string() }
+pub fn month_name(month: u32) -> String {
+    chrono::NaiveDate::from_ymd_opt(2000, month, 1).map_or(String::new(), |d| t(&d.format("%B").to_string()))
+}
+
+/// An average as PHP-Nuke showed it: "4.25", "3.5", "5".
+pub fn average(value: Option<f64>) -> String {
+    let text = format!("{:.2}", (value.unwrap_or(0.0) * 100.0).floor() / 100.0);
+    text.trim_end_matches('0').trim_end_matches('.').to_owned()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn censoring() {
+        let mut site = Settings::default();
+        let run = |site: &Settings| censor(site, "Fuck! cocktail çbitch bitchy");
+        assert_eq!(run(&site), "*****! cocktail çbitch bitchy");
+        site.censor_mode = 2;
+        assert_eq!(run(&site), "*****! *****tail çbitch *****y");
+        site.censor_mode = 3;
+        assert_eq!(run(&site), "*****! *****tail ç***** *****y");
+        site.censor_mode = 0;
+        assert_eq!(run(&site), "Fuck! cocktail çbitch bitchy");
+    }
+
+    #[test]
+    fn formats() {
+        let site = Settings::default();
+        assert_eq!(prepare(&site, "a <b>\nb", "exttrans"), "a &lt;b&gt;\nb");
+        assert_eq!(prepare(&site, "a\r\nb", "html"), "a b");
+        assert_eq!(prepare(&site, " a\r\nb ", "plaintext"), "a\nb");
+    }
+
+    #[test]
+    fn dates_and_averages() {
+        assert_eq!(long_date(1_053_612_312), "Thursday, May 22 @ 14:05:12 UTC");
+        assert_eq!([Some(4.259), Some(3.5), Some(5.0), None].map(average), ["4.25", "3.5", "5", "0"]);
+    }
+}

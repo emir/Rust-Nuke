@@ -2,6 +2,7 @@ pub mod account;
 pub mod admin;
 pub mod auth;
 pub mod blocks;
+pub mod comments;
 pub mod config;
 pub mod ctx;
 pub mod db;
@@ -10,7 +11,10 @@ pub mod i18n;
 pub mod mail;
 pub mod members;
 pub mod modules;
+pub mod news;
 pub mod settings;
+pub mod surveys;
+pub mod text;
 pub mod web;
 
 use config::Config;
@@ -31,6 +35,8 @@ pub struct Inner {
     /// Registrations and forgotten passwords: things that send mail.
     pub mail_limiter: auth::Limiter,
     pub feed_limiter: auth::Limiter,
+    /// Comments and stories.
+    pub post_limiter: auth::Limiter,
     settings: RwLock<Arc<Settings>>,
     saving: tokio::sync::Mutex<()>,
 }
@@ -48,7 +54,7 @@ impl App {
         let mailer = mail::Mailer::new(&config)?;
         Ok(Self(Arc::new(Inner {
             db, config, http, public_http: blocks::public_client()?, mailer,
-            limiter: auth::Limiter::new(10, 15 * 60), mail_limiter: auth::Limiter::new(10, 3600), feed_limiter: auth::Limiter::new(30, 600),
+            limiter: auth::Limiter::new(10, 15 * 60), mail_limiter: auth::Limiter::new(10, 3600), feed_limiter: auth::Limiter::new(30, 600), post_limiter: auth::Limiter::new(20, 600),
             settings: RwLock::new(Arc::new(settings)), saving: Default::default(),
         })))
     }

@@ -1,0 +1,7 @@
+<form method="post" action="/surveys/{{ id }}/vote">
+<p class="font-bold">{{ title }}</p>
+<div class="flex flex-col gap-1.5 my-3 pl-1">{% for c in choices %}<label class="flex items-start gap-1.5 cursor-pointer"><input type="radio" name="voteID" value="{{ c.number }}" class="radio"><span>{{ c.text }}</span></label>{% endfor %}</div>
+<div class="text-center"><button class="btn">{{ "Vote"|t }}</button>
+<p class="my-3">{% if article %}[ {% endif %}<a href="/surveys/{{ id }}/results"><b>{{ "Results"|t }}</b></a>{% if article %} | {% else %}<br>{% endif %}<a href="/surveys"><b>{{ "Polls"|t }}</b></a>{% if article %}&nbsp;]{% endif %}</p>
+<p class="pb-1">{{ "Votes:"|t }} <b>{{ votes }}</b>{% if let Some(n) = comments %}<br>{{ "Comments:"|t }} <b>{{ n }}</b>{% endif %}</p></div>
+</form>

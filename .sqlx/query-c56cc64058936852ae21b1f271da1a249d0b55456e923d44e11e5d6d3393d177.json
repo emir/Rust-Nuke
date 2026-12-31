@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM poll_options WHERE poll_id = ? AND number = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "c56cc64058936852ae21b1f271da1a249d0b55456e923d44e11e5d6d3393d177"
+}

@@ -1,0 +1,9 @@
+{% import "macros.html" as m %}{% call m::head("Topics Manager") %}{% endcall %}
+<section class="table-box">
+<img src="{{ topic.image_url() }}" alt="{{ topic.title }}" class="float-right ml-2"><div class="text-center mb-3"><h2 class="option">{{ "Edit Related Link"|t }}</h2><p><b>{{ "Topic:"|t }}</b> {{ topic.title }}</p></div>
+<form method="post" class="flex flex-col items-start gap-3">
+<label>{{ "Site Name:"|t }} <input type="text" name="name" class="field w-[210px] max-w-full" value="{{ link.name }}" maxlength="30" required></label>
+<label>URL: <input type="text" name="url" class="field w-[420px] max-w-full" value="{{ link.url }}" maxlength="200" required></label>
+<p><button class="btn">{{ "Save Changes"|t }}</button> [ <a href="/admin/topics/{{ topic.id }}">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</form>
+</section>

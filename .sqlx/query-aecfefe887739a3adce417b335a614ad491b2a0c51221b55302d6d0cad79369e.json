@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO stories (topic_id, category_id, admin_id, admin, author_id, author, title, intro, body, notes, on_home, comments_open, live, published_at)\n             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 14
+    },
+    "nullable": []
+  },
+  "hash": "aecfefe887739a3adce417b335a614ad491b2a0c51221b55302d6d0cad79369e"
+}

@@ -1,7 +1,7 @@
 //! Drives the whole site through its router, each test with its own empty database.
 mod common;
 use axum::{body::Body, http::{Request, StatusCode}};
-use common::{PASSWORD, Site};
+use common::{PASSWORD, Page, Site};
 use rust_nuke::{App, blocks, db::now};
 
 #[tokio::test]
@@ -249,10 +249,28 @@ async fn pages_are_sound() {
     s.post("/admin/groups", &owner, "name=Elite&points=100").await;
     let more = ["/", "/admin", "/faq", "/your-account", "/your-account/edit", "/your-account/edit/home", "/your-account/edit/comments", "/your-account/theme",
         "/your-account/avatars", "/your-account/user/Neo", "/admin/your-account",
-        "/admin/your-account/2", "/admin/your-account/2/delete", "/admin/groups", "/admin/groups/1", "/admin/groups/1/delete", "/admin/moderation", "/admin/moderation/users"];
-    let guest = ["/", "/your-account", "/your-account/new", "/your-account/lost-password", "/your-account/activate/x"];
+        "/admin/your-account/2", "/admin/your-account/2/delete", "/admin/groups", "/admin/groups/1", "/admin/groups/1/delete", "/admin/moderation", "/admin/moderation/users",
+        "/news", "/news/1", "/news/2", "/news/1?mode=nested", "/news/1?mode=flat", "/news/1/comments/1", "/news/1/reply", "/news/1/reply?to=1", "/news/1/friend", "/news/1/print",
+        "/news/topic/1", "/news/category/1", "/topics", "/stories-archive", "/stories-archive/all", "/submit-news", "/surveys", "/surveys/1", "/surveys/1/results", "/surveys/2/results",
+        "/admin/news", "/admin/news/1", "/admin/news/1/delete", "/admin/news/3", "/admin/news/categories/add", "/admin/news/categories/edit", "/admin/news/categories/edit?id=1",
+        "/admin/news/categories/delete", "/admin/news/categories/1/move", "/admin/submissions", "/admin/submissions/1", "/admin/submissions/delete",
+        "/admin/topics", "/admin/topics/1", "/admin/topics/1/delete", "/admin/topics/1/links/1", "/admin/surveys", "/admin/surveys/edit", "/admin/surveys/delete", "/admin/surveys/1", "/admin/surveys/1/delete",
+        "/admin/moderation/news", "/admin/moderation/surveys", "/admin/moderation/comments/3", "/admin/moderation/comments/1/delete"];
+    let story = "topic=1&hometext=Intro&bodytext=Text&notes=Note&ihome=1&acomm=1&op=post";
+    s.post("/admin/news/categories/add", &owner, "title=Tips").await;
+    s.post("/admin/news", &owner, &format!("subject=One&catid=1&assotop=1&pollTitle=Poll&option1=a&option2=b&{story}")).await;
+    s.post("/admin/news", &owner, "subject=Two&topic=1&hometext=Closed&op=post").await;
+    s.post("/admin/news", &owner, &format!("subject=Three&automated=1&year=2099&month=1&day=1&{story}")).await;
+    s.post("/admin/topics/1", &owner, "topicname=a&topictext=A&name=Faq&url=https://example.com/faq").await;
+    for to in [0, 1] { s.post("/news/1/reply", &owner, &format!("subject=Hi&comment=Text&op=ok&to={to}")).await; }
+    s.post("/news/1/rate", &owner, "score=4").await;
+    s.post("/surveys/1/vote", &owner, "voteID=1").await;
+    s.post("/submit-news", "", "subject=Sent&story=Text&op=ok").await;
+    sqlx::query("INSERT INTO comments (story_id, parent_id, name, ip, subject, body, approved, created_at) VALUES (1, 1, '', '', 'Wait', 'x', 0, 1)").execute(&s.app.db).await.unwrap();
+    let guest = ["/news/1", "/surveys/1/results", "/stories-archive/all", "/submit-news", "/", "/your-account", "/your-account/new", "/your-account/lost-password", "/your-account/activate/x"];
     for (path, who) in SUPER_PAGES.iter().chain(&more).map(|p| (p, owner.as_str())).chain(guest.iter().map(|p| (p, ""))) {
-        let body = s.get(path, who).await.body;
+        let Page { body, status, .. } = s.get(path, who).await;
+        assert!(status == StatusCode::OK || path.ends_with("/x"), "{path}: {status}");
         for c in classes.captures_iter(&body).flat_map(|c| c.get(1).unwrap().as_str().split_whitespace()) {
             assert!(css.contains(&format!(".{c}")), "{path}: no style for class {c}");
         }

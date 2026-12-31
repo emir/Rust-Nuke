@@ -1,0 +1,1 @@
+<b class="text-[13px]">&middot;</b>&nbsp;{% if current == 0 %}<b>{{ "All Categories"|t }}</b>{% else %}<a href="/news">{{ "All Categories"|t }}</a>{% endif %}<br>{% for (id, title) in categories %}<b class="text-[13px]">&middot;</b>&nbsp;{% if *id == current %}<b>{{ title }}</b>{% else %}<a href="/news/category/{{ id }}">{{ title }}</a>{% endif %}<br>{% endfor %}

@@ -1,0 +1,45 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT number, text, (SELECT COUNT(*) FROM poll_votes v WHERE v.poll_id = o.poll_id AND v.number = o.number) AS \"votes!: i64\"\n           FROM poll_options o WHERE poll_id = ? ORDER BY number",
+  "describe": {
+    "columns": [
+      {
+        "name": "number",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "poll_options",
+            "name": "number"
+          }
+        }
+      },
+      {
+        "name": "text",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "poll_options",
+            "name": "text"
+          }
+        }
+      },
+      {
+        "name": "votes!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "eeaadb44b6f2fea4c3902528a589b7ce33bb0c76cfca86e826e22e1334ed757c"
+}

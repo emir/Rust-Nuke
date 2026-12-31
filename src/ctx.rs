@@ -91,8 +91,13 @@ impl Ctx {
 
     /// An ordinary page: left blocks only.
     pub async fn page(&self, title: &str, body: impl Template) -> Result { self.render(title, &body.render()?, false).await }
+    /// The same for a body that is already HTML.
+    pub async fn html(&self, title: &str, body: &str) -> Result { self.render(title, body, false).await }
     /// The homepage and pages laid out like it: blocks on all sides.
     pub async fn home(&self, title: &str, body: &str) -> Result { self.render(title, body, true).await }
+
+    /// Is the administration open, with the right to manage this module?
+    pub fn manages(&self, module: &str) -> bool { self.admin.as_ref().is_some_and(|a| a.manages(module)) }
 
     /// The session cookie; `None` clears it.
     pub fn cookie(&self, token: Option<&str>) -> HeaderValue {
@@ -222,8 +227,11 @@ impl Fields {
     pub fn has(&self, name: &str) -> bool { self.0.iter().any(|(n, _)| n == name) }
     pub fn yes(&self, name: &str) -> bool { self.get(name) == "1" }
     pub fn int(&self, name: &str) -> i64 { self.get(name).parse().unwrap_or(0) }
+    /// Filled in only by programs: people do not see the field (see `trap` in macros.html).
+    pub fn has_trap(&self) -> bool { !self.get("website").is_empty() }
     pub fn iter(&self) -> impl Iterator<Item = (&str, &str)> { self.0.iter().map(|(n, v)| (n.as_str(), v.trim())) }
 }
+impl From<Vec<(String, String)>> for Fields { fn from(fields: Vec<(String, String)>) -> Self { Self(fields) } }
 impl<S: Send + Sync> FromRequest<S> for Fields {
     type Rejection = Response;
     async fn from_request(req: Request, s: &S) -> std::result::Result<Self, Response> {

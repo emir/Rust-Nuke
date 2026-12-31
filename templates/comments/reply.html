@@ -1,0 +1,21 @@
+{% import "macros.html" as m %}<section class="table-box">
+<h1 class="title text-center">{% if survey %}{{ "Survey Comment Post"|t }}{% else %}{{ "Comment Post"|t }}{% endif %}{% if preview.is_some() %} {{ "Preview"|t }}{% endif %}</h1>
+</section>
+<section class="table-box">
+{% if let Some(html) = preview %}<p><b>{{ title }}</b><br>{{ "by"|t }} {% if hidden || user.is_none() %}{{ anonymous }}{% else if let Some(name) = user %}{{ name }}{% endif %} {{ "on..."|t }}</p>
+<div class="mt-3">{{ html|safe }}</div>
+{% else if let Some(c) = to %}<div><b>{{ c.title() }}</b> ({{ "Score:"|t }} {{ c.score }})<br>{{ "by"|t }} {% if c.name.is_empty() %}{{ anonymous }}{% else if c.email.is_empty() %}{{ c.name }}{% else %}<a href="mailto:{{ c.email }}">{{ c.name }}</a> <b>({{ c.email }})</b>{% endif %} {{ "on"|t }} {{ c.when() }}<br><br>{{ c.html()|safe }}</div>
+{% else if survey %}<p class="text-center"><b>{{ s.title }}</b></p><p class="text-center mt-3"><i>{{ "Direct Survey Comment..."|t }}</i></p>
+{% else %}<div><b>{{ s.title }}</b><br>{{ "by"|t }} {{ s.by }} {{ "on"|t }} {{ s.when }}<br><br>{{ s.html|safe }}</div>
+{% endif %}</section>
+<section class="table-box">
+<form method="post" action="{{ action }}" class="flex flex-col items-start gap-3">
+{% if let Some(c) = to %}<input type="hidden" name="to" value="{{ c.id }}">{% endif %}
+<p><span class="option">{{ "Your Name:"|t }}</span> {% if let Some(name) = user %}<a href="/your-account">{{ name }}</a> [ <a href="/logout">{{ "Logout"|t }}</a>&nbsp;]{% else %}{{ anonymous }} [ <a href="/your-account/new">{{ "New User"|t }}</a>&nbsp;]{% endif %}</p>
+<label class="option">{{ "Subject:"|t }}<br><input name="subject" maxlength="85" value="{{ title }}" class="field w-[350px] max-w-full font-normal text-[11px]"></label>
+<div class="max-w-full"><label class="option">{{ "Comment:"|t }}<br><textarea name="comment" class="field h-[134px] w-[350px] max-w-full font-normal text-[11px] leading-[13px]">{{ text }}</textarea></label>
+<p>{{ "Allowed HTML:"|t }}<br> {{ allowed }}</p>{% if anon_post && user.is_some() %}<label class="flex items-center gap-1"><input type="checkbox" name="xanonpost"{% if hidden %} checked{% endif %}> {{ "Post Anonymously"|t }}</label>{% endif %}</div>
+{% call m::trap() %}{% endcall %}
+<div class="flex flex-wrap gap-1 items-center"><button class="btn" name="op" value="preview">{{ "Preview"|t }}</button><button class="btn" name="op" value="ok">{{ "Ok!"|t }}</button>{% call m::select("posttype", formats, format) %}{% endcall %} [ <a href="{{ back }}">{{ "Go Back"|t }}</a>&nbsp;]</div>
+</form>
+</section>

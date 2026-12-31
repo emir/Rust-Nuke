@@ -1,0 +1,263 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT s.id, topic_id, t.title AS topic, t.image, category_id, c.title AS \"category?\", admin_id, admin, author_id, author, s.title, intro, body, notes,\n                 on_home, comments_open, live, published_at, reads,\n                 (SELECT COUNT(*) FROM comments m WHERE m.story_id = s.id AND m.approved) AS \"comments!: i64\",\n                 (SELECT COUNT(*) FROM story_votes v WHERE v.story_id = s.id) AS \"votes!: i64\",\n                 (SELECT AVG(score) FROM story_votes v WHERE v.story_id = s.id) AS \"score?: f64\"\n               FROM stories s JOIN topics t ON t.id = s.topic_id LEFT JOIN categories c ON c.id = s.category_id WHERE live AND topic_id = ? ORDER BY published_at DESC, s.id DESC LIMIT 9",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "topic_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "topic_id"
+          }
+        }
+      },
+      {
+        "name": "topic",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "topics",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "image",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "topics",
+            "name": "image"
+          }
+        }
+      },
+      {
+        "name": "category_id",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "category_id"
+          }
+        }
+      },
+      {
+        "name": "category?",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "admin_id",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "admin_id"
+          }
+        }
+      },
+      {
+        "name": "admin",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "admin"
+          }
+        }
+      },
+      {
+        "name": "author_id",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "author_id"
+          }
+        }
+      },
+      {
+        "name": "author",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "author"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "intro",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "intro"
+          }
+        }
+      },
+      {
+        "name": "body",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "body"
+          }
+        }
+      },
+      {
+        "name": "notes",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "notes"
+          }
+        }
+      },
+      {
+        "name": "on_home",
+        "ordinal": 14,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "on_home"
+          }
+        }
+      },
+      {
+        "name": "comments_open",
+        "ordinal": 15,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "comments_open"
+          }
+        }
+      },
+      {
+        "name": "live",
+        "ordinal": 16,
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "live"
+          }
+        }
+      },
+      {
+        "name": "published_at",
+        "ordinal": 17,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "published_at"
+          }
+        }
+      },
+      {
+        "name": "reads",
+        "ordinal": 18,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "stories",
+            "name": "reads"
+          }
+        }
+      },
+      {
+        "name": "comments!: i64",
+        "ordinal": 19,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "votes!: i64",
+        "ordinal": 20,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "score?: f64",
+        "ordinal": 21,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "42b827b0a6fb8f5cab3503d7a322ca527c276dca17339ea35d6ce18867504128"
+}

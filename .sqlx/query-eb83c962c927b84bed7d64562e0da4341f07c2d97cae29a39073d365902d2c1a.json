@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM topic_links WHERE id = ? AND topic_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "eb83c962c927b84bed7d64562e0da4341f07c2d97cae29a39073d365902d2c1a"
+}

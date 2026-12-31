@@ -1,0 +1,6 @@
+{% import "macros.html" as m %}<section class="table-box">
+<h1 class="option text-center">{% if current %}{{ "Current Survey"|t }}{% else %}{{ "Survey"|t }}{% endif %}</h1>
+</section>
+<div class="w-[138px] mx-auto mt-[13px]">
+{% call m::side(b) %}{% endcall %}
+</div>

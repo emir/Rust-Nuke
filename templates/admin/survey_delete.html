@@ -1,0 +1,5 @@
+{% import "macros.html" as m %}{% call m::head("Polls/Surveys Administration") %}{% endcall %}
+<section class="table-box text-center">
+<h2 class="option text-center mb-3">{{ "Remove an existing Poll"|t }}</h2>
+<p>{{ "WARNING: The chosen poll will be removed IMMEDIATELY from the database!"|t }}<br><br><b>{{ p.title }}</b> ({{ p.votes }} {{ "votes"|t }})</p>{% call m::confirm("/admin/surveys/delete") %}{% endcall %}
+</section>

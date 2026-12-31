@@ -1,11 +1,16 @@
 //! Administration: entry, menu and rights. Each panel has its own file.
 mod authors;
 mod blocks;
+mod categories;
 mod groups;
 mod messages;
 mod moderation;
 mod modules;
 mod preferences;
+mod stories;
+mod submissions;
+mod surveys;
+mod topics;
 mod users;
 
 use crate::{
@@ -23,11 +28,16 @@ pub fn router() -> Router {
         .route("/first", axum::routing::post(create_first))
         .merge(authors::router())
         .merge(blocks::router())
+        .merge(categories::router())
         .merge(groups::router())
         .merge(messages::router())
         .merge(moderation::router())
         .merge(modules::router())
         .merge(preferences::router())
+        .merge(stories::router())
+        .merge(submissions::router())
+        .merge(surveys::router())
+        .merge(topics::router())
         .merge(users::router())
         .route("/{panel}", get(later))
 }
@@ -47,7 +57,7 @@ struct Icon { path: &'static str, icon: &'static str, label: &'static str }
 #[template(path = "admin/menu.html")]
 struct Menu<'a> {
     site: &'a str, graphic: bool, is_super: bool, panels: Vec<Vec<Icon>>, modules: Vec<Vec<Icon>>,
-    home: &'a str, online: Online, today: i64, yesterday: i64,
+    home: &'a str, online: Online, today: i64, yesterday: i64, news: Option<stories::Overview>, polls: bool, poll: Option<(i64, String)>,
 }
 
 fn rows(icons: impl Iterator<Item = Icon>) -> Vec<Vec<Icon>> {
@@ -61,6 +71,8 @@ fn rows(icons: impl Iterator<Item = Icon>) -> Vec<Vec<Icon>> {
 
 async fn menu(AdminCtx(ctx, admin): AdminCtx) -> Result {
     let (today, yesterday) = new_members(&ctx).await?;
+    let polls = admin.manages("Surveys");
+    let poll = if polls { crate::surveys::all(&ctx).await?.into_iter().find(|p| p.story_id.is_none()).map(|p| (p.id, p.title)) } else { None };
     let page = Menu {
         site: &ctx.settings.site_name, graphic: ctx.settings.admin_graphic, is_super: admin.is_super,
         panels: rows(PANELS.iter().map(|&(path, icon, label)| Icon { path, icon, label })),
@@ -68,6 +80,7 @@ async fn menu(AdminCtx(ctx, admin): AdminCtx) -> Result {
             m.panel.map(|(icon, label)| Icon { path: m.path, icon, label })
         })),
         home: &ctx.settings.home_module, online: online(&ctx).await?, today, yesterday,
+        news: if admin.manages("News") { Some(stories::overview(&ctx).await?) } else { None }, polls, poll,
     };
     ctx.page(&t("Administration"), page).await
 }
@@ -164,6 +177,12 @@ async fn create_first(ctx: Ctx, form: Fields) -> Result {
     tx.commit().await?;
     let token = auth::start_session(&ctx.app.db, id, true, ctx.token.as_deref()).await?;
     Ok(ctx.with_session("/admin", Some(&token)))
+}
+
+/// Panels of a module are for its administrators.
+async fn need(ctx: &Ctx, module: &str) -> Result<()> {
+    if ctx.manages(module) { return Ok(()) }
+    Err(denied(ctx, registry::by_name(module).map(|m| m.title)).await?.into())
 }
 
 fn go(to: &str) -> Result<Response> { Ok(Redirect::to(to).into_response()) }

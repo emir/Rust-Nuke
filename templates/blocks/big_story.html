@@ -1,0 +1,1 @@
+{% if let Some(s) = story %}{{ "Today's most read Story is:"|t }}<br><br><a href="/news/{{ s.id }}">{{ s.title }}</a>{% else %}{{ "There isn't a Biggest Story for Today, yet."|t }}{% endif %}

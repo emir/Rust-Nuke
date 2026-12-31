@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE stories SET category_id = ? WHERE category_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "5409e08960e21b5a4cebd127a4aacd7916237800d0d9254765a9b7c65649f6e4"
+}

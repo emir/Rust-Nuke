@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM story_topics WHERE story_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "55fbf12313d2bf8ff2442c6e02877ae7099ba73d4de677f1cf423cf3750b10e1"
+}

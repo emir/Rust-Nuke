@@ -1,0 +1,27 @@
+{% import "macros.html" as m %}{% if let Some(p) = preview %}<section class="table-box">
+<h1 class="title text-center">{{ "News Submission Preview"|t }}</h1>
+</section>
+<section class="table-box">
+<p class="text-center mb-7"><i>{{ "Your Story will look something like this:"|t }}</i></p>
+<div class="table-box mx-auto w-[70%] flow-root">
+<img src="{% if let Some(i) = p.image %}{{ i }}{% else %}/static/images/topics/AllTopics.gif{% endif %}" alt="{{ "Topic image"|t }}" class="float-right ml-2">
+<b>{{ title }}</b><br><br>{{ p.intro|safe }}{% if !p.body.is_empty() %}<br><br>{{ p.body|safe }}{% endif %}
+{% if p.image.is_none() %}<p class="text-center font-bold animate-pulse mt-2">{{ "Select Topic"|t }}</p>{% endif %}</div>
+<p class="tiny text-center mt-7">{{ "Please check text, links, etc. before send your story!"|t }}</p>
+</section>
+{% else %}<section class="table-box">
+<div class="text-center"><h1 class="title">{{ "Submit News"|t }}</h1>
+<p class="my-3"><i>{{ "Please write your article/story filling the following form and double check your submission."|t }}<br>{{ "You're advised that not all submissions will be posted."|t }}<br>{{ "Your submission will be checked for proper grammar and maybe edited by our staff."|t }}</i></p></div>
+</section>
+{% endif %}<section class="table-box">
+<form method="post" action="/submit-news" class="flex flex-col items-start gap-3">
+<p><b>{{ "Your Name:"|t }}</b> {% if let Some(name) = user %}<a href="/your-account">{{ name }}</a> [ <a href="/logout">{{ "Logout"|t }}</a>&nbsp;]{% else %}{{ anonymous }} [ <a href="/your-account/new">{{ "New User"|t }}</a>&nbsp;]{% endif %}</p>
+<div><label><b>{{ "Title"|t }}</b> {{ "(Be Descriptive, Clear and Simple)"|t }}<br><input name="subject" maxlength="80" value="{{ title }}" class="field w-[350px] max-w-full"></label><br>{{ "(bad titles='Check This Out!' or 'An Article')"|t }}</div>
+<label><b>{{ "Topic:"|t }}</b> <select name="topic" class="field max-w-full"><option value="">{{ "Select Topic"|t }}</option>{% for (id, name) in topics %}<option value="{{ id }}"{% if *id == topic %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+<div class="max-w-full"><p><b>{{ "Story Text:"|t }}</b> {{ "(HTML is fine, but double check those URLs and HTML tags!)"|t }}</p><textarea name="story" class="field w-[350px] max-w-full h-[160px] font-normal" aria-label="{{ "Story Text"|t }}">{{ intro }}</textarea></div>
+<div class="max-w-full mt-3"><p><b>{{ "Extended Text:"|t }}</b></p><textarea name="storyext" class="field w-[350px] max-w-full h-[160px] font-normal" aria-label="{{ "Extended Text"|t }}">{{ body }}</textarea><p>{{ "(Are you sure you included a URL? Did you test them for typos?)"|t }}</p></div>
+<p>{{ "Allowed HTML:"|t }}<br> {{ allowed }}</p>
+{% call m::trap() %}{% endcall %}
+<div><div class="flex flex-wrap gap-2 items-center"><button class="btn" name="op" value="preview">{{ "Preview"|t }}</button>{% if preview.is_some() %}<button class="btn" name="op" value="ok">{{ "Ok!"|t }}</button>{% endif %}{% call m::select("posttype", formats, format) %}{% endcall %}</div>{% if preview.is_none() %}<p>{{ "(You must preview once before you can submit)"|t }}</p>{% endif %}</div>
+</form>
+</section>

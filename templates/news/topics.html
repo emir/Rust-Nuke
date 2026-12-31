@@ -1,0 +1,13 @@
+{% import "macros.html" as m %}<section class="table-box">
+<div class="text-center mb-7"><h1 class="title">{{ "Current Active Topics"|t }}</h1><p>{{ "Click to list all articles in this topic"|t }}</p><br>
+<form action="/search"><input name="query" class="field w-[210px] max-w-full" aria-label="{{ "Search"|t }}">&nbsp;&nbsp;<button class="btn">{{ "Search"|t }}</button></form></div>
+<div class="flex flex-col gap-[13px]">
+{% for t in topics %}<section class="table-box">
+<h2 class="title text-center">{{ t.title }}</h2>
+</section>
+<table class="grid-table w-full mb-4">
+<tr><td class="align-top w-1/4"><a href="/news/topic/{{ t.id }}"><img src="{{ t.image_url() }}" alt="{{ t.title }}" title="{{ t.title }}" class="m-[5px]"></a><br><br>{% call m::dot() %}{% endcall %}<b>{{ "Topic:"|t }}</b> {{ t.title }}<br>{% call m::dot() %}{% endcall %}<b>{{ "Total News:"|t }}</b> {{ t.news }}<br>{% call m::dot() %}{% endcall %}<b>{{ "Total Reads:"|t }}</b> {{ t.reads }}<br></td>
+<td class="align-top">{% for s in t.stories %}{% call m::arrow() %}{% endcall %}&nbsp;&nbsp;{% if let (Some(id), Some(c)) = (s.category_id, &s.category) %}<a href="/news/category/{{ id }}"><b>{{ c }}</b></a>: {% endif %}<a href="/news/{{ s.id }}">{{ s.title }}</a><br>{% else %}<i>...{{ "There aren't any news yet for this topic"|t }}...</i>{% endfor %}{% if t.news > 10 %}<div class="text-right">{% call m::dot() %}{% endcall %}<a href="/news/topic/{{ t.id }}"><b>{{ "More"|t }} --></b></a>&nbsp;&nbsp;</div>{% endif %}</td></tr>
+</table>{% endfor %}
+</div>
+</section>

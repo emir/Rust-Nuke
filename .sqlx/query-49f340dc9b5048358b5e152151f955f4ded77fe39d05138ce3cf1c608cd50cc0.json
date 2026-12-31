@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO story_topics (story_id, topic_id) SELECT ?, id FROM topics WHERE id = ? ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "49f340dc9b5048358b5e152151f955f4ded77fe39d05138ce3cf1c608cd50cc0"
+}

@@ -1,0 +1,19 @@
+{% import "macros.html" as m %}<div class="flex flex-col md:flex-row gap-2 items-start">
+<div class="grow min-w-0 w-full">
+<article class="border border-black bg-white">
+<h1 class="flex items-center"><img src="/static/themes/DeepBlue/images/dot.gif" width="15" height="16" alt=""><span class="option">&nbsp;{% if let (Some(id), Some(c)) = (s.category_id, &s.category) %}<a href="/news/category/{{ id }}" class="text-[13px]">{{ c }}</a>: {% endif %}{{ s.title }}</span></h1>
+<div class="mx-[1%] mt-[15px] p-0.5 flow-root">
+<a href="/news/topic/{{ s.topic_id }}" class="float-right ml-2 mb-1"><img src="{{ s.image_url() }}" alt="{{ s.topic }}" title="{{ s.topic }}"></a>
+<div>{% if s.own() %}{{ s.whole_text()|safe }}{% else %}{% include "news/author.html" %} {{ "writes"|t }} <i>"{{ s.whole_text()|safe }}"</i>{% endif %}</div>
+</div>
+</article>
+</div>
+<div class="w-[138px] shrink-0 flex flex-col gap-[13px] self-center md:self-start">
+{% for b in boxes %}{% call m::side(b) %}{% endcall %}{% endfor %}
+</div>
+</div>
+{% if !topics.is_empty() %}<section class="table-box text-center">
+<p class="font-bold mb-3">{{ "Associated Topics"|t }}</p>
+<div class="flex flex-wrap justify-center gap-2">{% for t in topics %}<a href="/news/topic/{{ t.id }}"><img src="{{ t.image_url() }}" alt="{{ t.title }}" title="{{ t.title }}"></a>{% endfor %}</div>
+</section>
+{% endif %}

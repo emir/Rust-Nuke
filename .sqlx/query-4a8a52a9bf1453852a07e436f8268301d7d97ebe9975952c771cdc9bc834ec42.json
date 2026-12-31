@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE comments SET approved = 1 WHERE id = ? AND NOT approved",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "4a8a52a9bf1453852a07e436f8268301d7d97ebe9975952c771cdc9bc834ec42"
+}

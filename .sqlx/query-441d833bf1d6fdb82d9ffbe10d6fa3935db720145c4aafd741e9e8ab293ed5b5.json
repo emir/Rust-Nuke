@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO polls (title, story_id, created_at) VALUES (?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "441d833bf1d6fdb82d9ffbe10d6fa3935db720145c4aafd741e9e8ab293ed5b5"
+}

@@ -1,0 +1,16 @@
+{% import "macros.html" as m %}<section class="table-box">
+<div class="bar2 text-center px-1 py-0.5">"{{ title }}" | {% if member %}<a href="/your-account/edit/comments">{{ "Configure"|t }}</a>{% else %}<a href="/your-account">{{ "Login/Create an Account"|t }}</a>{% endif %} | <b>{{ count }}</b> {{ "comments"|t }}{% if let Some(id) = story %}{% if count > 0 %} | <a href="/search?type=comments&amp;sid={{ id }}">{{ "Search Discussion"|t }}</a>{% endif %}{% endif %}</div>
+<div class="flex flex-wrap justify-center items-start gap-x-4 gap-y-1 py-1.5">
+<form action="{{ page }}" class="flex flex-wrap items-center justify-center gap-1">
+<label>{{ "Threshold"|t }} {% call m::select("thold", thresholds, v.threshold) %}{% endcall %}</label>
+<span>{% call m::select("mode", modes, v.mode) %}{% endcall %}</span>
+<span>{% call m::select("order", orders, v.order) %}{% endcall %}</span>
+<button class="btn">{{ "Refresh"|t }}</button></form>
+{% if may_post %}<form action="{{ base }}/reply"><button class="btn">{{ "Post Comment"|t }}</button></form>{% endif %}
+</div>
+<div class="bar2 text-center tiny py-0.5">{{ "The comments are owned by the poster. We aren't responsible for their content."|t }}</div>
+</section>
+{% if !may_post %}<section class="table-box">
+<p class="text-center">{{ "No Comments Allowed for Anonymous, please"|t }} <a href="/your-account/new">{{ "register"|t }}</a></p>
+</section>
+{% endif %}

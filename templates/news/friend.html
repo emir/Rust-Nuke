@@ -1,0 +1,14 @@
+{% macro field(name, label, kind, value) %}<label><b>{{ label|t }} </b> <input type="{{ kind }}" name="{{ name }}" value="{{ value }}" maxlength="255" required class="field w-[140px] max-w-full"></label>{% endmacro field %}<section class="table-box">
+<h1 class="title text-center">{{ "Send this Story to a Friend"|t }}</h1>
+</section>
+<section class="table-box">
+{% if let Some(e) = error %}<p class="text-center mb-7"><b>{{ e }}</b></p>{% endif %}
+<p class="mb-7">{{ "You will send the story"|t }} <b>{{ s.title }}</b> {{ "to a specified friend:"|t }}</p>
+<form method="post" class="flex flex-col items-start gap-6">
+{% call field("yname", "Your Name", "text", fields[0]) %}{% endcall %}
+{% call field("ymail", "Your Email", "email", fields[1]) %}{% endcall %}
+<div class="flex flex-col items-start gap-6 mt-3">{% call field("fname", "Your Friend's Name", "text", fields[2]) %}{% endcall %}
+{% call field("fmail", "Your Friend's Email", "email", fields[3]) %}{% endcall %}</div>
+<button class="btn">{{ "Send"|t }}</button>
+</form>
+</section>

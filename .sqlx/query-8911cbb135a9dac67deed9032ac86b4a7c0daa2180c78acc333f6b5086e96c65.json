@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO story_votes (story_id, user_id, ip, score, created_at) SELECT ?1, ?2, ?3, ?4, ?5\n         WHERE NOT EXISTS (SELECT 1 FROM story_votes WHERE story_id = ?1 AND CASE WHEN ?2 IS NULL THEN ip = ?3 AND created_at > ?6 ELSE user_id = ?2 END)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "8911cbb135a9dac67deed9032ac86b4a7c0daa2180c78acc333f6b5086e96c65"
+}

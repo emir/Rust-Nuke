@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO comments (story_id, poll_id, parent_id, user_id, name, ip, subject, body, score, approved, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 11
+    },
+    "nullable": []
+  },
+  "hash": "ad5ec3b1d2cba0d63d022b5433a87532523e066906d9b4870120b88183c3d132"
+}

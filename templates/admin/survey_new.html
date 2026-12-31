@@ -1,0 +1,17 @@
+{% import "macros.html" as m %}{% import "admin/story_parts.html" as p %}{% call m::head("Polls/Surveys Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{{ "Create a New Poll"|t }}</h2>
+<p class="text-center mb-6">[ <a href="/admin/surveys/delete">{{ "Delete Polls"|t }}</a> | <a href="/admin/surveys/edit">{{ "Edit Polls"|t }}</a>&nbsp;]</p>
+<form method="post" class="flex flex-col items-start gap-3">
+{% if let Some(e) = error %}<p class="text-center w-full"><b>{{ e }}</b></p>
+{% endif %}<label>{{ "Poll Title:"|t }} <input type="text" name="pollTitle" class="field w-[350px] max-w-full" maxlength="100" value="{{ d.poll.title }}"></label>
+{% call p::options(d.poll.options) %}{% endcall %}
+{% if news %}<div class="w-full text-center"><hr class="my-2 border-t border-[#888]"><p class="option">{{ "Announce this new Survey in your site"|t }}</p><p class="tiny">{{ "(Leave blank to create a new survey without announce it)"|t }}</p></div>
+<label><b>{{ "Title:"|t }}</b><br><input type="text" name="subject" maxlength="80" class="field w-[280px] max-w-full" value="{{ d.title }}"></label>
+{% call p::category(d, categories) %}{% endcall %}
+<label><b>{{ "Topic"|t }}</b> {% call p::choices("topic", "Select Topic", topics, d.topic) %}{% endcall %}</label>
+{% call p::area("hometext", "Story Text", d.intro) %}{% endcall %}
+{% call p::area("bodytext", "Extended Text", d.body) %}{% endcall %}
+{% endif %}<button class="btn">{{ "Create Poll"|t }}</button>
+</form>
+</section>

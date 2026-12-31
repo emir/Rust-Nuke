@@ -3,8 +3,9 @@
 The classic PHP-Nuke 7.9 portal, reimagined in today's Rust. One program, one data file.
 
 **Work in progress.** Working now: page layout and blocks, module access rules, membership (registration,
-profiles, points, groups, subscriptions, karma), and the administration of all that. The modules
-themselves (news, forum, downloads...) come next; see [PLAN.md](PLAN.md).
+profiles, points, groups, subscriptions, karma), news with topics, submissions, archive and comments,
+surveys, and the administration of all that. The forum, downloads and the other modules come next; see
+[PLAN.md](PLAN.md).
 
 ## Run it
 
@@ -12,6 +13,8 @@ themselves (news, forum, downloads...) come next; see [PLAN.md](PLAN.md).
 
 Open <http://localhost:8080/admin> **right away** and create the Super User: until that is done, whoever
 opens the page first can do it.
+
+News can be read as RSS at `/backend.xml`. All times are UTC.
 
 Without Docker, with a current Rust toolchain: `cargo run --release`.
 

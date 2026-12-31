@@ -1,0 +1,6 @@
+<section class="table-box">
+<h1 class="title text-center">{{ site }}: {{ "Article Rating"|t }}</h1>
+</section>
+<section class="table-box">
+<div class="text-center">{% if let Some(score) = vote %}<a href="/news/{{ s.id }}"><b>{{ s.title }}</b></a><br>{{ "Your vote was:"|t }} <img src="/static/images/articles/stars-{{ score }}.gif" alt="{{ score }}/5" title="{{ score }}/5" class="inline align-middle"> ({{ score }}/5)<br><br>{{ "Thanks for voting for this article!"|t }}{% else %}{{ "Sorry, you already voted for this article recently!"|t }}{% endif %}<br><br>[ <a href="/news/{{ s.id }}">{{ "Back to Article's Page"|t }}</a>&nbsp;]</div>
+</section>

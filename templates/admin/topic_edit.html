@@ -1,0 +1,22 @@
+{% import "macros.html" as m %}{% call m::head("Topics Manager") %}{% endcall %}
+<section class="table-box">
+<img src="{{ topic.image_url() }}" alt="{{ topic.title }}" class="float-right ml-2"><h2 class="option mb-6">{{ "Edit Topic:"|t }} {{ topic.title }}</h2>
+<form method="post" id="topic" class="flex flex-col items-start gap-3">
+<label><b>{{ "Topic Name:"|t }}</b><br><span class="tiny">{{ "(just a name without spaces - max: 20 characters)"|t }}<br>{{ "(for example: gamesandhobbies)"|t }}</span><br><input type="text" class="field w-[140px] max-w-full" name="topicname" value="{{ topic.name }}" maxlength="20" required></label>
+<label><b>{{ "Topic Text:"|t }}</b><br><span class="tiny">{{ "(the full topic text or description - max: 40 characters)"|t }}<br>{{ "(for example: Games and Hobbies)"|t }}</span><br><input type="text" class="field w-[280px] max-w-full" name="topictext" value="{{ topic.title }}" maxlength="40" required></label>
+<label><b>{{ "Topic Image:"|t }}</b><br>{% call m::select("topicimage", images, topic.image) %}{% endcall %}</label>
+<div><b>{{ "Add Related Links:"|t }}</b><br><label>{{ "Site Name:"|t }} <input type="text" class="field w-[210px] max-w-full" name="name" maxlength="30"></label><br><label>URL: <input type="text" class="field w-[350px] max-w-full" name="url" value="https://" maxlength="200"></label></div>
+</form>
+<div class="w-full mt-3"><b>{{ "Active Related Links:"|t }}</b><div class="overflow-x-auto">
+<table class="w-full">
+{% for l in links %}<tr><td class="px-1 py-0.5"><strong>&middot;</strong>&nbsp;&nbsp;<a href="{{ l.url }}">{{ l.name }}</a></td><td class="px-1 py-0.5 text-center break-all"><a href="{{ l.url }}">{{ l.url }}</a></td><td class="px-1 py-0.5 text-right whitespace-nowrap"><form method="post" action="/admin/topics/{{ topic.id }}/links/{{ l.id }}/delete" class="inline">[ <a href="/admin/topics/{{ topic.id }}/links/{{ l.id }}">{{ "Edit"|t }}</a> | <button class="link">{{ "Delete"|t }}</button>&nbsp;]</form></td></tr>
+{% else %}<tr><td class="px-1 py-0.5"><span class="tiny">{{ "There are no related links for this topic"|t }}</span></td></tr>
+{% endfor %}</table>
+</div></div>
+<p class="mt-3"><button class="btn" form="topic">{{ "Save Changes"|t }}</button> [ <a href="/admin/topics/{{ topic.id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</p>
+</section>
+<section class="table-box">
+<form method="post" action="/admin/topics/{{ topic.id }}/image" enctype="multipart/form-data">
+<label><b>{{ "Upload your own Topic Image:"|t }}</b><br><span class="tiny">GIF, PNG, JPEG - {{ side }} x {{ side }}, {{ kb }} Kb</span><br><input type="file" name="image" accept="image/gif,image/png,image/jpeg" required></label> <button class="btn">{{ "Upload"|t }}</button>
+</form>
+</section>

@@ -1,0 +1,16 @@
+{% import "macros.html" as ui %}<section class="table-box">
+<h1 class="title text-center">{{ "Stories Archive"|t }}</h1>
+</section>
+<section class="table-box">
+<h2 class="title text-center">{{ title }}</h2>
+</section>
+<section class="table-box">
+<div class="overflow-x-auto"><table class="w-full border-separate border-spacing-0.5"><thead class="bar2"><tr><th class="text-left px-1">{{ "Articles"|t }}</th><th class="text-center px-1">{{ "comments"|t }}</th><th class="text-center px-1">{{ "reads"|t }}</th><th class="text-center px-1">{{ "Score"|t }}</th><th class="text-center px-1">{{ "Date"|t }}</th><th class="text-center px-1">{{ "Actions"|t }}</th></tr></thead>
+<tbody>{% for s in stories %}<tr><td class="py-0.5"><b class="text-[14px]">&middot;</b> {% if let (Some(id), Some(c)) = (s.category_id, &s.category) %}<a href="/news/category/{{ id }}"><i>{{ c }}</i></a>: {% endif %}<a href="/news/{{ s.id }}">{{ s.title }}</a></td><td class="text-center">{{ s.comments }}</td><td class="text-center">{{ s.reads }}</td><td class="text-center">{{ s.average() }}</td><td class="text-center whitespace-nowrap">{{ s.date() }}</td><td class="text-center whitespace-nowrap">{% if member %}{% call ui::print_friend(s.id) %}{% endcall %}{% else %}<a href="/news/{{ s.id }}/print"><img src="/static/images/print.gif" width="16" height="11" alt="{{ "Printer Friendly Page"|t }}" title="{{ "Printer Friendly Page"|t }}" class="inline-block"></a>{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+{% if previous.is_some() || next.is_some() %}<div class="mt-10"><p class="text-center">[ {% if let Some(p) = previous %}<a href="/stories-archive/all?page={{ p }}">{{ "Previous Page"|t }}</a>{% endif %}{% if previous.is_some() && next.is_some() %} | {% endif %}{% if let Some(p) = next %}<a href="/stories-archive/all?page={{ p }}">{{ "Next Page"|t }}</a>{% endif %}&nbsp;]</p></div>{% endif %}
+<hr class="border-[#888] mt-10 mb-2">
+<p>{{ "Please select the month you want to view:"|t }}</p>
+<ul class="list-disc pl-10 my-3">{% for m in months %}<li><a href="/stories-archive/{{ m.year }}/{{ m.month }}">{{ m.name() }}, {{ m.year }}</a></li>{% endfor %}</ul>
+<div class="text-center mt-7"><form action="/search"><input name="query" class="field w-[210px] max-w-full" aria-label="{{ "Search"|t }}">&nbsp;<button class="btn">{{ "Search"|t }}</button></form><p>[ <a href="/stories-archive">{{ "Stories Archive Index"|t }}</a>{% if !all %} | <a href="/stories-archive/all">{{ "Show ALL Stories"|t }}</a>{% endif %}&nbsp;]</p></div>
+</section>

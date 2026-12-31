@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO poll_votes (poll_id, number, user_id, ip, created_at) SELECT poll_id, number, ?3, ?4, ?5 FROM poll_options\n         WHERE poll_id = ?1 AND number = ?2\n           AND NOT EXISTS (SELECT 1 FROM poll_votes WHERE poll_id = ?1 AND CASE WHEN ?3 IS NULL THEN ip = ?4 AND created_at > ?6 ELSE user_id = ?3 END)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "98d90684596f8ac640fbd02f4eb53aa1e0b9e5ed809145b054673f31010e0d8a"
+}

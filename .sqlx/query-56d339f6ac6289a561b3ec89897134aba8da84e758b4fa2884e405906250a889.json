@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO comment_moderations (comment_id, user_id)\n             SELECT id, ?1 FROM comments WHERE id = ?2 AND story_id IS ?3 AND poll_id IS ?4 AND approved AND (?5 OR user_id IS NOT ?1) ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "56d339f6ac6289a561b3ec89897134aba8da84e758b4fa2884e405906250a889"
+}

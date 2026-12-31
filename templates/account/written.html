@@ -1,0 +1,11 @@
+{% macro list(items) %}<ul class="list-disc pl-8">
+{% for (url, title) in items %}<li><a href="{{ url }}">{{ title }}</a></li>
+{% endfor %}</ul>{% endmacro list %}{% if !comments.is_empty() %}<section class="table-box">
+<p class="font-bold">{{ "Last 10 Comments by"|t }} {{ username }}:</p>
+{% call list(comments) %}{% endcall %}
+</section>
+{% endif %}{% if !stories.is_empty() %}<section class="table-box">
+<p class="font-bold">{{ "Last 10 News Submissions sent by"|t }} {{ username }}:</p>
+{% call list(stories) %}{% endcall %}
+</section>
+{% endif %}

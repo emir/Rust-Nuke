@@ -1,6 +1,7 @@
 //! Your Account: signing in, the personal page, public profiles.
 mod profile;
 mod register;
+pub use profile::image_type;
 
 use crate::{
     blocks::{Feed, read_public_feed}, ctx::{Ctx, Fields}, db::now, error::{AppError, Result}, i18n::{filters, t},
@@ -62,10 +63,19 @@ async fn info(ctx: &Ctx, m: &Member, mine: bool) -> Result<String> {
     Ok(Info { m, site: &ctx.settings.site_name, mine, online, admin, karma: &KARMA }.render()?)
 }
 
+/// The last ten comments and stories.
+#[derive(Template)]
+#[template(path = "account/written.html")]
+struct Written<'a> { username: &'a str, comments: Vec<(String, String)>, stories: Vec<(String, String)> }
+async fn written(ctx: &Ctx, m: &Member) -> Result<String> {
+    let (comments, stories) = (crate::comments::by_member(ctx, m.id).await?, crate::news::by_member(ctx, m.id).await?);
+    Ok(Written { username: &m.username, comments, stories }.render()?)
+}
+
 #[derive(Template)]
 #[template(path = "account/home.html")]
 struct Home<'a> {
-    m: &'a Member, site: &'a str, info: String, headlines: bool, broadcast: bool, sites: Vec<(i64, String)>,
+    m: &'a Member, site: &'a str, info: String, lists: String, headlines: bool, broadcast: bool, sites: Vec<(i64, String)>,
     chosen: i64, url: &'a str, feed: Option<Feed>, asked: bool,
 }
 
@@ -91,7 +101,7 @@ async fn home(ctx: Ctx, Query(q): Query<HashMap<String, String>>) -> Result {
         }
     }
     let page = Home {
-        info: info(&ctx, &m, true).await?, m: &m, site: &ctx.settings.site_name, headlines, broadcast: ctx.settings.broadcast_msg,
+        info: info(&ctx, &m, true).await?, lists: written(&ctx, &m).await?, m: &m, site: &ctx.settings.site_name, headlines, broadcast: ctx.settings.broadcast_msg,
         sites: list.iter().map(|h| (h.id, h.name.clone())).collect(), chosen, url: typed.unwrap_or("http://"), feed, asked,
     };
     ctx.page(&t("Your Account"), page).await
@@ -99,17 +109,17 @@ async fn home(ctx: Ctx, Query(q): Query<HashMap<String, String>>) -> Result {
 
 #[derive(Template)]
 #[template(path = "account/userinfo.html")]
-struct UserInfo<'a> { username: &'a str, info: Option<String> }
+struct UserInfo<'a> { username: &'a str, info: Option<String>, lists: String }
 
 async fn userinfo(ctx: Ctx, Path(name): Path<String>) -> Result {
     web::enter(&ctx, MODULE).await?;
     let title = t("Personal Information");
     let Some(m) = Member::find(&ctx.app.db, &name).await? else {
-        let page = ctx.page(&title, UserInfo { username: &name, info: None }).await?;
+        let page = ctx.page(&title, UserInfo { username: &name, info: None, lists: String::new() }).await?;
         return Ok((StatusCode::NOT_FOUND, page).into_response());
     };
     let info = info(&ctx, &m, false).await?;
-    ctx.page(&title, UserInfo { username: &m.username, info: Some(info) }).await
+    ctx.page(&title, UserInfo { username: &m.username, info: Some(info), lists: written(&ctx, &m).await? }).await
 }
 
 /// A public message to everybody online. One per member in 10 minutes.

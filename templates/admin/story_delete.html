@@ -1,0 +1,4 @@
+{% import "macros.html" as m %}{% call m::head("Articles/Stories Administration") %}{% endcall %}
+<section class="table-box text-center">
+<p>{{ "Are you sure you want to remove Story ID #"|t }} {{ s.id }} {{ "and all it's comments?"|t }}<br><br><b>{{ s.title }}</b></p>{% call m::confirm("/admin") %}{% endcall %}
+</section>

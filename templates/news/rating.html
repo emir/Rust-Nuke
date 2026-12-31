@@ -1,0 +1,5 @@
+{% macro choice(score, name) %}<label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="score" value="{{ score }}" class="radio"><img src="/static/images/articles/stars-{{ score }}.gif" width="64" height="12" alt="{{ name|t }}" title="{{ name|t }}"></label>{% endmacro choice %}<div class="text-center py-1">{{ "Average Score:"|t }} <b>{{ s.average() }}</b><br>{{ "Votes:"|t }} <b>{{ s.votes }}</b><br>{% if s.votes > 0 %}<img src="/static/images/articles/stars-{{ s.stars() }}.gif" width="64" height="12" alt="{{ s.stars() }}/5" class="inline-block border border-black mt-3">{% endif %}</div>
+<form method="post" action="/news/{{ s.id }}/rate" class="pb-3"><p class="text-center mb-3">{{ "Please take a second and vote for this article:"|t }}</p>
+<div class="flex flex-col gap-1 pl-2">{% call choice(5, "Excellent") %}{% endcall %}{% call choice(4, "Very Good") %}{% endcall %}{% call choice(3, "Good") %}{% endcall %}{% call choice(2, "Regular") %}{% endcall %}{% call choice(1, "Bad") %}{% endcall %}</div>
+<div class="text-center mt-3"><button class="btn">{{ "Cast my Vote!"|t }}</button></div>
+</form>

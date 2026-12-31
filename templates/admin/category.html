@@ -1,0 +1,30 @@
+{% import "macros.html" as m %}{% macro choose(name) %}<select name="{{ name }}" class="field max-w-full">{% for (id, title) in categories %}<option value="{{ id }}">{{ title }}</option>{% endfor %}</select>{% endmacro choose %}{% call m::head("Categories Administration") %}{% endcall %}
+<section class="table-box text-center">
+{% match step %}{% when Step::Add %}<h2 class="option text-center mb-3">{{ "Add a New Category"|t }}</h2>
+<form method="post" class="flex flex-wrap items-center justify-center gap-2">
+<label><b>{{ "Category Name:"|t }}</b> <input type="text" class="field w-[154px] max-w-full" name="title" maxlength="20" required></label>
+<button class="btn">{{ "Save"|t }}</button>
+</form>
+{% when Step::Choose %}<h2 class="option text-center mb-3">{{ "Edit Category"|t }}</h2>
+<form class="flex flex-wrap items-center justify-center gap-2">
+<label><b>{{ "Select Category"|t }}</b> {% call choose("id") %}{% endcall %}</label>
+<button class="btn">{{ "Edit"|t }}</button>
+</form><p class="mt-3">{{ "You can't edit <i>Articles</i> Category"|t|safe }}</p>
+{% when Step::Rename { id, title } %}<h2 class="option text-center mb-3">{{ "Edit Category"|t }}</h2>
+<form method="post" action="/admin/news/categories/edit" class="flex flex-wrap items-center justify-center gap-2">
+<input type="hidden" name="id" value="{{ id }}"><label><b>{{ "Category Name:"|t }}</b> <input type="text" class="field w-[154px] max-w-full" name="title" value="{{ title }}" maxlength="20" required></label>
+<button class="btn">{{ "Save Changes"|t }}</button>
+</form>
+{% when Step::Delete %}<h2 class="option text-center mb-3">{{ "Delete Category"|t }}</h2>
+<form method="post" class="flex flex-wrap items-center justify-center gap-2">
+<label><b>{{ "Select a Category to Delete:"|t }}</b> {% call choose("id") %}{% endcall %}</label>
+<button class="btn">{{ "Delete"|t }}</button>
+</form>
+{% when Step::Full { id, title, stories } %}<h2 class="option text-center mb-3">{{ "Delete Category"|t }}</h2>
+<p class="mt-3"><b>{{ "Warning:"|t }}</b> {{ "The Category"|t }} <b>{{ title }}</b> {{ "has"|t }} <b>{{ stories }}</b> {{ "stories inside"|t }}<br>{{ "You can Delete this Category and ALL its stories and comments"|t }}<br>{{ "or you can Move ALL the stories to a New Category."|t }}</p><p class="my-3">{{ "What do you want to do?"|t }}</p><form method="post" action="/admin/news/categories/delete" class="font-bold"><input type="hidden" name="id" value="{{ id }}">[ <button class="link" name="all" value="1">{{ "Yes! Delete ALL!"|t }}</button> | <a href="/admin/news/categories/{{ id }}/move">{{ "No! Move my Stories"|t }}</a>&nbsp;]</form>
+{% when Step::Move { title } %}<h2 class="option text-center mb-3">{{ "Move Stories to a New Category"|t }}</h2>
+<p class="mb-3">{{ "ALL stories under"|t }} <b>{{ title }}</b> {{ "will be moved."|t }}</p><form method="post" class="flex flex-wrap items-center justify-center gap-2">
+<label><b>{{ "Please Select the New Category:"|t }}</b> <select name="to" class="field max-w-full"><option value="0">{{ "Articles"|t }}</option>{% for (id, title) in categories %}<option value="{{ id }}">{{ title }}</option>{% endfor %}</select></label>
+<button class="btn">{{ "Ok!"|t }}</button>
+</form>
+{% endmatch %}</section>

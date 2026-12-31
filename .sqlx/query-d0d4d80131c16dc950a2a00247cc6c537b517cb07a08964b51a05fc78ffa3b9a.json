@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE topic_links SET name = ?, url = ? WHERE id = ? AND topic_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "d0d4d80131c16dc950a2a00247cc6c537b517cb07a08964b51a05fc78ffa3b9a"
+}

@@ -22,6 +22,9 @@ pub fn router(app: App) -> Router {
         .route("/login", post(login))
         .route("/logout", get(logout))
         .merge(crate::account::router())
+        .merge(crate::comments::router())
+        .merge(crate::news::router())
+        .merge(crate::surveys::router())
         .route("/{module}", get(module))
         .nest("/admin", admin::router())
         .fallback(async |ctx: Ctx| not_found(&ctx).await)
@@ -100,7 +103,15 @@ async fn home(ctx: Ctx) -> Result {
     if modules::by_name(name).is_none() || modules::access(&ctx, name).await? != Access::Granted {
         body += &HomeMissing { admin: ctx.admin.is_some() }.render()?;
     }
-    // The home module's own content is added here as modules are built.
+    // Modules join here as they are built.
+    body += &match name.as_str() {
+        "News" => crate::news::index(&ctx).await?,
+        "Stories_Archive" => crate::news::archive::months(&ctx).await?,
+        "Submit_News" => crate::news::submit::form(&ctx).await?,
+        "Surveys" => crate::surveys::list(&ctx).await?,
+        "Topics" => crate::news::topics::list(&ctx).await?,
+        _ => String::new(),
+    };
     ctx.home(&t("Home"), &body).await
 }
 
@@ -121,6 +132,14 @@ pub async fn enter(ctx: &Ctx, name: &str) -> Result<()> {
             Err((StatusCode::FORBIDDEN, page).into_response().into())
         }
     }
+}
+
+/// Counts a comment or story sent by this visitor; answers with a page once there are too many.
+pub async fn too_many_posts(ctx: &Ctx, back: &str) -> Result<Option<Response>> {
+    let limiter = &ctx.app.post_limiter;
+    if !limiter.blocked(&ctx.ip) { limiter.hit(&ctx.ip); return Ok(None) }
+    let page = ctx.page(&t("Error"), Notice { title: "", text: t("Too many attempts. Please try again later."), back }).await?;
+    Ok(Some((StatusCode::TOO_MANY_REQUESTS, page).into_response()))
 }
 
 /// Modules of later stages: the access rules already apply, the content is still to come.

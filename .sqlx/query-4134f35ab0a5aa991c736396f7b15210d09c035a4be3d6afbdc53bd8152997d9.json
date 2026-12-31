@@ -1,0 +1,33 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT title, (SELECT COUNT(*) FROM comments WHERE poll_id = p.id AND approved) AS \"comments!: i64\" FROM polls p WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "title",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "polls",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "comments!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "4134f35ab0a5aa991c736396f7b15210d09c035a4be3d6afbdc53bd8152997d9"
+}

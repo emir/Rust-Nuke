@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO poll_options (poll_id, number, text) VALUES (?, ?, ?) ON CONFLICT (poll_id, number) DO UPDATE SET text = excluded.text",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "45e2417912006c2070c87c3090ae4b22821a6469a7d2bbc301cab4db710813b8"
+}

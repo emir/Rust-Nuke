@@ -142,9 +142,10 @@ pub async fn choose_avatar(ctx: Ctx, form: Fields) -> Result {
 }
 
 /// The type the bytes really have, whatever the file was called, if it may be an avatar.
-fn avatar_type(image: &[u8]) -> Option<&'static str> {
+/// The type of a GIF, PNG or JPEG picture that is not larger than `side` x `side`.
+pub fn image_type(image: &[u8], side: usize) -> Option<&'static str> {
     let size = imagesize::blob_size(image).ok()?;
-    if size.width > AVATAR_SIDE || size.height > AVATAR_SIDE || size.width * size.height == 0 { return None }
+    if size.width > side || size.height > side || size.width * size.height == 0 { return None }
     match imagesize::image_type(image).ok()? {
         imagesize::ImageType::Gif => Some("image/gif"),
         imagesize::ImageType::Png => Some("image/png"),
@@ -159,7 +160,7 @@ pub async fn upload_avatar(ctx: Ctx, mut form: Multipart) -> Result {
     while let Ok(Some(field)) = form.next_field().await {
         if field.name() == Some("avatar") { image = field.bytes().await.ok() }
     }
-    let found = image.as_deref().filter(|i| i.len() <= AVATAR_BYTES).and_then(|i| Some((i, avatar_type(i)?)));
+    let found = image.as_deref().filter(|i| i.len() <= AVATAR_BYTES).and_then(|i| Some((i, image_type(i, AVATAR_SIDE)?)));
     let Some((image, mime)) = found else {
         let text = t("The avatar must be a GIF, PNG or JPEG picture of at most {side} x {side} pixels and {kb} Kb.")
             .replace("{side}", &AVATAR_SIDE.to_string()).replace("{kb}", &(AVATAR_BYTES / 1024).to_string());

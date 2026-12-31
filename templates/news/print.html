@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>{{ site }} - {{ s.title }}</title>
+<link rel="stylesheet" href="/static/theme.css"></head>
+<body class="bg-white font-nuke text-[11px] leading-[13px] text-black">
+<div class="mx-auto w-[640px] max-w-full mt-2">
+<div class="border border-black p-5">
+<div class="text-center">
+<p class="title">{{ site }}</p><br>
+<p><b>{{ s.title }}</b></p>
+<p class="tiny mb-4"><b>{{ "Date:"|t }}</b> {{ s.when() }}<br><b>{{ "Topic:"|t }}</b> {{ s.topic }}</p>
+</div>
+<div>{{ s.whole_text()|safe }}</div>
+</div>
+<div class="text-center mt-8 mb-6">{{ "This article comes from"|t }} {{ site }}<br><a href="/">{{ url }}</a><br><br>{{ "The URL for this story is:"|t }}<br><a href="/news/{{ s.id }}">{{ url }}/news/{{ s.id }}</a></div>
+</div>
+</body></html>

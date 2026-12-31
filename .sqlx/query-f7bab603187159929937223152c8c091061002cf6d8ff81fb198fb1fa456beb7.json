@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT DISTINCT strftime('%Y-%m', published_at, 'unixepoch') AS \"m!: String\" FROM stories WHERE live ORDER BY 1 DESC",
+  "describe": {
+    "columns": [
+      {
+        "name": "m!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "f7bab603187159929937223152c8c091061002cf6d8ff81fb198fb1fa456beb7"
+}

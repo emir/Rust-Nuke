@@ -1,4 +1,4 @@
-{% import "macros.html" as m %}{% macro icons(title, rows, graphic) %}
+{% import "macros.html" as m %}{% macro edit(base, id) %}<a href="{{ base }}{{ id }}"><img src="/static/images/edit.gif" alt="{{ "Edit"|t }}" title="{{ "Edit"|t }}" class="inline align-middle"></a> <a href="{{ base }}{{ id }}/delete"><img src="/static/images/delete.gif" alt="{{ "Delete"|t }}" title="{{ "Delete"|t }}" class="inline align-middle"></a>{% endmacro edit %}{% macro icons(title, rows, graphic) %}
 <section class="table-box">
 <div class="text-center">
 <a href="/admin"><span class="title">{{ title|t }}</span></a><br><br><div class="overflow-x-auto">
@@ -22,3 +22,32 @@
 <span class="option">{{ "Who's Online"|t }}</span><br><br>{{ "There are currently,"|t }} {{ online.guests }} {{ "guest(s) and"|t }} {{ online.members }} {{ "member(s) that are online."|t }}<br><br>{{ "New Today:"|t }} <b>{{ today }}</b> - {{ "New Yesterday:"|t }} <b>{{ yesterday }}</b></div>
 </div>
 </section>
+{% if let Some(n) = news %}<section class="table-box">
+<div class="text-center">
+<b>{{ "Programmed Articles"|t }}</b></div>
+<br>{% if n.programmed.is_empty() %}<p class="text-center"><i>{{ "There are no programmed articles"|t }}</i></p>{% else %}<div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+{% for s in &n.programmed %}<tr>
+<td class="px-1 whitespace-nowrap">&nbsp;{% call edit("/admin/news/", s.id) %}{% endcall %}&nbsp;</td><td class="px-1">&nbsp;{{ s.title }}&nbsp;</td><td class="px-1 whitespace-nowrap">&nbsp;{{ s.moment() }}&nbsp;</td></tr>
+{% endfor %}</table>
+</div>{% endif %}
+</section>
+<section class="table-box">
+<div class="text-center">
+<b>{{ "Last 20 Articles"|t }}</b></div>
+<br><div class="text-center">
+<div class="overflow-x-auto">
+<table class="text-left grid-table w-full">
+{% for s in &n.last %}<tr>
+<td class="px-1 text-right"><b>{{ s.id }}</b></td><td class="px-1"><a href="/news/{{ s.id }}">{{ s.title }}</a></td><td class="px-1 text-right whitespace-nowrap">{{ s.topic }}</td><td class="px-1 text-right whitespace-nowrap">&nbsp;{% call edit("/admin/news/", s.id) %}{% endcall %}&nbsp;</td></tr>
+{% endfor %}</table>
+</div>
+<form action="/admin/news/go" class="mt-3">{{ "Story ID:"|t }} <input type="text" name="sid" class="field w-[70px] max-w-full" aria-label="{{ "Story ID"|t }}"> <select name="op" class="field max-w-full" aria-label="{{ "Function"|t }}"><option value="">{{ "Edit"|t }}</option><option value="delete">{{ "Delete"|t }}</option></select> <button class="btn">{{ "Go!"|t }}</button></form>
+<p class="mt-3"><a href="/admin/submissions">{{ "New Stories Submissions"|t }}</a>: <b>{{ n.waiting }}</b></p>
+</div>
+</section>
+{% endif %}{% if polls %}<section class="table-box">
+<div class="text-center">
+<b>{{ "Current Poll:"|t }}</b> {% if let Some((id, title)) = poll %}{{ title }} <a href="/admin/surveys/{{ id }}"><img src="/static/images/edit.gif" alt="{{ "Edit"|t }}" title="{{ "Edit"|t }}" class="inline align-middle"></a>{% endif %} <a href="/admin/surveys"><img src="/static/images/add.gif" alt="{{ "Add"|t }}" title="{{ "Add"|t }}" class="inline align-middle"></a></div>
+</section>
+{% endif %}

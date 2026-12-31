@@ -1,0 +1,11 @@
+{% import "macros.html" as m %}{% macro line(p, admin) %}{% call m::dot() %}{% endcall %}<a href="/surveys/{{ p.id }}">{{ p.title }}</a> (<a href="/surveys/{{ p.id }}/results">{{ "Results"|t }}</a> - {{ p.votes }} {{ "votes"|t }}{% if admin %} - <a href="/admin/surveys/{{ p.id }}">{{ "Edit"|t }}</a>{% endif %})<br>{% endmacro line %}<section class="table-box">
+<section class="table-box">
+<h1 class="title text-center">{{ "Past Surveys"|t }}</h1>
+</section>
+<div class="p-2">{% for p in past %}{% call line(p, admin) %}{% endcall %}{% endfor %}</div>
+{% if !attached.is_empty() %}<br>
+<section class="table-box">
+<h2 class="title text-center">{{ "Surveys Attached to Articles"|t }}</h2>
+</section>
+<div class="p-2">{% for p in attached %}{% call line(p, admin) %}{% endcall %}{% if let (Some(id), Some(title)) = (p.story_id, &p.story) %}- {{ "Attached to article:"|t }} <a href="/news/{{ id }}">{{ title }}</a><br>{% endif %}<br>{% endfor %}</div>
+{% endif %}</section>

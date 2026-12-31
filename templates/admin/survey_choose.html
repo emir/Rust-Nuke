@@ -1,0 +1,7 @@
+{% import "macros.html" as m %}{% call m::head("Polls/Surveys Administration") %}{% endcall %}
+<section class="table-box">
+<h2 class="option text-center mb-3">{% if delete %}{{ "Remove an existing Poll"|t }}{% else %}{{ "Edit Polls"|t }}{% endif %}</h2>
+<p>{% if delete %}{{ "Please choose a poll from the list below:"|t }}{% else %}{{ "Choose the Poll you want to edit:"|t }}{% endif %}</p>
+<ul class="list-disc pl-8 my-2">{% for p in polls %}<li><a href="/admin/surveys/{{ p.id }}{% if delete %}/delete{% endif %}">{{ p.title }}</a></li>{% endfor %}</ul>
+<p>[ <a href="/admin/surveys">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</section>

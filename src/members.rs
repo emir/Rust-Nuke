@@ -181,11 +181,13 @@ pub const ACTIVITIES: &[(Activity, &str, &str, &str)] = &[
 
 /// Gives the signed-in member the points an administrator set for this activity, if any.
 pub async fn award(ctx: &Ctx, activity: Activity) -> Result<()> {
-    let Some(user) = &ctx.user else { return Ok(()) };
+    match &ctx.user { Some(user) => award_to(&ctx.app, user.id, activity).await, None => Ok(()) }
+}
+pub async fn award_to(app: &App, user: i64, activity: Activity) -> Result<()> {
     let key = ACTIVITIES.iter().find(|a| a.0 == activity).map_or("", |a| a.1);
-    let points = sqlx::query_scalar!("SELECT points FROM activity_points WHERE activity = ?", key).fetch_optional(&ctx.app.db).await?.unwrap_or(0);
+    let points = sqlx::query_scalar!("SELECT points FROM activity_points WHERE activity = ?", key).fetch_optional(&app.db).await?.unwrap_or(0);
     if points > 0 {
-        sqlx::query!("UPDATE users SET points = points + ? WHERE id = ?", points, user.id).execute(&ctx.app.db).await?;
+        sqlx::query!("UPDATE users SET points = points + ? WHERE id = ?", points, user).execute(&app.db).await?;
     }
     Ok(())
 }

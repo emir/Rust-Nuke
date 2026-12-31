@@ -1,0 +1,64 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT t.id, t.title, t.image, COUNT(s.id) AS \"news!: i64\", COALESCE(SUM(s.reads), 0) AS \"reads!: i64\"\n           FROM topics t LEFT JOIN stories s ON s.topic_id = t.id AND s.live GROUP BY t.id ORDER BY t.title COLLATE NOCASE",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "topics",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "topics",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "image",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "topics",
+            "name": "image"
+          }
+        }
+      },
+      {
+        "name": "news!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "reads!: i64",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "aa5f4cd325a023ccb9a24f50c7d4972b74182edf9a74e1274b444414088988f4"
+}

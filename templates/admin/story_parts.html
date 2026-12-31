@@ -1,0 +1,12 @@
+{# Fields that the story form and the survey form have in common; d is a stories::Draft #}
+{% macro radio(name, on, label) %}<label class="inline-flex items-center gap-1 mr-2"><input type="radio" class="radio" name="{{ name }}" value="1" aria-label="{{ label|t }} {{ "Yes"|t }}"{% if on %} checked{% endif %}> {{ "Yes"|t }}</label> <label class="inline-flex items-center gap-1 mr-2"><input type="radio" class="radio" name="{{ name }}" value="0" aria-label="{{ label|t }} {{ "No"|t }}"{% if !on %} checked{% endif %}> {{ "No"|t }}</label>{% endmacro radio %}
+{% macro choices(name, none, list, current) %}<select name="{{ name }}" class="field max-w-full"><option value="0">{{ none|t }}</option>{% for (id, title) in list %}<option value="{{ id }}"{% if *id == current %} selected{% endif %}>{{ title }}</option>{% endfor %}</select>{% endmacro choices %}
+{% macro category(d, categories) %}<p><label><b>{{ "Category"|t }}</b> {% call choices("catid", "Articles", categories, d.category.unwrap_or(0)) %}{% endcall %}</label> [ <a href="/admin/news/categories/add">{{ "Add"|t }}</a> | <a href="/admin/news/categories/edit">{{ "Edit"|t }}</a> | <a href="/admin/news/categories/delete">{{ "Delete"|t }}</a>&nbsp;]</p>
+<div class="flex flex-col gap-3"><p><b>{{ "Publish in Home?"|t }}</b>&nbsp;&nbsp;{% call radio("ihome", d.on_home, "Publish in Home?") %}{% endcall %} [ {{ "Only works if <i>Articles</i> category isn't selected"|t|safe }} ]</p><p><b>{{ "Activate Comments for this Story?"|t }}</b>&nbsp;&nbsp;{% call radio("acomm", d.comments, "Activate Comments for this Story?") %}{% endcall %}</p></div>{% endmacro category %}
+{% macro area(name, label, value) %}<label class="max-w-full w-full"><b>{{ label|t }}</b><br><textarea name="{{ name }}" class="field h-[210px] w-[700px] max-w-full">{{ value }}</textarea></label>{% endmacro area %}
+{% macro options(list) %}<p class="text-center">{{ "Please enter each available option into a single field"|t }}</p>
+<div class="overflow-x-auto">
+<table class="mx-auto">
+{% for (n, text) in list %}<tr><td class="px-1 py-0.5">{{ "Option"|t }} {{ n }}:</td><td class="px-1 py-0.5"><input type="text" name="option{{ n }}" class="field w-[350px] max-w-full" maxlength="50" value="{{ text }}" aria-label="{{ "Option"|t }} {{ n }}"></td></tr>
+{% endfor %}</table>
+</div>{% endmacro options %}

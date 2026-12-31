@@ -1,0 +1,4 @@
+{% import "macros.html" as m %}{% call m::head("Articles/Stories Administration") %}{% endcall %}
+<section class="table-box text-center flex flex-col items-center gap-3">
+<p><b>{{ "You aren't authorized to touch this Article!"|t }}</b></p><p>{{ "You can't edit and/or delete articles that you don't published"|t }}</p><p>[ <a href="/admin">{{ "Go Back"|t }}</a>&nbsp;]</p>
+</section>

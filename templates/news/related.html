@@ -1,0 +1,4 @@
+{% import "macros.html" as m %}<div class="p-px">{% for (name, url) in links %}{% call m::dot() %}{% endcall %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a><br>
+{% endfor %}{% call m::dot() %}{% endcall %}<a href="/search?topic={{ s.topic_id }}">{{ "More about"|t }} {{ s.topic }}</a><br>{% call m::dot() %}{% endcall %}<a href="/search?author={{ s.admin }}">{{ "News by"|t }} {{ s.admin }}</a>
+{% if let Some((id, title)) = most_read %}<hr class="w-[95%] mx-auto my-3 border-[#888]">
+<p class="text-center pb-3"><b>{{ "Most read story about"|t }} {{ s.topic }}:</b><br><a href="/news/{{ id }}">{{ title }}</a></p>{% endif %}</div>

@@ -1,11 +1,14 @@
 //! Side and center blocks: which ones a visitor sees, and what the built-in ones show.
-use crate::{ctx::Ctx, db::now, error::Result, i18n::{self, filters, t}, members, modules::{self, Audience}};
+use crate::{ctx::Ctx, db::now, error::Result, i18n::{self, filters, t}, members, modules::{self, Audience}, news::{Story, stories}};
 use askama::Template;
 use std::net::IpAddr;
 
 /// Built-in blocks an administrator can place.
-pub const FILES: &[(&str, &str)] =
-    &[("languages", "Languages"), ("login", "Login"), ("modules", "Modules"), ("search", "Search"), ("user_info", "User Info"), ("online", "Who's Online")];
+pub const FILES: &[(&str, &str)] = &[
+    ("big_story", "Today's Big Story"), ("categories", "Categories Menu"), ("last_articles", "Last 5 Articles"), ("old_articles", "Past Articles"),
+    ("random_headlines", "Random Headlines"), ("survey", "Survey"),
+    ("languages", "Languages"), ("login", "Login"), ("modules", "Modules"), ("search", "Search"), ("user_info", "User Info"), ("online", "Who's Online"),
+];
 
 #[derive(Clone, Debug)]
 pub struct Block {
@@ -77,6 +80,29 @@ struct SearchBlock;
 #[derive(Template)]
 #[template(path = "blocks/user_info.html")]
 struct UserInfoBlock<'a> { user: Option<&'a str>, anonymous: &'a str, latest: Option<String>, today: i64, yesterday: i64, overall: i64, online: Online, names: Vec<String> }
+
+#[derive(Template)]
+#[template(path = "blocks/big_story.html")]
+struct BigStoryBlock { story: Option<Story> }
+#[derive(Template)]
+#[template(path = "blocks/last_articles.html")]
+struct LastArticlesBlock { stories: Vec<Story> }
+#[derive(Template)]
+#[template(path = "blocks/old_articles.html")]
+struct OldArticlesBlock { days: Vec<(String, Vec<Story>)>, comments: bool }
+#[derive(Template)]
+#[template(path = "blocks/categories.html")]
+struct CategoriesBlock { categories: Vec<(i64, String)>, current: i64 }
+#[derive(Template)]
+#[template(path = "blocks/random_headlines.html")]
+struct HeadlinesBlock { stories: Vec<Story> }
+
+/// The Login block for pages that do not have the right side, if it is switched on there and the visitor needs it.
+pub async fn login_box(ctx: &Ctx) -> Result<Option<String>> {
+    if ctx.user.is_some() { return Ok(None) }
+    let on = sqlx::query_scalar!(r#"SELECT EXISTS (SELECT 1 FROM blocks WHERE file = 'login' AND active AND position = 'right') AS "e!: bool""#).fetch_one(&ctx.app.db).await?;
+    Ok(if on { Some(LoginBlock.render()?) } else { None })
+}
 
 pub struct Online { pub guests: i64, pub members: i64 }
 
@@ -151,6 +177,39 @@ pub async fn show(ctx: &Ctx, b: &Block) -> Result<Shown> {
             ).fetch_all(db).await?;
             let block = UserInfoBlock { user, anonymous: &ctx.settings.anonymous, latest, today, yesterday, overall, online: online(ctx).await?, names };
             html = Some(block.render()?);
+        }
+        (_, "survey") => if let Some(id) = crate::surveys::current(ctx).await? { html = crate::surveys::booth(ctx, id, false).await? },
+        (_, "big_story") => {
+            let today = now() / 86400 * 86400;
+            let story = stories!("WHERE live AND published_at >= ? ORDER BY reads DESC, s.id DESC LIMIT 1", today).fetch_optional(&ctx.app.db).await?;
+            html = Some(BigStoryBlock { story }.render()?);
+        }
+        (_, "last_articles") => {
+            let stories = stories!("WHERE live ORDER BY published_at DESC, s.id DESC LIMIT 5").fetch_all(&ctx.app.db).await?;
+            if !stories.is_empty() { html = Some(LastArticlesBlock { stories }.render()?) }
+        }
+        (_, "old_articles") => {
+            // Continues where the list of news ends.
+            let (skip, max) = (crate::news::page_size(ctx).await?, ctx.settings.old_num);
+            let stories = stories!("WHERE live ORDER BY published_at DESC, s.id DESC LIMIT ? OFFSET ?", max, skip).fetch_all(&ctx.app.db).await?;
+            let mut days: Vec<(String, Vec<Story>)> = vec![];
+            for s in stories {
+                let day = crate::text::day(s.published_at);
+                match days.last_mut() { Some((d, list)) if *d == day => list.push(s), _ => days.push((day, vec![s])) }
+            }
+            if !days.is_empty() { html = Some(OldArticlesBlock { days, comments: ctx.settings.article_comm }.render()?) }
+        }
+        (_, "categories") => {
+            let list = sqlx::query!("SELECT id, title FROM categories c WHERE EXISTS (SELECT 1 FROM stories WHERE category_id = c.id AND live) ORDER BY title").fetch_all(&ctx.app.db).await?;
+            let current = ctx.path.strip_prefix("/news/category/").and_then(|id| id.parse().ok()).unwrap_or(0);
+            if !list.is_empty() { html = Some(CategoriesBlock { categories: list.into_iter().map(|c| (c.id, c.title)).collect(), current }.render()?) }
+        }
+        (_, "random_headlines") => {
+            let topic = sqlx::query_scalar!(r#"SELECT topic_id AS "id!" FROM (SELECT DISTINCT topic_id FROM stories WHERE live) ORDER BY RANDOM() LIMIT 1"#).fetch_optional(&ctx.app.db).await?;
+            if let Some(id) = topic {
+                let stories = stories!("WHERE live AND topic_id = ? ORDER BY published_at DESC, s.id DESC LIMIT 9", id).fetch_all(&ctx.app.db).await?;
+                if !stories.is_empty() { html = Some(HeadlinesBlock { stories }.render()?) }
+            }
         }
         _ => {}
     }
@@ -244,6 +303,7 @@ pub async fn upkeep(app: &crate::App) -> std::result::Result<(), Box<dyn std::er
     sqlx::query!("DELETE FROM pending_users WHERE created_at < ?", day).execute(db).await?;
     sqlx::query!("DELETE FROM broadcasts WHERE created_at < ?", minutes).execute(db).await?;
     members::end_subscriptions(app).await?;
+    crate::news::publish_due(app).await?;
     let due = sqlx::query!("SELECT id, url FROM blocks WHERE kind = 'rss' AND active AND fetched_at + refresh <= ?", now).fetch_all(db).await?;
     for b in due {
         // A failing feed keeps its last headlines and is tried again at the next refresh.

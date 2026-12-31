@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO submissions (user_id, name, topic_id, title, intro, body, created_at) VALUES (?, ?, (SELECT id FROM topics WHERE id = ?), ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "e15977925aa76da8d09e3353fe9a9cf3911d0f4c131df356dc64c85d767a7565"
+}

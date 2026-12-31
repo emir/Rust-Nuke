@@ -1,0 +1,4 @@
+{% import "macros.html" as m %}{% call m::head("Stories Submissions Administration") %}{% endcall %}
+<section class="table-box text-center">
+<p>{{ "Are you sure you want to delete all waiting submissions?"|t }} (<b>{{ count }}</b>)</p>{% call m::confirm("/admin/submissions") %}{% endcall %}
+</section>

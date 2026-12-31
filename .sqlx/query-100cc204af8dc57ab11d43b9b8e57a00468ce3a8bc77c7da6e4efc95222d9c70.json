@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE comments SET score = MAX(-1, MIN(5, score + ?)), reason = COALESCE(?, reason) WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "100cc204af8dc57ab11d43b9b8e57a00468ce3a8bc77c7da6e4efc95222d9c70"
+}

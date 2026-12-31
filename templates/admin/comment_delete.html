@@ -1,0 +1,6 @@
+{% import "macros.html" as m %}<section class="table-box text-center">
+<h1 class="title">{{ "Delete Comments"|t }}</h1>
+</section>
+<section class="table-box text-center">
+<p>{{ "Are you sure you want to delete selected Comment and all its replies?"|t }}</p>{% call m::confirm(back) %}{% endcall %}
+</section>

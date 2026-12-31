@@ -1,0 +1,30 @@
+{% import "macros.html" as m %}{% import "admin/story_parts.html" as p %}{% macro numbers(name, label, list, current) %}<select name="{{ name }}" class="field max-w-full" aria-label="{{ label|t }}">{% for n in list %}<option value="{{ n }}"{% if n == current %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>{% endmacro numbers %}{% call m::head(title) %}{% endcall %}
+<form method="post" class="flex flex-col gap-[13px]">
+<section class="table-box">
+{% if !heading.is_empty() %}<h2 class="option text-center mb-3">{{ heading|t }}</h2>
+{% endif %}<div class="flex flex-col items-start gap-3">
+{% if let Some(e) = error %}<p class="text-center w-full"><b>{{ e }}</b></p>
+{% endif %}{% if let Some(s) = sender %}<p><b>{{ "Name"|t }}</b><br>{% if s.name.is_empty() %}{{ "Anonymous"|t }}{% else %}{{ s.name }}{% endif %}{% if !s.email.is_empty() %}<span class="ml-2">[ <a href="mailto:{{ s.email }}">{{ "Email User"|t }}</a> | <a href="/private-messages">{{ "Send Private Message"|t }}</a>&nbsp;]</span>{% endif %}</p>
+{% endif %}{% if let Some((image, html)) = preview %}<div class="w-full"><div class="mx-auto w-full sm:w-3/4 bg-line p-px"><div class="bg-white p-2 flow-root"><img src="{{ image }}" alt="" class="float-right ml-2"><b>{{ d.title }}</b><br><br>{{ html|safe }}</div></div></div>
+{% endif %}<label><b>{{ "Title"|t }}</b><br><input type="text" class="field w-[350px] max-w-full" name="subject" maxlength="80" value="{{ d.title }}"></label>
+<label><b>{{ "Topic"|t }}</b> {% call p::choices("topic", "Select Topic", topics, d.topic) %}{% endcall %}</label>
+<label><b>{{ "Associated Topics"|t }}</b><br><select name="assotop" multiple size="4" class="field !h-auto max-w-full">{% for (id, name) in topics %}<option value="{{ id }}"{% if d.associated.contains(id) %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+{% call p::category(d, categories) %}{% endcall %}
+{% call p::area("hometext", "Story Text", d.intro) %}{% endcall %}
+{% call p::area("bodytext", "Extended Text", d.body) %}{% endcall %}
+<p>{{ "Are you sure you included a URL? Did you test them for typos?"|t }}</p>
+{% if notes %}<label class="w-full"><b>{{ "Notes"|t }}</b><br><textarea name="notes" class="field !h-auto w-[700px] max-w-full" rows="4">{{ d.notes }}</textarea></label>
+{% endif %}{% if program %}{% if editing.is_none() %}<p><b>{{ "Do you want to program this story?"|t }}</b>&nbsp;&nbsp;{% call p::radio("automated", d.program, "Do you want to program this story?") %}{% endcall %}</p>
+{% else %}<p><b>{{ "Select new date for this Story:"|t }}</b></p>
+{% endif %}<p>{{ "Now is:"|t }} {{ now }}</p>
+<p>{{ "Day:"|t }} {% call numbers("day", "Day", 1..32, d.day) %}{% endcall %} {{ "Month:"|t }} {% call numbers("month", "Month", 1..13, d.month) %}{% endcall %} {{ "Year:"|t }} <input type="text" name="year" class="field w-[35px] max-w-full" value="{{ d.year }}" maxlength="4" aria-label="{{ "Year"|t }}"><br>{{ "Hour:"|t }} {% call numbers("hour", "Hour", 0..24, d.hour) %}{% endcall %} : <select name="min" class="field max-w-full" aria-label="{{ "Minutes"|t }}">{% for n in 0..12 %}<option value="{{ n * 5 }}"{% if n * 5 == d.minute %} selected{% endif %}>{{ n * 5 }}</option>{% endfor %}</select> : 00</p>
+{% endif %}{% if let Some(id) = editing %}<p><button class="btn">{{ "Save Changes"|t }}</button> [ <a href="/admin/news/{{ id }}/delete">{{ "Delete"|t }}</a>&nbsp;]</p>
+{% else %}<p><select class="field max-w-full" name="op" aria-label="{{ "Action"|t }}">{% if submission %}<option value="delete">{{ "Delete Story"|t }}</option>{% endif %}<option value="preview" selected>{{ "Preview Story"|t }}</option><option value="post">{{ "Post Story"|t }}</option></select> <button class="btn">{{ "Ok!"|t }}</button></p>
+{% endif %}</div>
+</section>
+{% if poll %}<section class="table-box">
+<div class="text-center"><h2 class="title">{{ "Attach a Poll to this article"|t }}</h2><p class="tiny">{{ "(Leave blank to post the article without any attached Poll)"|t }}<br>{{ "(NOTE: Automated/Programmed news can't have attached Polls)"|t }}</p></div>
+<p class="text-center my-3"><label>{{ "Poll Title:"|t }} <input type="text" name="pollTitle" class="field w-[350px] max-w-full" maxlength="100" value="{{ d.poll.title }}"></label></p>
+{% call p::options(d.poll.options) %}{% endcall %}
+</section>
+{% endif %}</form>

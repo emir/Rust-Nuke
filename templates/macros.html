@@ -61,3 +61,11 @@
 {% macro option(name, on, label) %}<input type="radio" name="{{ name }}" value="1" class="radio inline-block align-middle" aria-label="{{ label|t }}: {{ "Yes"|t }}"{% if on %} checked{% endif %}>{{ "Yes"|t }} &nbsp;<input type="radio" name="{{ name }}" value="0" class="radio inline-block align-middle" aria-label="{{ label|t }}: {{ "No"|t }}"{% if !on %} checked{% endif %}>{{ "No"|t }}{% endmacro option %}
 
 {% macro karma(value, class) %}<img src="/static/images/karma/{{ value }}.gif" alt="" class="inline align-middle {{ class }}">{% endmacro karma %}
+
+{# A field for programs only; people never see it #}
+{% macro trap() %}<p class="trap" aria-hidden="true"><label>{{ "Leave this field empty:"|t }} <input name="website" tabindex="-1" autocomplete="off"></label></p>{% endmacro trap %}
+
+{% macro print_friend(id) %}<a href="/news/{{ id }}/print"><img src="/static/images/print.gif" width="16" height="11" alt="{{ "Printer Friendly Page"|t }}" title="{{ "Printer Friendly Page"|t }}" class="inline-block"></a>&nbsp;&nbsp;<a href="/news/{{ id }}/friend"><img src="/static/images/friend.gif" width="16" height="11" alt="{{ "Send this Story to a Friend"|t }}" title="{{ "Send this Story to a Friend"|t }}" class="inline-block"></a>{% endmacro print_friend %}
+
+{% macro dot() %}<b class="text-[13px] leading-3">&middot;</b>&nbsp;{% endmacro dot %}
+{% macro arrow() %}<img src="/static/images/arrow.gif" width="9" height="9" alt="" class="inline-block">{% endmacro arrow %}
